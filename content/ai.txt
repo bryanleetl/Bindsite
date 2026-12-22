@@ -1,0 +1,394 @@
+// SECTION 5: AI essentials
+
+@ whatisml | What machine learning is | 6
+why: Explain in one breath what a model learns, and spot when it has only memorised.
+# Examples instead of rules
+Ordinary software follows rules a person wrote. A {machine learning} {model} is shown **examples** and adjusts itself until its answers match them. Adjusting is {training}. Using it on something new is {inference}.
+#! The word that matters is "new"
+Fitting examples you've seen is easy. A lookup table does it perfectly. The goal is {generalisation}: being right about molecules nobody has made yet.
+A model that learns its examples by heart, mistakes included, is {overfitting|overfitted}.
+?1 A model scores 99% on the molecules it was trained on and 61% on new ones. A simpler model scores 78% and 74%. Which would you use to choose new molecules, and why?
+- The first, because its best score shows that it has learned more chemistry | It shows that it remembers more examples.
++ The second, because its results hold up on molecules it hasn't seen | Right. 74% on new molecules beats 61%. The big drop is the mark of memorising.
+- The first, because new molecules can be added to its training set later | Then you'd need yet another set of new molecules to judge it.
+- The second, because simple models are more reliable in drug discovery | Not as a rule. It wins here on evidence, not on simplicity.
+# Three piles of data
+- **Training set:** the model learns from it
+- **Validation set:** you use it to choose between versions
+- **{Test set}:** you look at it **once**, at the end
+Each time you peek at the test set and adjust, it turns into a validation set.
+?1 A team tries 200 model versions and reports the one that did best on the test set. What's wrong with its score?
+- It is too low, because the 200 versions had to share the training data | Each version can use all of it.
+- It is fair, because no version was trained on any of the test examples | True about training, but the test set did the choosing.
+- It is unreliable, because a test set should be used for training as well | That would make it worse.
++ It is too high, because the winner was partly lucky on that exact set | Right. Pick the best of 200 and you also pick the luckiest.
+# Why chemistry looks ideal for this
+There may be around 10^60^ possible drug-like molecules. Only a sliver has ever been made. Ideas are cheap and experiments are slow, so a model that's **better than guessing** and **cheaper than testing** is worth having, even if it's often wrong.
+?1 A model picks molecules that work 10% of the time. Random picks work 1% of the time. Its makers say it's "wrong 90% of the time" and want to drop it. What do you say?
+- Drop it, because nine in ten of its picks waste the chemists' time | Compared with 99 in 100 when guessing.
+- Keep it only if it can be improved past 50%, so most picks work | There's nothing special about 50%. The comparison is with guessing.
++ Keep it, because each molecule made is ten times more likely to work | Right. Judge a model against the alternative, not against perfection.
+- Keep it, but use it on the molecules that random picking got wrong | That isn't how it adds value.
+# And why it's hard
+Language models had endless text, instant feedback and cheap answers. Drug discovery has little data, slow feedback, and answers that can cost a clinical trial. Worse, the interesting molecules are the ones **least like** the training data. That gap is called {distribution shift}.
+?1 A solubility model works well on a company's past projects. A new project uses ring-shaped peptides, which the company has never made. What should you expect?
++ Less reliable predictions, with no warning in the numbers themselves | Right. Most models answer just as confidently when they're out of their depth.
+- Less reliable predictions, which the model will flag as uncertain | Only if it was built and tested to do so. Many aren't.
+- Equally reliable predictions, since solubility follows the same physics | The physics is the same, but the model learned examples, not physics.
+- Equally reliable predictions, once the model has run on enough peptides | Running a model doesn't teach it. Only training with answers does.
+?= Match each symptom to its most likely cause.
+Great on training data, poor on new data = Overfitting
+Poor on training data and on new data = Model too simple, or no signal in the data
+Great in tests, poor on a new kind of molecule = Distribution shift
+Great in tests, but the test molecules were in training = Data leakage
+! Four different diseases, four different cures. More training helps with none of them on its own.
+win: Ask how it does on things it has never seen, compared with the simplest alternative.
+
+@ representations | Turning molecules into numbers | 5
+why: Know the main ways to describe a molecule to a computer, and what each one leaves out.
+# A computer can't see a molecule
+It needs numbers. Every way of writing a molecule keeps some things and loses others.
+[[F_MOLREP]]
+| Form | Idea | What's lost |
+| {SMILES} | A line of text, such as CCO | Shape in space |
+| {Molecular fingerprint|Fingerprint} | A checklist of small pieces | How the pieces connect overall |
+| {Molecular graph|Graph} | Atoms joined by bonds | Shape in space |
+| {3D structure|3D coordinates} | Position of every atom | Which of many shapes is the real one |
+?1 Two molecules are mirror images. One is a drug and the other is inactive. Which description is **certain** to miss the difference?
+- 3D coordinates of each molecule, one set of positions per atom | Mirror images have different coordinates.
+- SMILES text, written with the symbols that mark handedness | SMILES has marks for this. They're sometimes left off.
++ A plain graph listing only the atoms and which are bonded | Right. Mirror images have the same atoms and the same bonds. Handedness must be added.
+- A photo of a physical model of each molecule, taken from one side | You could tell them apart from a good photo.
+#! Build in what you already know
+Turn a molecule round and its strength of binding doesn't change. You can make the model learn that from thousands of rotated copies, or **build it in**. A built-in assumption is an {inductive bias}. Good ones save a lot of data. Wrong ones get in the way.
+?1 AlphaFold 2 had rotation rules built into its design. AlphaFold 3 dropped most of them and instead trained on randomly rotated copies. What's the best reading?
+- The built-in rules were wrong, so the older model must have been misled | They're correct physics. They just aren't the only way to teach it.
++ With enough data and compute, a simpler design can learn the rule itself | Right. It's a trade: rules save data, but add complexity and cost.
+- Rotation no longer matters, since the newer model works from flat images | It still works with 3D positions.
+- Rules always lose to data, so built-in knowledge should be left out | Not when data is scarce, which is most of drug discovery.
+# The humble checklist
+On many small data sets, simple fingerprints with a basic method such as a {random forest} do about as well as large {neural network|neural networks}. When data is limited and noisy, a cleverer model has nothing extra to find.
+?1 A paper shows a new deep model predicting toxicity with a score of 0.84. What do you ask for **first**?
+- The number of parameters, to see if the model is large enough to trust | Size doesn't tell you if it's useful.
+- The hardware it ran on, to see if your team could afford to repeat it | Relevant later. First find out if it's worth repeating.
+- The score on the training data, to see how well the model has learned | That tells you how much it remembers.
++ The score of a fingerprint model on the same test, to see what was gained | Right. If the simple method gets 0.83, the news is much smaller.
+# Shape isn't fixed
+A flexible molecule can take thousands of shapes ({conformation|conformations}). A protein holds just one or a few of them. A 3D description must pick, and may pick wrongly.
+?1 You give a 3D model the **lowest-energy** shape of a molecule floating alone. Why might its binding prediction still be off?
+- Lone molecules have no energy, so the shape was picked at random | They do have energy, and it can be calculated.
+- 3D models ignore shape, and use the list of atoms and bonds instead | They use the shape. That's the point of them.
++ The protein may hold it in another shape, which costs a little energy | Right. The bound shape often isn't the resting shape.
+- The lowest-energy shape is the one that proteins tend to reject | There's no such rule.
+?n Which questions can a **fingerprint** answer reasonably well? Pick all that apply.
++ Does this molecule contain a ring with a nitrogen in it? | That's a small piece, which is what fingerprints record.
++ How alike are these two molecules, in terms of the pieces they share? | It's their most common use.
+- How far apart are these two groups when the drug is in its pocket? | That needs 3D positions.
+- Which of its possible shapes does the protein hold? | Fingerprints contain no shape at all.
+win: Every description throws something away. Check that it isn't the thing you're asking about.
+
+@ qsar | Predicting properties | 6
+why: Know which predictions to lean on, which to doubt, and how to use a model that's often wrong.
+# An old idea with more data
+Chemists have linked structure to activity with statistics since the 1960s, under the name {QSAR}. Machine learning is the same idea with more examples and more flexible maths.
+| Predicting | How well? | Why |
+| Greasiness, solubility | Fairly well | Many consistent measurements |
+| Liver breakdown, hERG | Useful for ranking | Decades of company data |
+| Binding to a **new** target | Often poorly | Few examples, sharp jumps |
+| Helping patients | Not from structure alone | Hardly any examples exist |
+?1 What do the "fairly well" problems have that the "often poorly" ones lack?
+- They are simpler for chemists to understand and explain | Human understanding isn't the cause.
++ Plenty of consistent data on something that changes smoothly | Right. Lots of examples plus smooth change is the recipe.
+- They have been studied with larger and more recent models | Simple models do fine on them too.
+- They matter less, so that small errors are easier to accept | They matter a great deal.
+#! Ranking beats oracle
+You rarely need the exact number. You need **the best 20 out of 1,000**. A model too rough to trust for one molecule can still fill your short list with better ones.
+?1 A model's solubility predictions are typically off by a factor of 5. You need to choose 50 of 5,000 designs, whose solubility spans a factor of 10,000. Is the model any use?
+- No, because each prediction could be five times too high or too low | True for one molecule, but you're sorting across a huge range.
+- No, because the 50 chosen would each need to be measured anyway | They would. But they'd be a far better 50.
+- Yes, because errors of a factor of 5 cancel out across 5,000 designs | Errors don't cancel for individual picks.
++ Yes, because the error is small compared with the range being sorted | Right. It easily separates the very poor from the good.
+# Know when you don't know
+- {Calibration}: when a model says "80% sure", it's right about 80% of the time.
+- {Applicability domain}: the region of chemistry where its answers mean something.
+A confident answer from outside that region is worse than none, because people will act on it.
+?1 A model says it's "90% sure" on 200 molecules. In the lab, 124 of them behave as predicted. What does this show?
+- It's accurate and calibrated, because it's right in most of the cases | Calibrated would mean about 180 of 200.
+- It's underconfident, because it could have claimed to be right more often | It claimed 90% and got 62%.
++ It's overconfident, because it's right in 62% of cases and not in 90% | Right. The predictions may still help, but the stated confidence can't be trusted.
+- It's uninformative, because 62% isn't far above a coin toss | That depends on how common the outcome is. The clear problem is the claim of 90%.
+# Halicin: a careful success
+In 2020 an MIT team trained a model on about 2,300 molecules tested for stopping bacteria. It then searched a library of existing compounds and flagged one developed for diabetes. In the lab and in mice it killed several resistant bacteria. They named it {halicin}.
+?1 Which description of the halicin work is fairest?
+- The model designed a new antibiotic that doctors now prescribe | It was already in a library, and it isn't an approved medicine.
+- The model explained how antibiotics work, which led to a new drug | It found a pattern. The lab worked out the mechanism.
++ The model found a known compound with an activity nobody had tested for | Right. That's valuable, and quite different from inventing a drug.
+- The model confirmed what chemists had suspected about the compound | Nobody suspected it. It doesn't look like an antibiotic.
+?1 Why was antibacterial activity a good problem for a model with only 2,300 examples?
++ The test is cheap and clear, so each prediction could be checked in days | Right. Fast, honest feedback makes up for a lot.
+- Bacteria are simple, so 2,300 examples cover all of their biology | They don't come close.
+- Antibiotics share one structure, so there was just one pattern to learn | They're very varied. Halicin looked like none of them.
+- The library was small, so the model had few chances to make mistakes | Library size doesn't make the problem easier to learn.
+win: A rough model that ranks well and knows its limits beats a precise-looking one that doesn't.
+src: Stokes and colleagues, Cell 2020: A deep learning approach to antibiotic discovery | https://pubmed.ncbi.nlm.nih.gov/32084340/
+
+@ generative | AI that proposes molecules | 6
+why: Ask the five questions that separate a real AI-designed molecule from a press release.
+# From choosing to proposing
+Screening picks from molecules that exist. A {generative model} suggests ones that don't. The usual loop: **propose, score, improve, repeat**.
+[[F_GENERATE]]
+#! It gives you what you score, not what you want
+You can't make every idea, so the loop is judged by a stand-in, such as a predicted binding score. The generator will find any weakness in it. If bigger, greasier molecules score higher, you'll get huge greasy molecules.
+This is {Goodhart's law}: when a measure becomes a target, it stops being a good measure.
+?1 After a month of optimising, a generator's designs have record-breaking docking scores. In the lab, none of 30 bind. What most likely happened?
+- The lab tests were faulty, because the scores had never been higher | High scores after heavy optimising are a warning, not proof.
+- The generator needs more time, because its scores were still rising | It would drift further from reality.
+- The target can't be drugged, because 30 good designs all failed | They were only good according to the score.
++ The generator found flaws in the score rather than ways to bind | Right. The harder you optimise a stand-in, the more its errors matter.
+?1 Which change would best protect the project next time?
+- Use a longer generator run, so that it can explore more of chemistry | More searching means more exploiting.
+- Use a more creative generator, so that designs are less alike | Creativity aimed at a flawed score finds more flaws.
++ Test small batches early, and use the results to correct the score | Right. Regular contact with real data keeps the stand-in honest.
+- Use stricter score cut-offs, so that weak designs are thrown out | A flawed score with a higher bar is still flawed.
+# Can anyone make it?
+A design nobody can make is worth nothing. Newer tools build designs only from reactions that work and ingredients you can buy, so each idea comes with a recipe. Planning that recipe backwards is called {retrosynthesis}.
+?1 Tool A's designs score higher, but chemists manage to make 1 in 20 of them. Tool B's score a bit lower and 16 in 20 can be made. Each attempt takes weeks. Which would you give the team?
++ B, because far more ideas get tested in the same number of weeks | Right. Learning comes from molecules made. B gives you 16 results for A's one.
+- A, because one outstanding molecule is worth more than 16 average ones | The scores are predictions. Nobody knows if A's one is outstanding.
+- A, because chemists will get better at making its designs over time | Perhaps a little, but not from 1 in 20 to 16 in 20.
+- B, because molecules that are easy to make are also safer in people | Ease of making says nothing about safety.
+# Reading a claim
+Ask these five:
+1. Was the target already full of known drugs?
+2. How different are the designs from known molecules?
+3. Were they made and tested, or only scored?
+4. What was the success rate, and compared with what?
+5. What happened to the molecule afterwards?
+?1 "Our AI designed a potent inhibitor in 21 days." The target has 3,000 published inhibitors, and the design differs from one of them by two atoms. What did the company show?
+- Speed and novelty, because the exact molecule had not been made before | New on paper, but two atoms from known chemistry.
++ Speed, but not that it could work on a target with few known molecules | Right. The hard case, with little data, is still untested.
+- Neither, because a molecule that resembles others can't be a useful drug | Many excellent drugs are close relatives of others.
+- Novelty, but not speed, because 21 days is normal for such a project | 21 days would be fast.
+#? Turning the sign around
+In 2022, researchers with a model built to **avoid** toxic molecules reversed its goal as a test. In under six hours it listed 40,000 molecules, including known nerve agents. They published the warning, not the list. The same tool can steer towards harm or away from it.
+?1 What's the main lesson of that experiment for a lab's leadership?
+- Toxicity models should not be built, since they can be reversed | Then you'd lose a key safety tool.
+- The danger was in the training data, so it should be made secret | The data was partly public. Hiding it wouldn't undo the lesson.
+- The risk is small, since the molecules were only listed, not made | A list lowers the barrier. That's why they raised the alarm.
++ Useful tools can be misused, so access and use need deliberate rules | Right. Decide who can use what, and review it, before there's a problem.
+win: A generator is only as good as its score and its contact with the lab.
+src: Dual use of AI drug discovery, Nature Machine Intelligence 2022 | https://pmc.ncbi.nlm.nih.gov/articles/PMC9544280/
+
+@ alphafold | What AlphaFold changed | 5
+why: Say what structure prediction solved, and what it didn't, without over- or underselling it.
+# A fifty-year puzzle
+A protein is a chain of {amino acid|amino acids} that folds into a shape. Working out the shape from the chain was a famous unsolved problem. In a blind contest in 2020 ({CASP}), AlphaFold 2 often came close to the accuracy of lab experiments.
+A free database now holds over **200 million** predicted structures.
+# How it could work at all
+Compare the same protein across thousands of species. If two positions **change together**, they probably touch in the folded shape. AlphaFold 2 learned to read these clues, plus the known structures from the {PDB}.
+?1 For which protein would you expect AlphaFold 2 to struggle most?
+- A large human enzyme with thousands of relatives in other species | Many relatives means many clues.
+- A small protein whose shape was solved shortly after its training ended | If it has relatives, being new isn't a big problem.
++ A viral protein with no known relatives and a very unusual sequence | Right. No relatives, no co-changing positions to learn from.
+- A bacterial protein that has never been studied in a laboratory | It may still have thousands of relatives in sequence databases.
+#! It tells you how sure it is
+Each part of the prediction has a confidence score called {pLDDT}. High means the local shape is probably right. Very low often means the part is **floppy** in real life, not simply that the model failed.
+?1 A prediction shows a neat core at confidence 95, plus a long tail at 30 that loops through empty space. How should you read the tail?
++ As probably having no fixed shape, so its drawn path means little | Right. Low confidence often marks a flexible region.
+- As a rough guide to its position, correct to within a few atoms | At 30, the drawn path means almost nothing.
+- As a sign that the core is wrong too, since both come from one run | Confidence is given separately for each part.
+- As a newly found binding arm, since it reaches out from the core | It's drawn that way because it had to be drawn somewhere.
+# What it didn't solve
+AlphaFold 2 usually shows one resting shape. It doesn't tell you which protein to target, how the shape **moves**, whether a hidden pocket opens, or how strongly a drug binds.
+?1 A drug grips a pocket that only opens when the drug is there. The team has an excellent AlphaFold 2 structure of the empty protein. What's the likeliest problem?
+- The whole fold is wrong, so the pocket has been put in the wrong place | The fold is probably fine.
+- The confidence is too low, so docking programs will refuse to use it | It can be highly confident about a closed shape.
+- The structure is too detailed, so docking finds more pockets than exist | Detail isn't the issue.
++ The pocket is shut in the model, so docking there will find nothing | Right. An accurate picture of the wrong moment.
+?1 AlphaFold 2 appeared in 2020, and yearly drug approvals haven't clearly risen since. What's the most reasonable conclusion?
+- It has failed in drug discovery, since six years is long enough to tell | Drugs often take 10 to 15 years.
++ It's too early to tell, and structure was only one of several bottlenecks | Right. Both halves matter: long timelines, and other causes of failure.
+- It has succeeded, since approvals would have fallen without it | Nothing here supports that.
+- It can't matter for drugs, since most targets already had a structure | Many didn't, and predictions are used every day.
+#? A shared Nobel
+The 2024 chemistry prize went to David Baker for designing new proteins, and to Demis Hassabis and John Jumper for predicting protein structures.
+?n Which of these did AlphaFold 2 make much easier? Pick all that apply.
++ Getting a starting model of a protein nobody had solved | Its clearest contribution.
++ Working out a new structure from cryo-EM data | Predicted models are now a routine starting point.
+- Knowing whether blocking a protein will help patients | That's biology and trials, not shape.
+- Ranking ten similar compounds by how tightly they bind | It doesn't predict binding strength.
+win: AlphaFold solved "what does it look like at rest?". Drug hunting also asks which protein, which shape and how tightly.
+src: AlphaFold Protein Structure Database | https://alphafold.ebi.ac.uk/
+
+@ proteinlm | Language models for proteins | 5
+why: Explain how filling in blanks can teach a model biology, and where that knowledge stops.
+# Proteins as sentences
+A protein is a string of 20 possible letters. Hide some letters in millions of natural proteins and train a model to **fill in the blanks**. That's a {protein language model}, such as ESM.
+[[F_PLM]]
+#! Why guessing letters teaches biology
+Evolution only keeps proteins that work. To guess a hidden letter well, the model must pick up which positions depend on each other, and those are often the ones that touch or do the work. Nobody labelled any of this.
+?1 The model was never told about disease, yet it can flag harmful mutations. How?
+- Its training set included patient records along with the sequences | It had sequences only.
++ It finds the change unlikely, because evolution rarely kept such changes | Right. "Unlikely in nature" often means "breaks the protein".
+- It folds both versions and compares how strongly each binds to drugs | It isn't folding or testing binding here.
+- It looks the mutation up, since most harmful ones have been catalogued | It can score mutations nobody has recorded.
+?1 A mutation causes a disease that begins at 75. The language model calls it perfectly normal. What's the best explanation?
+- The model must be faulty, since it should flag every harmful mutation | It only flags what evolution discouraged.
+- The mutation must be harmless, since evolution would have removed it | Not if it acts long after people have had children.
+- The protein must be too short for the model to make a prediction about | Nothing suggests that.
++ Evolution barely acts on illness so late in life, so no trace was left | Right. The model learned what evolution cares about, which isn't the same as health.
+# Embeddings: a useful summary
+Inside, the model turns each protein into a list of numbers, an {embedding}. Similar proteins get similar lists. You can train a small model on top of it with just a few hundred examples.
+?1 You have 150 measurements of how changes to an enzyme affect its speed. What's the most sensible approach?
+- Train a large language model from scratch on the 150 measurements | Far too little data.
+- Use the language model's "likelihood" as a direct reading of speed | Likely in nature isn't the same as fast.
++ Train a small model on embeddings, using the 150 results as labels | Right. The big model brings general knowledge and your data adds the specifics.
+- Collect several million measurements first, then train any model | That isn't practical, and it isn't needed.
+# Designing new proteins
+Modern design works in steps: create a backbone shape, find a sequence that should fold into it, check with a structure predictor, then test in the lab. This has produced working {binder|binders} and enzymes unlike anything in nature.
+?> Put the steps of a typical protein design project in order.
+Choose the site on the target to bind
+Generate backbone shapes that fit against the site
+Find sequences likely to fold into those shapes
+Keep designs that a structure predictor agrees with
+Make the survivors in the lab and measure binding
+! Each step filters the last, and only the lab step is evidence. The predictor's agreement is a filter, not proof.
+?1 Why has design moved faster for proteins than for small-molecule drugs?
+- Proteins are smaller, so there are fewer possible designs to consider | They're far larger, with more possible designs.
+- Proteins don't need testing, since the predictor confirms each design | They do need testing.
++ Proteins share one alphabet and can be made and tested in days | Right. A common language, lots of data and quick feedback.
+- Proteins reach targets inside cells, where small molecules can't go | It's the other way round.
+win: These models learned what evolution allows. That's powerful, and it isn't the same as what helps a patient.
+src: Lin and colleagues, Science 2023: ESM-2 and structure prediction | https://pubmed.ncbi.nlm.nih.gov/36927031/
+
+@ targetml | Can AI choose better targets? | 5
+why: Understand why the most valuable use of AI in drug discovery is also the hardest to prove.
+# The biggest prize
+Most drugs fail because the target was wrong. So better **target choice** should be worth more than better molecules. Approaches include:
+- {Knowledge graph|Knowledge graphs}: link genes, diseases, papers and drugs, then predict missing links
+- {CRISPR screen|CRISPR screens}: switch off each gene and see which cells suffer
+- Cell-level data: watch how thousands of cells respond to a change
+#! It learns our habits too
+A small share of human proteins gets most of the research. A model that learns from papers will often suggest what's already popular. It reflects **attention** as well as truth.
+?1 A knowledge graph ranks targets for a disease. Its top ten are all proteins with thousands of papers. What's the sharpest check?
+- Ask whether the ten are the right ones, by reading their papers | The same popular papers taught the model.
++ Ask whether it still ranks well after you allow for number of papers | Right. If ranking by paper count does as well, it has learned popularity.
+- Ask whether it agrees with a second graph built from the same papers | Same source, same bias.
+- Ask whether the ten have drugs already, since that proves they're valid | Drugs follow popularity too.
+# Cells aren't patients
+A cancer cell line growing on plastic has no immune system, no blood supply and years of adapting to the dish. A gene it can't live without may not matter in a tumour, and the other way round.
+?1 In a CRISPR screen, removing gene G kills 95% of **all** cell lines tested, from every tissue. Is G a great cancer target?
+- Yes, because it works on nearly every type of cancer cell there is | And probably on nearly every healthy cell.
+- Yes, because a drug against it would need only one large trial | Trial design isn't the issue.
++ Probably not, because healthy cells are likely to need it as well | Right. You want a gene that **only** the cancer cells need.
+- Probably not, because the screen should have killed 100% of the lines | No screen needs that.
+# Correlation again
+A model that predicts disease from gene activity may be reading the **results** of disease. It can predict very well and still give you a useless target.
+?1 Model P predicts who has the disease with 95% accuracy, using 12 genes. What does this say about those genes as **targets**?
+- They're strong targets, because accuracy that high implies a cause | Smoke predicts fire perfectly well.
+- They're strong targets, as long as the accuracy holds in new patients | Then you have a good test, not a cause.
+- They're poor targets, because genes used in tests can't be drugged | Being a marker doesn't rule it out.
++ Little by itself, because they may be effects of the disease | Right. Prediction asks "who's ill?". A target must answer "what happens if I change this?".
+# Nobody can mark the homework
+To know if a target was right, you need a trial result. That takes a decade, and there are only a few hundred clear answers. Structure prediction had a regular blind contest. Target choice doesn't.
+?1 A company tests its target model on **past** approvals: "It ranked 80% of successful targets in its top 5%." What's the main weakness?
+- The test used too few targets, because there are thousands of proteins | The number is limited, but that isn't the main flaw.
+- The model should be tested on failed targets, because they're more common | Including failures helps, but there's a bigger problem.
++ The model may have read about those successes, so it isn't a prediction | Right. Papers written after a success leak the answer. Freeze the data before the success.
+- The top 5% is too strict, because good targets can rank lower than that | A loose cut-off wouldn't solve anything.
+# The simple rival
+{Human genetics} roughly doubles the chance that a target leads to an approved drug, with no AI at all. Any clever method should be compared with it, and ideally **combined** with it.
+?1 Your AI-picked targets succeed as often as targets with genetic support. The AI list and the genetic list barely overlap. Is the AI useful?
+- No, because it only equals a method that is simpler and cheaper | You'd miss what it adds.
++ Yes, because it finds good targets that genetics would have missed | Right. A method can be valuable by being different, not only by being better.
+- No, because the lists would overlap if both of them were right | There can be many good targets, found in different ways.
+- Yes, because it can now replace genetic evidence in most projects | They complement each other.
+win: Choosing targets is where AI could matter most and where it's hardest to check. Ask what was known, and when.
+
+@ dataproblem | The data problem | 6
+why: Catch the most common reason that AI results in chemistry look better than they are.
+# Small, costly, noisy, hidden
+- **Small:** often a few hundred molecules per target
+- **Costly:** each one is made and tested by people
+- **Noisy:** two labs measuring the same molecule can differ two- or threefold
+- **Hidden:** the best data sits inside companies, and failures are rarely published
+?1 Two careful labs differ by about threefold when measuring the same compounds. A model claims its predictions are within 1.2-fold of the published values. What's most likely?
+- It's an excellent model that has averaged out the errors of the labs | It can't know which lab's error is in a given test value.
+- It's a normal result, because models are more consistent than people | It's being compared with noisy values, so noise limits it.
+- It's a rounding effect, because published values are given in steps | That wouldn't bring it below the noise.
++ It has probably seen the test answers, or near copies, in training | Right. Better than the measurement itself is a red flag.
+#! Leakage: the quiet cheat
+Chemists make molecules in **families**. Split a data set at random, and near-twins end up on both sides. The model looks brilliant because it recognises the family. This is {data leakage}.
+[[F_SPLIT]]
+Fairer tests hold out **whole families** ({scaffold split}), or everything made **after a date** ({time split}).
+?1 A model scores 0.90 with a random split, 0.71 with a scaffold split and 0.66 with a time split. You want to use it on next year's projects. Which number do you quote to the board?
+- 0.90, because it uses the most data and is the usual way to report | It answers a question you're not asking.
+- 0.76, because the average of three tests is steadier than one | Averaging in an unfair test doesn't make it fair.
++ 0.66, because it copies the real situation of predicting the future | Right. Pick the test that looks most like how you'll use the model.
+- 0.71, because it's the middle value, and new projects bring new families | Sensible reasoning, but the time split is closer to next year.
+# Cliffs
+Most models assume that similar molecules behave alike. An {activity cliff} breaks this: one small change, and strength drops a thousandfold. Cliffs are rare in the data but common in the decisions that matter.
+?1 A model's average error is excellent. Chemists say it's useless for choosing between close relatives. Can both be true?
++ Yes, because the average is ruled by easy cases, not by the cliffs | Right. The average hides exactly the cases they need help with.
+- Yes, because chemists compare it with their own guesses, not the data | Their complaint may be perfectly accurate.
+- No, because a low average error means that each error is small | A few large errors can hide in a good average.
+- No, because close relatives are the easiest molecules to predict | Usually, except at cliffs.
+# What failures teach
+Published data is mostly successes. A model trained only on molecules that work learns nothing about what **doesn't**. Companies that record their failures carefully own something rare.
+?1 A public data set holds 5,000 active molecules and no inactive ones. A team adds 5,000 random molecules and labels them "inactive". The model scores 0.97. Why be suspicious?
+- The two groups are of equal size, which isn't how real screening works | True, but it isn't why the score is so high.
+- Some random molecules may be active, which makes the score too low | Possibly a little, but that wouldn't explain 0.97.
+- Inactive molecules carry no information, so they can't train a model | They carry a great deal.
++ The groups may differ in simple ways, like size, that give them away | Right. It may be telling "drug-like" from "random", not active from inactive.
+?n Which steps would make a published result more believable? Pick all that apply.
++ The model was fixed before the test compounds were measured | A true blind test, the strongest kind.
++ The authors show how a simple method does on the same split | Now you can see what was gained.
+- The model was tested on ten public data sets instead of one | Ten leaky tests are still leaky.
+- The authors report results to three decimal places | Precision isn't accuracy.
+win: Before you admire a score, ask how the test molecules were chosen.
+
+@ reality | AI drugs: the honest scorecard | 6
+why: Give a fair, up-to-date answer to "has AI delivered a drug yet?"
+# Where things stand (December 2026)
+No drug with a molecule designed **from scratch** by AI has been approved yet. Several are getting close.
+| Drug | Status |
+| **Rentosertib** (lung scarring) | Small phase 2 looked promising. Phase 3 began in September 2026 |
+| **Zasocitinib** (psoriasis) | Under FDA review, with a decision expected early in 2027 |
+| **DSP-1181**, **BEN-2293** | Billed as AI drugs. Dropped after early trials |
+[[F_AIMAP]]
+# Rentosertib, read carefully
+Insilico used AI both to pick the target and to design the molecule. In a trial of 71 people over 12 weeks, lung capacity rose by 98 mL on the top dose and fell by 20 mL on placebo. The phase 3 has 320 people and lasts a year.
+?1 How should you describe the rentosertib phase 2 result?
+- Proof that AI can discover drugs, since both target and molecule were AI's | A small, short trial can't prove that.
++ A hopeful signal that needs the larger and longer trial to confirm it | Right. 71 people split between several groups for 12 weeks is a start.
+- A failure, since a change of 98 mL is too small for patients to notice | In this disease, simply not declining would matter.
+- A chance result, since trials below 100 people can't show real effects | They can. They just can't be relied on alone.
+#! What counts as an "AI drug"?
+Zasocitinib's makers used **physics-based** calculations of binding along with machine learning. Is it an AI drug? People disagree. The label is often stretched by whoever gains from it.
+?1 Which question best cuts through the label?
+- Which company owns it, and how much of its staff works on software? | That tells you about the company, not the drug.
+- Which year was it discovered, and which models existed at that time? | A hint, but it doesn't say what was done.
+- Which phase has it reached, and how does that compare with rivals? | Useful, but it doesn't tell you what AI contributed.
++ Which decision did AI make, and what would people have done instead? | Right. It turns a slogan into something you can check.
+# The numbers so far
+Reviews of AI-discovered molecules report phase 1 success of about **75% to 90%**, against roughly half for the industry. In phase 2 it's about **40%** or in line with the usual rate. The numbers are small.
+?1 What pattern would that fit best?
++ AI helps make better-behaved molecules, but not yet better target choices | Right. Phase 1 tests mostly the molecule. Phase 2 tests the idea.
+- AI helps choose better targets, but not yet better-behaved molecules | Then the gain would show up in phase 2.
+- AI helps in both, but phase 2 trials are too strict to show it | The same trials show gains for other drugs.
+- AI helps in neither, because early success is erased by later failure | A higher phase 1 rate is a real gain, if it holds.
+?1 Why should you be careful even with the phase 1 figure?
+- Phase 1 trials don't measure safety, so success there means little | Safety is their main purpose.
+- Phase 1 rates are set by regulators, so they can't be compared | They're simply counts of what moved on.
++ The set is small, and many of its targets were already well understood | Right. Familiar targets carry less risk, with or without AI.
+- The set is old, and most of its molecules were found before 2015 | Most are recent.
+# Where AI helps today
+Clearly useful: predicting structures, ranking molecules, planning synthesis, analysing images, designing proteins. Unproven: choosing targets that work in patients. That's still where most drugs fail.
+?1 A board member says: "If AI drugs are no better in phase 2, the investment is wasted." What's the best answer?
+- "Phase 2 results don't matter, because AI will soon replace trials." | It won't, and phase 2 matters most of all.
+- "The figure is wrong, because AI drugs do better in every phase." | The evidence doesn't say that.
++ "Getting there faster and cheaper has value, but the big prize is phase 2." | Right. Honest about the gain, honest about the gap.
+- "It isn't wasted, because AI firms have raised billions in funding." | Money raised isn't evidence that it works.
+win: AI has made some steps faster and some molecules better. It hasn't yet shown that it picks winners.
+src: AI drug discovery and FDA approvals tracker, 2026 | https://intuitionlabs.ai/articles/ai-drug-discovery-fda-approvals
+src: BioPharma Dive on AI drug results, 2026 | https://www.biopharmadive.com/news/ai-drug-discovery-insilico-recursion-verge/825367/
