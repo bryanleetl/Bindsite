@@ -1,0 +1,267 @@
+// SECTION 4: Bioinformatics
+
+@ sequences | Comparing sequences | 6
+why: Read a sequence comparison and say what it does and doesn't tell you.
+# Biology as text
+DNA uses 4 letters and proteins use 20, so both can be stored as text. {Bioinformatics} starts with one simple question: **which other sequences does this one look like?** If two share an ancestor, they probably share a shape, and often a job.
+# Lining them up
+An {alignment} slides two sequences until as many letters match as possible, adding gaps where letters were lost or gained.
+- **{Sequence identity|Identity}:** the share of positions with the same letter
+- **Similarity:** also counts swaps between letters that behave alike
+?1 Two proteins are 24% identical over their full length. Their 3D structures turn out to be almost the same. What explains this?
+- The alignment is wrong, because similar shapes need similar sequences | Shape often survives long after most letters have changed.
++ Shape changes more slowly than sequence, so distant relatives can match | Right. That's why structure comparison finds relatives that sequence misses.
+- The 24% that match are the letters that are repeated in every protein | No fixed set of letters is shared by all proteins.
+- The structures were predicted, and prediction makes proteins look alike | Real, measured structures show the same thing.
+#! How surprised should you be?
+Search a database of 150 million proteins and something will match by luck. The {E-value} says how many matches **this good** you'd expect by chance in a database that size.
+- E-value of 10: expect ten by luck. Ignore it.
+- E-value of 10^-40^: luck is not the explanation.
+?1 You search a **small** database and get a match with an E-value of 0.001. You repeat it on one 10,000 times bigger, and the same match now has an E-value of 10. Why?
+- The match got worse, because the bigger database has cleaner sequences | The match itself is identical.
+- The bigger database is less accurate, because it holds more errors | Size alone explains the change.
++ The match is the same, but luck has 10,000 times more chances to equal it | Right. An E-value describes a match **and** a search.
+- The search was run wrongly, because E-values should not change with size | They're supposed to.
+# Many at once
+Line up hundreds of relatives and you get a {multiple sequence alignment}. Positions that never change ({conserved}) are usually doing something vital. This is also the raw material for AlphaFold 2.
+?1 In a virus protein, a surface patch differs in every strain, while a pocket is the same in all 4,000. You want a drug that resistance won't defeat quickly. Where do you aim?
+- The patch, because its variety shows that it matters to the virus | Variety shows that the virus can afford to change it.
+- The patch, because a drug could be tailored to fit each of the strains | You'd need thousands of drugs.
+- Either one, because resistance depends on the dose and not on the site | The site matters a great deal.
++ The pocket, because the virus seems unable to change it and survive | Right. "Never changes" usually means "can't afford to".
+# Why drug hunters care
+- **{Selectivity}:** how alike are the pockets of my target and its cousins?
+- **Animal testing:** does the mouse version match the human one **where the drug binds**?
+?1 The human and mouse versions of a target are 91% identical. Your antibody doesn't bind the mouse version at all. How can this be?
++ The few differences include the exact spot that the antibody grips | Right. Overall identity can hide a crucial local difference.
+- The figure of 91% must be wrong, since binding needs over 95% identity | There's no such cut-off.
+- The mouse protein must be inactive, since antibodies need active targets | Antibodies recognise shape, whether or not it's active.
+- The antibody must be weak, since a strong one binds across all species | Very strong antibodies can be very specific.
+?n Which conclusions are safe from a sequence search alone? Pick all that apply.
++ These two proteins almost certainly share an ancestor | A very low E-value over most of the length supports this.
++ This region is probably important, as it's unchanged across species | Conservation is good evidence of importance.
+- These two proteins will be blocked by the same drug | A single changed letter in the pocket can prevent that.
+- These two proteins do the same job in the body | Relatives often take on new jobs.
+win: A match tells you about shared ancestry. Whether the drug still fits is decided by a handful of positions.
+src: UniProt release statistics, November 2026 | https://ddbj.nig.ac.jp/public/mirror_database/uniprot/relnotes.txt
+
+@ genomics | Reading a genome | 5
+why: Follow a blood sample to a list of variants, and know which of them deserve attention.
+# Shredded, read, reassembled
+Machines can't read a chromosome end to end cheaply. Most read billions of **short pieces**, which software then places on a {reference genome}. Where the pieces disagree with the reference, you have a possible {variant}.
+?> Put the steps in order.
+Extract DNA from the sample
+Read billions of short fragments
+Place each fragment on the reference genome
+List positions that differ from the reference
+Judge which differences could matter for health
+! The last step is by far the hardest. Listing variants is routine. Knowing what they mean isn't.
+#! Reading the same spot many times
+Each read has occasional errors. Reading each position about 30 times ({coverage}) lets the errors be outvoted. You carry two copies of most genes, so a variant on **one** copy shows up in about half of the reads.
+?1 At one position there are 30 reads. 14 show an A and 16 show a G. What's the most likely explanation?
+- A reading error, because a true result would be close to 30 of one letter | Errors are rare. 14 in the same place is not an accident.
++ One copy of the gene has an A and the other has a G at that position | Right. About half and half is what two different copies look like.
+- Two people's DNA was mixed, because one person has just one letter there | A person can have two, one from each parent.
+- A tumour sample, because healthy cells always have two matching copies | Healthy people carry millions of such differences.
+?1 In a **tumour** sample, a cancer mutation appears in 4 of 100 reads. Which is the best explanation?
+- It can't be real, because a mutation should be in 50 or 100 of the reads | That's for inherited variants in pure samples.
+- It's harmless, because a mutation in just a few reads has little effect | A small group of resistant cells can cause a relapse.
+- It's inherited, because inherited variants are usually found at 4% | They're usually near 50% or 100%.
++ It may be in a small share of the cells, or healthy tissue was mixed in | Right. Tumours are mixtures. That's why they're read more deeply.
+# Types of change
+- **{Missense}:** one letter of the protein changes. The effect can be anything.
+- **{Nonsense mutation|Nonsense}:** a stop signal appears early. Usually breaks that copy.
+- **Between genes:** may turn a gene up or down. Hardest to judge.
+?1 A patient with a rare disease has 4 million variants. What's the best **first** filter?
++ Remove variants that are common in healthy people, as they can't explain a rare disease | Right. Large public collections of healthy genomes make this possible.
+- Remove variants that lie between genes, as they have no effect on health | Some have large effects.
+- Keep variants in genes with the most published papers, as they matter most | You'd miss anything new.
+- Keep variants that break a protein, as each of those will cause a disease | Healthy people carry around a hundred of these.
+# AI enters: AlphaGenome
+Models such as {AlphaGenome} read up to a million letters and predict how a change affects gene activity, including between genes. They still struggle with very distant switches and with differences between tissues, and they aren't meant for diagnosis.
+?1 AlphaGenome predicts that a variant lowers gene X in liver cells. What have you learned?
+- The patient's liver has less X, so treatment can start with that in mind | It's a prediction about sequence, not a measurement in the patient.
+- The variant causes the disease, as the model has linked it to a gene | A link to gene activity isn't a link to disease.
++ A testable idea: check in liver cells whether the variant really lowers X | Right. It tells you which experiment to do first.
+- Nothing useful, as models can't judge variants that are between genes | They can help, which is their main appeal.
+win: Finding variants is easy. Deciding which one matters takes frequency, biology and an experiment.
+src: Google DeepMind on AlphaGenome | https://deepmind.google/en/blog/alphagenome-ai-for-better-understanding-the-genome/
+
+@ gwas | From genetic signal to target | 6
+why: Judge the claim "genetics points to this gene", which underlies many drug programmes.
+# A dot on a map
+A {GWAS} compares millions of positions between people with and without a disease. The result is a **location** linked to risk. It is not yet a gene, and certainly not a target.
+#! Three gaps to cross
+1. **Which variant?** Neighbours are inherited together ({linkage disequilibrium}), so dozens look equally guilty.
+2. **Which gene?** Most signals lie **between** genes. The nearest gene is a decent guess, not proof.
+3. **Which direction?** Should a drug turn it up or down?
+?1 A signal sits inside gene A. It turns out to control gene B, half a million letters away. How can that happen?
+- Gene B must have moved recently, so its old address is out of date | Genes don't move like that between people.
+- The signal must be two signals, one for each of the two genes | One is enough.
++ DNA folds, so a switch inside one gene can touch and control another | Right. A famous obesity signal in the gene FTO acts mainly on its distant neighbours.
+- Gene A must make a protein that travels to gene B and turns it on | Possible elsewhere, but the variant itself is a switch.
+# Building the case
+- **{Fine-mapping}:** narrows a crowd of variants to a few suspects
+- **{Colocalisation}:** asks if the disease signal and a gene-activity signal are the **same** one
+- **Protein-changing variants:** when one is linked to disease, the gene is far less in doubt
+?1 Which finding most firmly connects a disease to **gene K**?
+- The strongest signal in the region lies closest to the start of gene K | Nearest is a guess that's often wrong.
+- Gene K is active in the tissue that's affected by the disease | So are thousands of others.
+- Gene K was linked to a similar disease in several earlier papers | Suggestive, but it isn't genetic evidence for this one.
++ Several rare variants that break gene K each change the disease risk | Right. Breaking K itself moves the risk, so K is the gene.
+# Nature's own trial
+Genes are dealt at random at conception. If people dealt a variant that lowers protein P for life have less disease, lowering P with a drug may help. This is {Mendelian randomisation}.
+?1 Which problem would **ruin** a Mendelian randomisation study of protein P?
+- The variant lowers P by just 5%, which is far less than a drug would | Small effects are fine with enough people.
++ The variant also changes a second protein that itself affects the disease | Right. Then you can't tell which of the two is responsible.
+- The variant is carried by 30% of people, which makes it very common | Common variants make these studies easier.
+- The variant was found in one group and then tested in a different one | That's good practice.
+?1 People born with low P have 30% less disease. A trial that lowers P by the same amount for **three years** shows a 5% drop. What's the best explanation?
+- The genetic study was wrong, because trials overrule genetic evidence | They may both be right about different questions.
+- The drug hit something else, because equal lowering gives equal benefit | Not if time matters.
+- The trial was too large, because big trials tend to shrink true effects | Size makes the estimate more precise, not smaller.
++ A lifetime of low P does more than three years that begin in old age | Right. Genes act from birth. A drug starts late, sometimes too late.
+# Look at the whole person
+Check what else the variant is linked to: heart rhythm, infections, bone strength. It's an early warning of side effects, and sometimes of a second use.
+?1 A variant that lowers your target is linked to less diabetes **and** more bone fractures. What should you do?
++ Keep going, but plan to measure bone strength early in the trials | Right. It's a warning, and one you can act on.
+- Stop, because a harmful link means the target can't be made safe | Many good drugs have manageable harms.
+- Ignore it, because a drug's side effects depend only on its chemistry | On-target effects come from biology.
+- Switch the direction, because raising the target would protect the bones | And probably cause diabetes.
+# Who was studied?
+Most participants so far have had European ancestry. Signals and risk scores can work less well for everyone else, and useful variants are missed. {PCSK9}'s strongest protective variants were found by studying Black Americans.
+win: Genetics gives you a place on a map. The case for a gene, and a direction, has to be built.
+
+@ singlecell | One cell at a time | 6
+why: Look at a colourful single-cell plot and ask the questions that matter.
+# From smoothie to fruit salad
+Older methods grind up tissue and report the **average** activity of each gene. {Single-cell sequencing} reads thousands of cells separately, so you see the ingredients rather than the blend.
+?1 Average activity of gene T in a tumour doubles after treatment. Which could be the reason? Choose the best answer.
+- Every cell makes twice as much T, because an average reflects each cell | It might, but the average can't show that.
+- Fewer cells make T, because treatment has removed the ones that did | That would lower the average.
++ Each cell may be unchanged, while T-making cells now fill more of it | Right. An average mixes "what cells do" with "which cells are there".
+- The measurement drifted, because real averages rarely change that much | They often do.
+# The famous coloured map
+Each dot is a cell. Dots that are close have similar activity. These maps ({UMAP}) squash thousands of dimensions into two, so some distortion is certain.
+?1 On a UMAP, cluster A is close to B and far from C. What can you safely conclude?
+- A came from B, because cells develop into their nearest neighbours | Closeness doesn't show ancestry.
+- A is more like B than like C, in proportion to the distances shown | Distances between clusters aren't reliable.
+- C is the abnormal group, because it sits apart from the other two | Position alone says nothing about disease.
++ A, B and C are groups of similar cells, but the gaps mean little | Right. Use the map to look. Use proper tests to decide.
+#! Ten thousand cells aren't ten thousand patients
+If you study 3 patients and 3 healthy people, you have **six** independent samples, however many cells you read. Treating each cell as separate is called {pseudoreplication}, and it produces hundreds of false discoveries.
+The fix is simple: add up the cells **per person** first, then compare people ({pseudobulk}).
+?1 A paper compares 40,000 cells from 2 patients with 40,000 from 2 healthy people and reports 3,000 changed genes, many with p below 10^-50^. What's your main concern?
+- The p-values are too small to be computed, which suggests a coding error | Tiny p-values are easy to produce this way.
+- The number of cells is too low to detect genes that are weakly active | More cells wouldn't fix the real problem.
++ The four people may just differ, and counting cells hides how few there are | Right. Any two people differ. More cells make you more certain about those **four people**.
+- The groups are equal in size, although patients usually have fewer cells | Equal size is fine.
+?1 You have the budget for one improvement to that study. Which is best?
+- Read ten times more cells from each of the same four people | You'd learn more about the same four people.
+- Read each of the cells more deeply, to pick up weakly active genes | Same four people again.
+- Use a newer method to draw the map, to separate clusters better | A nicer picture of the same limit.
++ Read fewer cells from each person, but include twenty more people | Right. People are the unit that counts.
+# Empty isn't zero
+Each cell gives very little material, so many active genes are **missed** by chance. A zero can mean "off" or "not caught".
+?1 Gene R shows zero in 70% of the cells in one cluster. In the other 30% it's clearly active. What's the most careful statement?
++ The cluster makes R, and the share of cells that do so is uncertain | Right. Some zeros are probably misses.
+- Exactly 30% of the cells make R, and the other 70% have turned it off | You can't tell off from missed.
+- The cluster is two cell types, one that makes R and one that doesn't | Possible, but misses alone would look the same.
+- R is inactive, and the 30% come from cells that burst during handling | Stray material exists, but it's rarely that strong.
+# Why it matters for drugs
+It can show **which** cells carry a target, including the healthy ones you'd rather not hit. {Spatial transcriptomics|Spatial} methods add where each cell sits. {Perturb-seq} switches genes off one by one and reads the result in each cell.
+?1 Your target is on tumour cells. Single-cell data shows it on 1% of heart muscle cells as well. The older, averaged heart data showed nothing. What do you conclude?
+- The older data is more reliable, because it averages over more cells | Averaging is what hid the signal.
+- The finding can be ignored, because 1% of cells is too few to matter | Harm to a small group of heart cells can still be serious.
++ There's a possible heart risk to test, which averaging had hidden | Right. Confirm the protein is really there, then test safety early.
+- The target must be dropped, because any heart signal rules out a drug | Test it first. The signal may not be real protein.
+win: Always ask how many people, not how many cells.
+src: Squair and colleagues, Nature Communications 2021: Confronting false discoveries in single-cell data | https://pmc.ncbi.nlm.nih.gov/articles/PMC8479118
+
+@ databases | The databases worth knowing | 5
+why: Know where to look things up, and how much to trust what you find.
+# The short list
+| Name | What's in it |
+| **UniProt** | Protein sequences and what they do |
+| **PDB** | Measured 3D structures |
+| **AlphaFold DB** | Predicted 3D structures |
+| **ChEMBL** | Molecules and how strongly they act on targets |
+| **Open Targets** | Evidence linking genes to diseases |
+| **gnomAD** | How common each variant is in the population |
+| **UK Biobank** | Health and genetic data on 500,000 volunteers |
+?= Match each question to the best place to start.
+Is this mutation common in healthy people? = gnomAD
+Which known molecules act on my target? = ChEMBL
+Has anyone measured its structure with a drug bound? = PDB
+What's the evidence linking this gene to asthma? = Open Targets
+! Each answers a different question. AlphaFold DB wouldn't help with the third one, because its models don't include the drug.
+#! Checked by people, or by software?
+UniProt has two parts. About **576,000** entries are reviewed by experts. About **154 million** are filled in automatically, often by copying from a relative.
+?1 An unreviewed UniProt entry says that your protein is "a kinase, by similarity". How should you treat it?
+- As settled, because UniProt is the standard source for protein data | The standard source says itself that this part isn't reviewed.
++ As a lead, because it was copied from a relative and may not have been tested | Right. Look for the experiment behind it.
+- As wrong, because entries that have not been reviewed contain errors | Many are right. You just can't be sure which.
+- As new, because recent entries are waiting for the experts to confirm them | Most will never be reviewed.
+# Mixing data that doesn't mix
+ChEMBL gathers results from thousands of papers. Two values for the same molecule may come from different tests, in different conditions.
+?1 A team trains a model on all {IC50} values for one target in ChEMBL, taken from 90 papers. What's the biggest hidden problem?
+- The values are too precise, so the model will learn the rounding | They're far from precise.
+- The papers are too old, so the molecules are no longer relevant | Old measurements can be perfectly good.
+- The molecules are too varied, so the model can't find a pattern | Variety helps.
++ The tests differ, so equal molecules can have quite different values | Right. IC50 depends on the test conditions. Mixing them adds noise that looks like chemistry.
+# Volunteers aren't everyone
+UK Biobank's volunteers are healthier, wealthier and less diverse than the country as a whole. Links between genes and disease mostly hold up. **How common** something is may not.
+?1 Which use of UK Biobank is most at risk from this?
+- Finding out if a variant is linked to lower blood pressure | Links are fairly robust.
++ Estimating what share of the UK population has kidney disease | Right. Healthier volunteers make it look rarer.
+- Checking if low levels of a protein come before a disease | Order in time isn't much affected.
+- Testing if two genetic signals in a region are the same one | That depends on genes, not on who volunteers.
+?1 Open Targets gives your gene a high score for a disease. What should you look at next?
+- The rank of the gene, to see if it's in the top ten for the disease | A rank is just the score again.
+- The scores of related genes, to see if the whole family stands out | Interesting, but it doesn't test this evidence.
++ The kinds of evidence behind it, to see if it's more than paper counts | Right. The same score can come from strong genetics or from many papers mentioning both words.
+- The date of the release, to see if the score has risen since last year | A rising score may only mean more papers.
+win: A database tells you what someone recorded. Always ask who checked it, and how it was measured.
+src: Open Targets Platform release 26.06 | https://blog.opentargets.org/open-targets-platform-26-06-has-been-released/
+src: UK Biobank on its protein project | https://www.ukbiobank.ac.uk/news/uk-biobank-s-huge-new-protein-project-why-it-matters/
+
+@ signalnoise | Signal or noise? | 6
+why: Read a volcano plot, a hit list or a pathway chart without being fooled by it.
+# Testing 20,000 things at once
+Compare the activity of 20,000 genes between two groups and accept p below 0.05. Even if **nothing** changed, about **1,000** genes will pass by luck.
+#! Controlling the false ones
+The {false discovery rate} (FDR) limits the share of your **hits** that are false. At an FDR of 5%, expect about 5 in every 100 hits to be wrong.
+?1 A screen gives 400 hits at an FDR of 10%. What should you expect?
+- About 10 false hits, since the rate is 10 in every screen of this type | It's a share of the hits.
++ About 40 false hits, but no way of knowing which ones they are | Right. That's why hits are always retested.
+- About 2,000 false hits, since 10% of 20,000 genes will pass by luck | That's the logic for a plain p-value of 0.1.
+- No false hits, since the correction has already taken the false ones out | It limits them. It can't remove them.
+# The volcano plot
+Each dot is a gene. **Left or right** is how much it changed. **Height** is how sure you are. The interesting ones are high **and** to the side.
+?1 Gene X is very high, but almost in the middle. Gene Y is far to the right, but low. Which description is right?
+- X changed a lot with little certainty. Y changed little with great certainty | It's the other way round.
+- X is a better target than Y, because certainty matters more than size | A certain but tiny change may not matter at all.
+- Y is a better target than X, because size matters more than certainty | A large but uncertain change may be noise.
++ X surely changed, but by very little. Y may have changed a lot, or not at all | Right. Neither dot alone is what you want.
+# Batch effects
+Samples processed on different days, by different people or machines, differ for reasons that have nothing to do with biology.
+?1 All patient samples were processed in March and all healthy samples in June. 900 genes differ. What can be done?
+- Correct for the month with software, which is made for this problem | Software can't separate two things that always go together.
+- Accept the 900, because that's far more than chance would produce | A batch effect also produces far more than chance.
++ Little, because month and illness can't be told apart in this design | Right. Only a new experiment, with groups mixed in each batch, will do.
+- Keep the top 100, because batch effects cause only small differences | They can be the largest differences in the data.
+# Pathway charts
+{Pathway enrichment} asks whether your hits belong to one process more often than chance would explain. The answer depends on **what you compare with**.
+?1 In **liver** samples, your 200 hits are "enriched for liver metabolism" compared with all human genes. What's the catch?
++ Any set of genes active in liver would show this, whatever the disease | Right. Compare with genes active in the liver, not with all genes.
+- 200 hits are too few for this method, which needs at least a thousand | There's no such minimum.
+- Metabolism is too broad a term, so the result can't be tested further | The term is broad, but that isn't the main flaw.
+- The liver is too complex an organ for its pathways to have been mapped | It's among the best mapped.
+# The garden of choices
+Which samples to drop, which cut-off, which method: each choice is reasonable, and together they give hundreds of possible answers. If you choose **after** seeing the results, you'll tend to find what you hoped for.
+?1 Which practice best protects a team from fooling itself in this way?
+- Having two analysts agree on the choices after looking at the results | They'd both have seen the results.
+- Running every possible analysis and reporting the clearest of them | That's the problem itself.
+- Using stricter cut-offs, so that fewer of the weak results get through | It helps a little, but the choices are still open.
++ Writing down the analysis plan first, then confirming on new samples | Right. Decide first, then test on data that had no say in the choices.
+win: With enough data, something always looks interesting. Ask how many things were tested, and what else differed.
