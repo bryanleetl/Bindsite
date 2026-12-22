@@ -6,7 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Bindsite">
-<meta name="theme-color" content="#E6E8E3">
+<meta name="theme-color" content="#3a1d6e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="icon" type="image/svg+xml" href="icons/logo.svg">
 <title>Bindsite</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1673,5 +1676,7 @@ window.go=(name,arg)=>{window.scrollTo(0,0);
 
 (async function init(){const saved=await store.get('bindsite');if(saved)S={...DEFAULT,...saved};renderStats();go('home');})();
 </script>
+<script src="reminders.js"></script>
+<script src="setup.js"></script>
 </body>
 </html>
