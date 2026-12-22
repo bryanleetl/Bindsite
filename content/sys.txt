@@ -1,0 +1,458 @@
+// SECTION 2: The body's systems
+
+@ dogma | The cell and where drugs can step in | 5
+why: See the route from gene to protein as a menu of places to intervene.
+# From recipe to machine
+DNA is copied into {RNA}, and RNA is read to build protein. Genes are the recipe. Proteins are the machines that do the work, which is why most drug targets are proteins.
+[[F_DOGMA]]
+#! A menu with trade-offs
+| Step in at | What it's like |
+| The **protein** | Usually reversible, often a daily dose, needs somewhere to bind |
+| The **message** (RNA) | Any sequence can be matched, lasts for months, delivery is the challenge |
+| The **gene** (DNA) | Can be permanent, can't be stopped once done |
+Step in later and you keep the ability to stop. Step in earlier and you avoid the pocket problem but give up some control.
+?1 A drug for a chronic disease causes a rare, serious reaction in 1 of 5,000 people, usually after a month. Which way of stepping in makes this easiest to manage?
+- Editing the gene, because a single treatment limits total exposure | One treatment, but the change can't be undone when the reaction appears.
+- Silencing the message, because it stops the protein being made at all | The effect can last months after the reaction starts.
++ Blocking the protein, because the effect fades when dosing stops | Right. Being able to stop is a safety feature in its own right.
+- Replacing the gene, because it adds a copy and leaves the old intact | The added copy keeps working. There's no off switch.
+?1 A disease is caused by _too much_ of a floppy protein with no pocket. The protein is made only in the liver. Which approach fits best?
+- A small molecule that blocks the protein's active site | It's floppy, with no pocket, so there's nothing to fill.
+- An antibody that mops up the protein inside liver cells | Antibodies don't normally get inside cells.
+- An mRNA drug that delivers a healthy version of the protein | The problem is too much protein, not a faulty or missing one.
++ An siRNA that destroys the message before it's read | Right. No pocket needed, and the liver is the easiest organ to reach.
+# A drug made of information
+An mRNA vaccine gives cells a temporary message for one viral protein. Your cells make it, your immune system learns it, and the message is gone in days. It doesn't enter the nucleus and has no tools to change DNA.
+Bare RNA is destroyed within minutes. The fatty bubble around it, a {lipid nanoparticle}, is half the invention.
+?1 A company wants to use mRNA to replace a missing liver enzyme for life. What's the main limitation it must plan for?
++ The effect fades, so patients will need repeated doses for life | Right. The message is temporary. That's ideal for a vaccine and less so here.
+- The message may join the patient's DNA after repeated doses | It lacks the tools to do that.
+- The liver can't read messages that come from outside the body | It reads them well. That's why the idea is attractive.
+- The enzyme will be made in the nucleus, where it can't work | Proteins are made outside the nucleus.
+# Editing in practice
+Casgevy (first approved in late 2023) edits a patient's own blood stem cells outside the body. It doesn't repair the sickle cell mutation. It switches off a gene that normally silences **fetal** haemoglobin, so that healthy form takes over. In July 2026 US approval was extended to children aged two and over.
+?1 Why was switching off a silencer easier than repairing the sickle mutation itself?
+- The sickle mutation sits in a part of DNA that editors can't reach | It can be reached. Other approaches do aim to correct it.
+- The silencer gene is active only in the red cells of sick patients | It's active in healthy people too.
++ Breaking a gene is simpler than rewriting one letter precisely | Right. A cut that heals imperfectly is enough to disable something.
+- Fetal haemoglobin can be made without any changes to stem cells | The change is made in the stem cells, so it lasts.
+# Where drugs hide in the exceptions
+HIV writes RNA back into DNA using its own enzyme, {reverse transcriptase}. You don't rely on that enzyme, so blocking it harms the virus far more than you.
+The habit to keep: look for something the enemy must do that you don't.
+?= Match each medicine to the step where it acts.
+Inclisiran = Destroys a message before it's read
+Casgevy = Changes DNA in blood stem cells
+A statin = Blocks a finished protein
+An mRNA vaccine = Supplies a temporary message
+! Each step has its own balance between control, lasting effect and delivery.
+win: The later you step in, the easier it is to stop. The earlier you step in, the longer it lasts.
+src: FDA expands Casgevy to children aged two and over, July 2026 | https://www.goodwinlaw.com/en/insights/blogs/2026/07/fda-expands-indication-for-vertexs-casgevy-to-children-aged-two-years-and-older
+
+@ neurons | Nerves and the wall around the brain | 5
+why: Name the places a brain drug can act, and the reasons most of them fail.
+# Electricity, then chemistry
+A nerve cell fires an all-or-nothing electrical spike. A stronger signal means **more** spikes, not bigger ones. At the end, the spike triggers the release of a {neurotransmitter} across a tiny gap, the {synapse}.
+[[F_SYNAPSE]]
+# Four places to act
+After release, the messenger binds a receptor and is then cleared, either pumped back ({reuptake}) or broken down.
+| Act on | Example |
+| Receptor | Opioids, antipsychotics |
+| Volume control ({allosteric}) | Benzodiazepines |
+| Reuptake pump | SSRI antidepressants |
+| Breakdown enzyme | Donepezil in Alzheimer's |
+?1 A nerve has stopped releasing messenger X almost entirely. Which type of drug could still produce a strong effect?
+- A reuptake blocker, because it keeps X in the gap for longer | There's almost no X to keep.
+- A breakdown blocker, because it stops the last of X being lost | It protects very little.
+- A volume control, because it makes receptors more sensitive to X | It amplifies a signal that's nearly absent.
++ A receptor activator, because it doesn't need any X to be there | Right. It replaces the messenger. The other three only stretch what's released.
+# Two do most of the talking
+{Glutamate} excites and {GABA} calms. Tip the balance towards excitation and you risk a seizure. Tip it too far the other way and you get sedation, then stopped breathing.
+Dopamine and serotonin mostly **adjust the volume** across wide regions.
+?1 Alcohol and benzodiazepines are each survivable at moderately high doses, but together they can kill. What's the best explanation?
++ Both push the same calming system, by different routes, at once | Right. Their effects add up, so the usual ceiling no longer protects.
+- One stops the liver from clearing the other, so its level soars | There's some overlap in clearance, but it isn't the main danger.
+- One blocks glutamate and the other GABA, so both systems shut down | Blocking GABA would excite the brain, not calm it.
+- Both bind the same site on the receptor, so the effect is doubled | They act at different sites. Sharing one would make them compete.
+#! The wall
+The brain's blood vessels are sealed tight, and pumps such as {P-glycoprotein} throw foreign molecules back out. A drug must get in **and** avoid being thrown out. Ordinary antibodies barely enter.
+[[F_BBB]]
+?1 Compound C reaches a brain level only 3% of its blood level. In mice bred without P-glycoprotein, it reaches 60%. What should the chemists change?
+- Make it greasier, so that it can dissolve through the cell membranes | It already crosses well once the pump is gone.
+- Make it smaller, so that it can slip between the tightly joined cells | Those gaps are sealed even to small molecules.
++ Make it a poorer fit for the pump, while keeping its fit for the target | Right. The pump explains nearly the whole gap.
+- Make it bind less to blood proteins, so that more is free to enter | That wouldn't differ between the two kinds of mice.
+# Hard even once you're in
+- **Same receptor, many circuits.** You can choose a molecule to hit, not a circuit.
+- **Soft measurements.** Mood and pain are rated on scales, and many people improve on {placebo}.
+- **Weak animal models.** A mouse can have a seizure. It can't tell you about despair.
+?n A depression trial fails. The drug reached the brain and blocked its target fully. Which explanations are still possible? Pick all that apply.
++ The placebo group improved so much that a real effect was hidden | High placebo response is a classic way to lose a true signal.
++ The target doesn't matter for depression in people | Full engagement with no benefit points towards the biology.
+- The drug was pumped out of the brain before it could act | It blocked its target fully, so that didn't happen.
+- The dose was too low to occupy enough of the target | Same reason: the target was fully blocked.
+win: In brain drugs, getting in is only the first filter. Staying in, measuring benefit and hitting the right circuit are the others.
+
+@ cnsdrugs | How brain drugs work (and what we don't know) | 6
+why: Explain the famous brain medicines honestly, including the parts nobody understands.
+# The SSRI puzzle
+SSRIs block the serotonin pump **within hours**. Mood usually lifts over **weeks**. So the first chemical change can't be the whole story. Slower changes in receptors and connections probably matter, but the details aren't settled.
+The simple idea that depression is "low serotonin" isn't well supported.
+?1 Which finding would most directly challenge the claim "SSRIs work by raising serotonin levels"?
+- Some patients get better on an SSRI while others don't respond | Mixed response fits many mechanisms, including that one.
+- Serotonin is found in the gut in larger amounts than the brain | True, but it doesn't test the claim about mood.
++ Serotonin rises on day one, but mood takes weeks to improve | Right. If the rise were enough, relief should come with it.
+- Drugs that act on noradrenaline also help some depressed people | That shows another route exists. It doesn't rule this one out.
+# A ceiling, and how it breaks
+Benzodiazepines boost the brain's own calming signal, so there's a limit to what they can do alone. Older barbiturates could open the channel **by themselves** at high doses, with no ceiling, and overdoses were often fatal.
+?1 Two sedatives are tested in cells with no GABA present. S1 does nothing. S2 opens the channel strongly at high dose. What does this predict about overdose?
+- S1 is riskier, because users may take more when it seems weak | It isn't weak in the brain, where GABA is present.
++ S2 is riskier, because its effect doesn't depend on GABA | Right. It has no natural ceiling, much like a barbiturate.
+- S1 is riskier, because GABA in the brain will add to its effect | GABA is what gives S1 its effect, and also its limit.
+- Both are equal, because they calm by opening the same channel | Same channel, but one needs permission and the other doesn't.
+#! The cleverest pair in medicine
+Parkinson's is a loss of {dopamine}. But dopamine can't enter the brain. So patients take **levodopa**, which is carried in and turned into dopamine there.
+The catch: the same conversion happens in the body, causing nausea. The fix is **carbidopa**, which blocks that enzyme but **can't enter the brain**.
+?1 A chemist "improves" carbidopa so that it enters the brain easily. What happens to a patient taking it with levodopa?
+- Better movement, because levodopa is now protected everywhere | Protected everywhere means converted nowhere.
+- More nausea, because extra levodopa is converted in the body | The body's enzyme is still blocked.
+- No difference, because levodopa enters by its own carrier | It still gets in, but what happens next has changed.
++ Worse movement, because levodopa isn't converted in the brain | Right. Being shut out of the brain was the whole point.
+# One receptor, three addresses
+Antipsychotics mostly block the dopamine D2 receptor. That eases psychosis in one pathway, causes stiffness in a second and raises prolactin in a third.
+In September 2024 a different approach was approved: xanomeline-trospium (Cobenfy) activates {muscarinic receptor|muscarinic receptors} instead. Trospium stays out of the brain and blocks the side effects elsewhere, the same trick as carbidopa.
+?1 A new D2 blocker is a thousand times more selective for D2 than older drugs. What should you expect about stiffness and tremor?
+- They disappear, because they came from hitting other receptors | They come from D2 itself, in the movement pathway.
+- They disappear, because a selective drug can be given at a low dose | The dose that blocks D2 in one pathway tends to block it in another.
++ They remain, because D2 is also needed in the movement pathway | Right. Being selective for a molecule isn't being selective for a place.
+- They worsen, because more drug is now free to reach every pathway | Selectivity doesn't by itself raise D2 blockade at a matched dose.
+# Amyloid: thirty years, still arguing
+Alzheimer's brains contain clumps of {amyloid}. The antibodies lecanemab and donanemab clear it and were approved after trials showed a modest slowing of decline, with a risk of brain swelling and small bleeds.
+In April 2026 a Cochrane review pooled trials of anti-amyloid antibodies and judged the clinical effects trivial or absent on average. Critics said it mixed older failed drugs with the newer ones. **Clearing a marker and helping a patient are different claims.**
+?1 What makes the amyloid story hard to settle, even with several large trials?
+- The antibodies fail to remove amyloid, so the idea is still untested | They remove it very well.
+- The trials had no placebo groups, so any benefit can't be measured | They did have placebo groups.
+- Amyloid can't be seen in living people, so doctors can't confirm it | Brain scans show it clearly.
++ Amyloid clears, but the benefit is small enough to dispute its value | Right. The mechanism works. The argument is about whether it matters enough.
+?= Match each pair of drugs to why they're given together.
+Levodopa + carbidopa = Block an enzyme in the body but not in the brain
+Xanomeline + trospium = Block receptors in the body but not in the brain
+Benzodiazepine + opioid = Dangerous, because both slow breathing
+! The first two use the blood-brain barrier as a tool. The third is a combination doctors try to avoid.
+win: Many brain drugs work by turning a dial we only partly understand. Be clear about what is measured and what is assumed.
+src: Cochrane review of anti-amyloid antibodies, 2026 | https://www.cochrane.org/evidence/CD016297_are-medicines-anti-amyloid-monoclonal-antibodies-reduce-build-abnormal-proteins-brain-effective
+
+@ pain | Pain and how to stop it | 5
+why: Choose where on the pain route to act, and predict the side effects that follow.
+# Four stations
+Pain starts at a nerve ending, travels along the nerve, passes through the spinal cord and is felt in the brain. Where you act decides what the drug is like.
+[[F_PAIN]]
+# At the injury
+Injured tissue makes {prostaglandin|prostaglandins}. They don't cause pain directly. They make nerve endings touchier, so a light touch hurts. Ibuprofen and similar drugs block the COX enzymes that make them.
+- **COX-1** also protects the stomach lining.
+- **COX-2** is the main one in inflammation, but also makes a substance that protects blood vessels.
+?1 Rofecoxib blocked COX-2 with excellent selectivity, spared the stomach and was withdrawn in 2004 over heart attacks. What's the right lesson?
+- Its selectivity was poor, so it also hit an unknown heart protein | Its selectivity worked as designed.
++ Its target had a second job that mattered in the blood vessels | Right. The chemistry was fine. The biology of the target was incomplete.
+- Its trials were too short for any drug to show stomach damage | Stomach safety was real. The heart risk was the surprise.
+- Its dose was too low, so inflammation damaged the vessels instead | Risk was linked to taking more of it, not less.
+#! One receptor, three places
+Opioids act on the mu receptor in pain pathways. The same receptor also sits in circuits for **breathing** and **reward**.
+With repeated use, tolerance to pain relief can build faster than tolerance to slowed breathing. So the safety margin **shrinks**.
+?1 After months on an opioid, a patient needs four times the original dose for the same relief. Their breathing has adapted only enough to tolerate about twice the dose. What has happened?
+- The margin has widened, because the body is now used to the drug | It's used to it unevenly. Relief faded faster than risk.
+- The margin is unchanged, because both effects use one receptor | Same receptor, but the two effects adapt at different speeds.
+- The margin no longer matters, because tolerance protects breathing | Only partly. Tolerance to slowed breathing is incomplete.
++ The margin has narrowed, because relief has faded faster than risk | Right. The dose they need has moved closer to the dose that harms.
+# Staying out of the brain
+Suzetrigine blocks a sodium channel, Nav1.8, found mainly in pain nerves outside the brain. No reward circuit, no breathing centre. It was approved in January 2025 for _acute_ pain.
+Longer-lasting pain has been harder. In a phase 2 sciatica study, patients improved about as much on placebo as on the drug.
+?1 How does suzetrigine avoid the main dangers of opioids?
+- It binds the mu receptor only in pain pathways and not in breathing ones | It doesn't act on the mu receptor at all.
+- It binds the mu receptor weakly, so the effect on breathing stays small | Same problem: wrong target.
++ It acts on nerves outside the brain, where those dangers don't arise | Right. Safety came from location, not from a more selective opioid.
+- It acts in the brain, but is cleared before it can cause any craving | Its target is mostly outside the brain.
+?1 In the sciatica study, drug and placebo groups both improved by about 2 points out of 10. What can you conclude?
+- The drug works, because its patients improved by a useful amount | So did the placebo group.
++ The study can't tell whether the drug adds anything over placebo | Right. Improvement counts only in comparison with the control group.
+- The drug is harmful, because it did no better than a dummy pill | No extra benefit isn't the same as harm.
+- The placebo contained an active ingredient that relieves pain | Expectation, natural recovery and attention can produce this.
+# When the alarm itself is faulty
+In {neuropathic pain}, the nerve is damaged and fires for no reason. Anti-inflammatory drugs do little. Drugs that calm nerve firing, such as pregabalin, or that boost the brain's own pain brake, such as duloxetine, work better.
+?1 A trial of an anti-inflammatory enrols 300 people with "chronic back pain". Half have inflamed joints and half have damaged nerves. The overall result is negative. What's the most useful next step?
+- Repeat it with 3,000 mixed patients, to increase statistical power | It might find a tiny average effect, but the dilution remains.
+- Repeat it with a higher dose, to overcome the pain signal in all | The nerve-damage group doesn't have the problem this drug fixes.
++ Repeat it in the inflamed group, where the mechanism should apply | Right. A real effect may have been diluted by patients it could never help.
+- Drop the drug, since a fair test in real patients has now failed | Fair, but not informative about the group it was meant for.
+win: Where a pain drug acts decides its risks. And "pain" is several diseases, so matching drug to type matters.
+src: Vertex pain portfolio update | https://pharmaphorum.com/news/vertex-smarting-pain-portfolio-setback
+
+@ cardio | Heart, vessels and cholesterol | 6
+why: Follow blood pressure and cholesterol drugs one step at a time, and see why close neighbours behave differently.
+# Pressure is a product
+= blood pressure = heart output × resistance of the vessels
+Drugs can slow the heart, relax vessels or reduce fluid. The body pushes back, so many patients need two or three drugs that act on different parts.
+?1 A patient's blood pressure drops on one drug, then creeps back up over a month at the same dose. What most likely explains it?
+- The drug is being cleared more slowly by the kidneys each week | Slower clearance would raise levels and lower pressure further.
++ The body has raised another part of the equation to compensate | Right. That's why a second drug on a different part often helps.
+- The vessels have become permanently stiffer because of the drug | A month of treatment doesn't do that.
+- The drug's target has mutated, as it does in many cancers | Healthy tissue isn't evolving like a tumour.
+# The kidney's pressure system
+When pressure falls, the kidney releases {renin}. That leads to {angiotensin II}, which tightens vessels and triggers {aldosterone}, which holds on to salt.
+[[F_RAAS]]
+#! One step apart
+- **ACE inhibitors** block the enzyme that makes angiotensin II. That enzyme also breaks down {bradykinin}, which then builds up and can cause a dry cough.
+- **ARBs** block angiotensin II's receptor instead. Bradykinin is left alone, so cough is uncommon.
+?1 A new drug stops the liver from making the starting material of this whole pathway. Compared with an ACE inhibitor, what should you predict about cough?
+- More cough, because the entire pathway is shut down at the source | The cough doesn't come from this pathway being off.
+- The same cough, because angiotensin II falls in both cases | Low angiotensin II isn't the cause. Bradykinin is.
+- Less cough at first, then the same once bradykinin adjusts | Nothing here would cause bradykinin to build up later.
++ Less cough, because the enzyme that clears bradykinin still works | Right. The side effect belongs to the enzyme's second job.
+# A new way in: 2026
+Baxdrostat (Baxfendy), approved in May 2026, blocks the enzyme that makes aldosterone. The challenge was selectivity: a close relative, 93% identical, makes the stress hormone {cortisol}, which you need.
+?1 Why did it take so long to make a safe drug against the aldosterone-making enzyme?
+- Aldosterone was only recently found to influence blood pressure | Its role has been known for decades.
+- The enzyme has no pocket, so no small molecule could be found | It has one. The trouble is that a relative shares it.
++ Its close relative makes cortisol, which has to be left alone | Right. It's the selectivity problem again, this time with a vital neighbour.
+- Its product is made in the brain, where few drugs can reach | It's made in the adrenal glands.
+# How statins really work
+Statins block cholesterol-making in the liver. The liver responds by putting out **more LDL receptors** to pull cholesterol from the blood. That extra clearing does most of the work.
+{PCSK9} destroys those same receptors. So statins make the liver build more, and PCSK9 drugs stop them being lost.
+?1 A patient is born with **no working LDL receptors**. How well should a statin and a PCSK9 blocker work?
++ Both poorly, because each relies on those receptors to clear LDL | Right. With no receptors, neither can increase the clearing.
+- Statin well and PCSK9 blocker poorly, as only one needs receptors | The statin's main effect also runs through the receptors.
+- PCSK9 blocker well and statin poorly, as it acts outside the cell | Where it acts isn't the point. There are no receptors to save.
+- Both well, because each one lowers cholesterol in its own way | Different first steps, same final route.
+# When the body's fix is the problem
+In long-term heart failure, stress hormones drive the weak heart harder. It seemed mad to slow it with a beta-blocker. Yet started low and raised carefully, beta-blockers **prolonged life**. The body's response had become part of the disease.
+SGLT2 inhibitors, made for diabetes, are now used for heart failure and kidney disease, even in people without diabetes.
+?1 A drug blocks a reaction the body uses to cope with a disease. Patients feel slightly worse in the first week. What does the beta-blocker story suggest?
+- Stop at once, since blocking a natural response can't be helpful | Beta-blockers showed that it can be.
+- Double the dose, since the early decline shows that it's working | An early decline isn't proof of benefit, and speed is risky here.
+- Ignore outcomes, since a sound mechanism is enough to continue | The mechanism looked wrong at first. Trials settled it.
++ Go slowly and measure outcomes, since the response may do harm | Right. Only long-term results can tell help from harm.
+win: Always ask what else your target does. ACE and bradykinin, COX-2 and vessels, statins and receptors: the second job decides the story.
+src: Baxdrostat approval, May 2026 | https://www.hcplive.com/view/fda-approves-baxdrostat-uncontrolled-hypertension-background-therapy
+
+@ immune | The immune system | 5
+why: Explain why the first infection is slow, the second is fast, and why calming immunity has a price.
+# Two teams
+[[F_IMMUNE]]
+- **{Innate immunity|Innate}:** acts within hours, recognises general danger signs, remembers little.
+- **{Adaptive immunity|Adaptive}:** takes days, recognises one exact shape, remembers for years.
+?1 A vaccinated person and an unvaccinated person catch the same virus. By day 3 the vaccinated person has high levels of matching {antibody} and the other doesn't. Why?
+- The vaccinated person's innate system now reacts more quickly | Innate cells don't make matching antibodies.
+- The vaccinated person's antibodies had stayed high since the jab | They often fade. The fast rebound comes from memory cells.
++ The vaccinated person starts with many more matching cells | Right. The slow part, growing a large matching team, is already done.
+- The vaccinated person's cells now recognise more viral shapes | Memory is about recognising a known shape faster, not more shapes.
+# Matching a shape you've never met
+Your body makes billions of immune cells, each with a random receptor. Most will never be used. When one fits an invader, it multiplies into an army. That growth takes days, which explains the delay.
+?1 A new drug speeds up how quickly immune cells **recognise** a virus but not how quickly they **multiply**. What happens to the first response to a new virus?
+- It becomes nearly instant, since recognition was the slow step | Recognition isn't what takes most of the week.
+- It becomes slower, since cells act before they're fully ready | Nothing here delays them.
+- It becomes stronger, since more kinds of cell now join the fight | The number of matching kinds hasn't changed.
++ It improves only slightly, since growing the army sets the pace | Right. Speeding up a step that isn't the bottleneck gains little.
+# Showing your papers
+Almost every cell displays scraps of its inner proteins on a holder called {MHC}. {T cell|T cells} inspect them. A strange scrap means the cell is infected or cancerous, and it's killed.
+That's how the immune system sees **inside** cells, where antibodies can't go.
+?1 A tumour carries a mutated protein deep inside its cells. Which immune approach could notice it?
+- Antibodies, because they can bind the mutated part directly | They can't normally get inside.
++ T cells, because a piece of it can be shown on the surface | Right. MHC brings an inside problem to the outside.
+- Antibodies, because the protein leaks whenever a cell divides | Even if some leaked, that wouldn't mark which cells to attack.
+- T cells, because they can pass through the tumour cell's membrane | They touch the surface. They don't go in to look.
+#! The benefit is also the risk
+{Cytokine|Cytokines} are the immune system's messages. One, {TNF}, drives inflammation in rheumatoid arthritis. Blocking it helps enormously. But TNF also helps keep dormant tuberculosis walled in, so patients are tested for TB first.
+This isn't a hidden side effect. It's the same action seen in a different place.
+?1 A company makes a TNF blocker with ten times more selectivity for TNF than its rivals. What happens to the TB risk?
+- It falls about tenfold, in line with the improved selectivity | The risk comes from TNF itself, not from missing it.
+- It disappears, because the risk came from other cytokines | The risk is linked to TNF.
++ It stays much the same, because blocking TNF is the cause | Right. When the target causes the harm, being more precise doesn't help.
+- It rises tenfold, because TNF is now blocked more fully | Selectivity isn't the same thing as degree of block.
+# Resetting instead of suppressing
+{CAR-T} cells, built to kill blood cancers, can also wipe out the {B cell|B cells} behind some autoimmune diseases. In early studies, some patients stopped all other treatment after one dose. As of mid-2026, a therapy for the rare stiff person syndrome was closest to a US filing.
+?n A patient with an autoimmune disease is choosing between a daily immune-suppressing pill and a one-time treatment that clears B cells. Which points are true? Pick all that apply.
++ The pill's effect can be stopped if a serious infection appears | Control is the pill's great advantage.
++ The one-time treatment aims to remove the cells causing the disease | It targets the source, hoping healthy cells will regrow.
+- The pill trains the immune system to ignore the body for good | It suppresses. When you stop, disease often returns.
+- The one-time treatment leaves infection risk unchanged | Losing B cells raises infection risk, at least for a time.
+win: Immune drugs rarely separate benefit from risk, because the same signal that causes disease also guards you.
+src: CAR-T in autoimmune disease, July 2026 | https://www.biospace.com/business/how-kyverna-rode-car-ts-autoimmune-wave-to-the-fdas-door
+
+@ immunoonc | Turning immunity on cancer | 5
+why: Explain why checkpoint drugs work brilliantly in some tumours and not at all in others.
+#! Releasing a brake
+T cells carry a brake called {PD-1}. Healthy tissue uses it to say "stand down". Many tumours press it too, by displaying {PD-L1}. {Checkpoint inhibitor|Checkpoint inhibitors} stop the brake being pressed.
+The drug **doesn't attack the tumour**. It frees T cells that were already there.
+[[F_CHECKPOINT]]
+?1 A tumour has many mutations, but a biopsy finds no T cells inside it at all. How will a PD-1 blocker probably do?
+- Well, because many mutations give T cells plenty to recognise | True in principle, but none have arrived.
+- Well, because PD-1 blockers draw T cells into a tumour | Their main job is releasing T cells already there.
+- Poorly, because the many mutations will have disabled PD-L1 | Nothing here suggests that.
++ Poorly, because there are no braked T cells there to release | Right. Releasing a brake does nothing if there's no engine.
+# Hot and cold
+- **Hot** tumours already contain T cells. They respond best.
+- **Cold** tumours don't. They need something to bring T cells in first.
+Tumours with a DNA repair fault ({MSI-high}) often respond very well, because they produce so many strange protein scraps.
+# The price
+Take off the brake and T cells may attack healthy tissue: gut, skin, lungs, thyroid. Doctors treat it by calming the immune system, often with steroids.
+?1 A patient on a PD-1 blocker develops an inflamed bowel. What does this tell you?
+- The drug is hitting an unintended protein found in the bowel | It's the intended target, active somewhere unwanted.
++ The drug is releasing T cells that were restrained in the bowel | Right. Same action, different place.
+- The drug is failing, since its effect is reaching the wrong site | It may be working in the tumour at the same time.
+- The tumour has spread there and is now under immune attack | Possible in theory, but immune side effects are far more common.
+# Building the soldier
+{CAR-T|CAR-T cells} are a patient's own T cells fitted with an artificial receptor. They don't need MHC to see a target. In some blood cancers they've produced long remissions.
+Solid tumours are harder. Few targets are found **only** on the tumour, and the cells struggle to get in and stay active.
+?1 CD19 is on nearly all B cells, healthy and cancerous. Why is it still a good CAR-T target?
+- Cancerous B cells carry a mutated form that the CAR-T can single out | It's the same CD19. The treatment kills healthy B cells as well.
+- Healthy B cells hide their CD19 whenever they are under attack | They don't. They're wiped out too.
++ People can live without B cells for a while, with infection support | Right. The target is shared, but the loss is tolerable. That's rare in solid tumours.
+- Healthy B cells have a brake that shields them from CAR-T cells | They aren't spared. The loss is managed.
+# Reading the trials
+Ivonescimab blocks PD-1 and {VEGF} at once. In one lung cancer trial it delayed growth from a median of 4.4 to 6.8 months. Survival was 16.8 against 14.0 months, just short of statistical significance (p = 0.057). In November 2026 the FDA declined to approve it in that setting, citing survival.
+?1 What was the FDA's main objection in this case?
++ Slower growth alone didn't prove that patients live longer | Right. Delayed growth looked strong, but the survival result missed its mark.
+- Tumour growth wasn't slowed by enough to be sure it was real | That effect was clear (hazard ratio 0.52).
+- Survival was shorter on the drug, which outweighed the benefit | Survival leaned in the drug's favour. It just wasn't conclusive.
+- The drug blocked two targets, so its effect can't be explained | Dual action wasn't the objection.
+win: Checkpoint drugs release T cells that are already there. No T cells, no benefit.
+src: FDA declines ivonescimab, November 2026 | https://www.biopharminternational.com/view/fda-rejects-summit-s-pd-1-vegf-bispecific-ivonescimab-in-egfr-mutated-nsclc-citing-lack-of-survival-benefit
+
+@ cancer | Cancer as evolution | 6
+why: Explain why targeted drugs work so well at first, and why they so often stop.
+# Many diseases, shared tricks
+Cancer is hundreds of diseases with common abilities: ignoring stop signals, avoiding death, growing a blood supply, spreading.
+- **{Oncogene|Oncogenes}** are stuck accelerators (KRAS, EGFR). You can block them.
+- **{Tumour suppressor|Tumour suppressors}** are failed brakes (p53). You can't block something that's missing.
+?1 Sequencing shows two tumours. Tumour A has an overactive growth enzyme. Tumour B has lost both copies of a brake gene. Which statement is right?
+- Both can be treated by blocking the protein from the altered gene | B has no such protein left to block.
+- B is easier, because the lost brake can be replaced with a pill | Restoring a missing protein is far harder than blocking one.
++ A can be blocked directly, while B needs an indirect approach | Right. For B, look for a weakness that the loss created.
+- Neither can be treated until the other mutations are also known | A's enzyme can be a target on its own.
+# Drivers and passengers
+Tumours carry many mutations. **Drivers** push growth. **Passengers** came along for the ride. A frequent mutation isn't necessarily a driver.
+?1 Which finding best shows that a mutated kinase is a _driver_?
+- It is mutated in 40% of tumours of this type | Common, but some DNA regions simply mutate more often.
+- It is present at very high levels in the tumour | High levels can be a result of the cancer rather than its cause.
+- It is mutated in every cell of one large tumour | It arose early, but an early passenger would look the same.
++ Blocking it makes the tumour cells stop growing | Right. Only testing the effect of removing it shows dependence.
+#! Resistance is evolution
+A tumour holds billions of varied cells. A drug kills the sensitive ones. If a few happen to be resistant already, they inherit the space. The drug **didn't cause** the resistance. It selected it.
+?1 A tumour shrinks by 95% on a new drug, then grows back fully resistant. A sample stored **before** treatment is tested with very sensitive methods. What will it most likely show?
+- No resistant cells, because the drug triggers the mutation | Usually the mutation is there first, and the drug selects for it.
++ A few resistant cells, because they were there from the start | Right. Rare to begin with, common after selection.
+- Mostly resistant cells, because the drug worked only briefly | A 95% shrinkage means most cells were sensitive.
+- No tumour cells, because the sample was taken much too early | The tumour was already there. It was about to be treated.
+?1 Two drugs block a tumour in unrelated ways. One in a million cells resists each drug. Why is giving them **together** better than one after the other?
+- Each drug makes the other one stronger inside the tumour cell | Possible for some pairs, but the logic works without it.
+- The total dose is lower, so healthy tissue has time to recover | Combinations often add side effects.
+- The first drug makes cells sensitive again to the second drug | Not in general, and the case doesn't say so.
++ A cell must resist both at once, which is about one in a trillion | Right. A million times a million. The same thinking made HIV treatable.
+# Using cancer's own weakness
+Cells have backup systems. If a cancer has lost one repair system (_BRCA_), it leans on another ({PARP}). Block PARP and the cancer cell dies, while healthy cells manage. That is {synthetic lethality}.
+The mutation that caused the cancer also exposed it.
+?1 A tumour has lost gene M. Which target is the best example of synthetic lethality?
+- Gene M itself, by putting back a working copy | That's replacement, and very hard to do in every tumour cell.
++ Gene N, which only cells without M need to survive | Right. Healthy cells have M, so they can live without N.
+- Gene N, which all fast-growing cells need to divide | That's ordinary chemotherapy logic. It hits healthy tissue too.
+- Gene M's partner, which stopped working when M was lost | It's already out of action, so blocking it adds nothing.
+# When the wall finally gave way
+KRAS was the classic undruggable oncogene. Sotorasib (2021) covers just one mutant, G12C. Daraxonrasib (August 2026) hits many forms of active RAS and nearly doubled median survival in previously treated pancreatic cancer.
+Expect resistance here too. Cancer keeps evolving.
+?n A targeted drug stops working after a year. Which are plausible explanations worth testing? Pick all that apply.
++ The target has a new mutation that stops the drug from fitting | Like T315I with imatinib.
++ The tumour has switched to another growth signal | A bypass route is very common.
+- The tumour's passenger mutations have begun to break the drug down | Passengers, by definition, don't do anything useful for the tumour.
+- The patient's healthy cells have learned to protect the tumour's target | Healthy cells don't adapt this way.
+win: A tumour is a population that evolves. Plan for the survivors from day one.
+src: FDA: daraxonrasib approval, August 2026 | https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-daraxonrasib-metastatic-pancreatic-adenocarcinoma
+
+@ metabolic | Diabetes, weight and GLP-1 | 5
+why: Explain why GLP-1 drugs are safer than older diabetes pills, and why their design was mostly about time.
+# The thermostat
+After a meal, sugar rises, the pancreas releases {insulin}, and tissues take sugar in. Between meals, {glucagon} tells the liver to release some.
+- **Type 1:** the insulin-making cells are destroyed.
+- **Type 2:** tissues respond poorly, and the pancreas slowly falls behind.
+#! Forcing or amplifying
+- **Sulfonylureas** force insulin out whether or not sugar is high. Sugar can fall dangerously low ({hypoglycaemia}).
+- **{GLP-1}** drugs boost insulin **mainly when sugar is high**. As sugar falls, their effect fades.
+[[F_GLUCOSE]]
+?1 Two patients each take their diabetes drug and then skip lunch. One is on a sulfonylurea and the other on a GLP-1 drug alone. What's the likely difference?
+- Neither is at risk, because both drugs need food to work | A sulfonylurea works whether or not you eat.
+- Both are at equal risk, because both drugs raise insulin | They raise it under different conditions.
++ The first may drop too low, while the second is mostly safe | Right. One forces insulin out, the other waits for sugar to rise.
+- The second may drop too low, because GLP-1 also curbs appetite | Eating less matters, but the insulin effect fades as sugar falls.
+?1 This is the same safety principle you met with benzodiazepines. Which statement captures it?
+- A drug that acts in the brain is safer than one that acts on the pancreas | Location isn't what the two share.
+- A drug that is cleared quickly is safer than one that stays for a week | GLP-1 drugs can last a week and still be safe in this respect.
+- A drug that binds weakly is safer than one that grips its target hard | Strength of binding isn't the shared idea.
++ A drug that boosts the body's signal is safer than one that replaces it | Right. The body keeps its hand on the off switch.
+# The design problem was time
+Your own GLP-1 lasts about 2 minutes before an enzyme destroys it. Semaglutide was made to resist that enzyme and to ride on {albumin} in the blood. Its {half-life} is about a week, so it's a weekly injection.
+?1 What was the key step from natural GLP-1 to a useful medicine?
++ Making it survive for days, since the natural version vanishes | Right. The biology was known. Staying power was missing.
+- Making it bind far more tightly, since the natural version is weak | The natural hormone binds well enough.
+- Making it more selective, since the natural version hits other targets | Selectivity wasn't the obstacle.
+- Making it smaller, since the natural version can't reach its target | It reaches the target, just very briefly.
+# From sugar to weight
+At higher doses these drugs strongly reduce appetite, and weight loss turned out to be a major use.
+- **Tirzepatide** acts on two hormone receptors, GLP-1 and {GIP}.
+- **Retatrutide** adds a third, glucagon. In 2026 trials it cut weight by about 21 to 23% at the top doses over 80 weeks. It isn't approved yet.
+- **Orforglipron** (Foundayo), approved in April 2026, is a small-molecule pill you can take without food rules.
+?1 Oral semaglutide must be taken on an empty stomach with a sip of water. Orforglipron needn't be. Why?
+- It is taken at a higher dose, so losing some of it doesn't matter | Dose isn't the main difference.
++ It is a small molecule, not a {peptide}, so the gut absorbs it well | Right. Peptides are digested like food and barely absorbed.
+- It works inside the gut, so it needn't enter the blood at all | It does enter the blood, and acts at the same receptor.
+- It is injected first, so the tablets only top up its level | It's a pill from the start.
+?1 A trial reports 22% average weight loss with 13% of patients stopping because of side effects, against 3% loss and 5% stopping on placebo. What is the drug's own effect on weight?
+- About 22%, because that is what patients on the drug lost | Some of that would have happened on placebo.
+- About 13%, because side effects account for the remainder | Stopping rates aren't subtracted from weight loss.
++ About 19 points, because the placebo group also lost some | Right. Compare with placebo, always.
+- About 25 points, because the two groups' losses are combined | You subtract, not add.
+win: Amplify the body's own signal and it keeps the off switch. Then make the drug last.
+src: Retatrutide phase 3 results, July 2026 | https://www.hcplive.com/view/retatrutide-meets-phase-3-weight-loss-endpoints-in-2-obesity-trials
+src: Orforglipron approval, April 2026 | https://www.ajmc.com/view/fda-approves-lilly-s-oral-glp-1-orforglipron-for-obesity
+
+@ clearance | How the body gets rid of drugs | 5
+why: Predict which patients will build up too much of a drug, and why.
+# Two exits
+Drugs leave mainly through the **liver** (chemical breakdown) or the **kidneys** (urine). Greasy drugs usually need the liver to make them more water-loving first.
+[[F_CLEAR]]
+# The crowded enzyme
+{CYP3A4} breaks down a large share of medicines.
+- An **inhibitor** slows it, so other drugs build up, often within days.
+- An **inducer** makes the body produce more of it, so other drugs fade over one to two weeks.
+?1 A transplant patient's anti-rejection drug is cleared by CYP3A4. They start rifampicin, a strong **inducer**. What's the main danger, and when?
+- Toxic levels within a day, because the enzyme is blocked | That describes an inhibitor.
+- Toxic levels in two weeks, because the drug slowly builds up | Induction speeds clearance, so levels fall.
+- Rejection within an hour, because the drug is cleared at once | New enzyme takes days to build.
++ Rejection in one to two weeks, because the drug's level drops | Right. More enzyme, less drug, and it takes time.
+#! Turning a problem into a tool
+{Ritonavir} was made as an HIV drug, but it's better known as a powerful CYP3A4 blocker. A small dose keeps **other** drugs in the blood for longer. Paxlovid uses it to protect nirmatrelvir, the part that fights the virus.
+?1 A patient on a CYP3A4-cleared cholesterol drug is prescribed Paxlovid for five days. What's the usual sensible plan?
++ Pause the cholesterol drug, because its level could rise sharply | Right. A short pause is safer than several-fold higher levels.
+- Double the cholesterol drug, because Paxlovid will clear it faster | Ritonavir slows its clearance.
+- Leave out the ritonavir, because it has no action on this virus | Then nirmatrelvir would vanish too quickly to work.
+- Change nothing, because five days is too short for an interaction | Blocking an enzyme works almost at once.
+# When clearing makes a poison
+Paracetamol is mostly cleared safely. A little becomes a toxic by-product, which {glutathione} mops up. In overdose, the safe routes fill up, more goes down the toxic one, and glutathione runs out. The treatment refills it.
+?1 Two people take the same large overdose. One takes a medicine that **induces** the enzyme making the toxic by-product. Who is at greater risk, and why?
+- The other person, because less enzyme means slower clearance | Slower use of the toxic route is protective here.
++ The one on the inducer, because more by-product is formed | Right. Faster breakdown isn't always safer breakdown.
+- Neither, because the amount of paracetamol taken is the same | Same dose, different chemistry.
+- The one on the inducer, because it uses up the safe routes | It speeds up the toxic route rather than filling the safe ones.
+# Your genes set the speed
+People inherit fast, normal or slow versions of some enzymes. **Codeine** is mostly inactive until CYP2D6 turns it into morphine.
+| Version | Codeine does |
+| Slow | Little pain relief |
+| Ultra-fast | Too much morphine, dangerous |
+?1 Another painkiller is **already active** and is _broken down_ by CYP2D6. Who's at most risk of overdose at a normal dose?
+- People with the ultra-fast version, just as with codeine | Reversed: they'd clear it quickly.
+- People with the normal version, since most dosing ignores them | Standard doses are designed for them.
++ People with the slow version, unlike the case with codeine | Right. Here the enzyme removes the active drug instead of making it.
+- Everyone equally, since the drug doesn't need activating | It still needs clearing, and people differ in how fast.
+?1 A drug leaves the body unchanged in urine. An 80-year-old has 40% of normal kidney function. How should the dose usually change?
+- No change, because the liver will take over the work of the kidneys | The drug leaves unchanged, so the liver isn't its route.
+- A higher dose, because less of the drug will reach the kidneys | Less is removed, so levels already run high.
++ A lower or less frequent dose, because it's cleared more slowly | Right. Slower exit means build-up at the normal dose.
+- A shorter course, because older people need less of most drugs | The reason here is kidney function, not age as such.
+win: For any drug, ask how it leaves. Then ask what would block, speed up or slow that exit.
