@@ -91,6 +91,7 @@ src: Google DeepMind on AlphaGenome | https://deepmind.google/en/blog/alphagenom
 why: Judge the claim "genetics points to this gene", which underlies many drug programmes.
 # A dot on a map
 A {GWAS} compares millions of positions between people with and without a disease. The result is a **location** linked to risk. It is not yet a gene, and certainly not a target.
+[[F_GWAS]]
 #! Three gaps to cross
 1. **Which variant?** Neighbours are inherited together ({linkage disequilibrium}), so dozens look equally guilty.
 2. **Which gene?** Most signals lie **between** genes. The nearest gene is a decent guess, not proof.
@@ -137,6 +138,7 @@ src: Who takes part in genetic studies, 2025 | https://pmc.ncbi.nlm.nih.gov/arti
 why: Look at a colourful single-cell plot and ask the questions that matter.
 # From smoothie to fruit salad
 Older methods grind up tissue and report the **average** activity of each gene. {Single-cell sequencing} reads thousands of cells separately, so you see the ingredients rather than the blend.
+[[F_CELLS]]
 ?1 Average activity of gene T in a tumour doubles after treatment. Which could be the reason? Choose the best answer.
 - Each cell makes twice as much T, and the mix of cells hasn't changed | It might, but the average can't show that.
 - Each cell makes the same amount, and fewer of the cells are making T | That would lower the average.
@@ -240,6 +242,7 @@ The {false discovery rate} (FDR) limits the share of your **hits** that are fals
 - About 2,000 false hits, most of them already removed by the correction | That mixes up the 20,000 tests with the 400 hits.
 # The volcano plot
 Each dot is a gene. **Left or right** is how much it changed. **Height** is how sure you are. The interesting ones are high **and** to the side.
+[[F_VOLCANO]]
 ?1 Gene X is very high, but almost in the middle. Gene Y is far to the right, but low. Which description is right?
 - X surely changed, and by a lot. Y may have changed, but only by a little | Being in the middle means a small change. Being far right means a large one.
 - X may have changed, but only by a little. Y surely changed, and by a lot | You've swapped the two kinds of certainty.

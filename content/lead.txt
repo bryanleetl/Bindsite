@@ -99,6 +99,7 @@ A common approach is to divide the total into:
 - **Core:** agreed priorities, planned by the quarter
 - **Open:** small runs that anyone can start without asking
 - **Reserve:** held back for surprises
+[[F_POTS]]
 ?1 A lab gives **all** of its compute to agreed priorities. What's most likely to suffer?
 - Large runs, because the priorities will be competing for the same chips | They're the ones that get everything.
 - Morale, because teams without a priority project will feel left out | Some will. But the deeper loss is what they'd have tried.
@@ -225,6 +226,7 @@ why: Read a deal announcement and see what's really been agreed.
 - **{Milestone|Milestones}:** paid if goals are reached
 - **{Royalty|Royalties}:** a share of sales, if there ever are any
 Lilly's 2026 deal with Insilico was worth up to about $2.75 billion, of which **$115 million** was upfront: around 4%.
+[[F_DEAL]]
 ?1 Two offers for the same work. A: $20 million upfront, up to $2 billion in total. B: $90 million upfront, up to $600 million. Which says more about how much the partner believes in you?
 - A, because its total is more than three times as large as the total of B | "Up to" costs nothing to say.
 - A, because large milestones show belief in the later stages of the work | They're only paid if things go well.

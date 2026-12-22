@@ -18,7 +18,7 @@ function inline(s, where) {
   return esc(s).replace(/\{([^{}|]+)(?:\|([^{}]+))?\}/g, (_, k, d) => { const g = glossary[k.trim().toLowerCase()]; if (!g) { errs.push(`${where}: no glossary entry for "${k}"`); return d || k; } used.add(k.trim().toLowerCase()); return `<span class="j" role="button" tabindex="0" data-k="${esc(k.trim().toLowerCase())}">${d || k}</span>`; })
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[\s(“])_(.+?)_(?=[\s).,;:?!”]|$)/g, "$1<i>$2</i>").replace(/~(\w+)~/g, "<sub>$1</sub>").replace(/\^(\S+?)\^/g, "<sup>$1</sup>");
 }
-const figs = JSON.parse(fs.readFileSync("content/figures.json", "utf8")), figUsed = new Set();
+const figs = (await import("./content/figures.mjs")).default, figUsed = new Set();
 function block(lines, where) {
   let out = "", i = 0;
   while (i < lines.length) {

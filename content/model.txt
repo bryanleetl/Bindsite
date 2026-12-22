@@ -18,6 +18,7 @@ The loss is the model's **only** idea of success. If the loss ignores something 
 - The strong ones are measured badly, and the network has learned the noise | Strong binders are usually measured with more care.
 # Learning rate: the size of each step
 Steps too big and the model jumps past good answers. Too small and it takes forever. This is a {hyperparameter}: a setting that people choose, rather than one the model learns.
+[[F_OVERFIT]]
 ?1 Loss on the training data keeps falling. Loss on the validation data fell for a while and is now **rising**. What's happening, and what would you do?
 - It's still learning, so let it run until both of the losses are falling | Validation loss is heading the wrong way.
 + It's starting to memorise, so go back to the version at the lowest point | Right. That's called {early stopping}.
@@ -49,6 +50,7 @@ win: A model learns whatever lowers its loss, by the easiest route available.
 why: Explain what "attention" does, and why one idea works for language, proteins and molecules.
 # Every piece looks at every other
 Take the sentence "The key didn't fit the lock because **it** was bent." What does "it" mean? You look back and weigh the options. {Attention} does the same: for each piece of the input, the model weighs how relevant every other piece is.
+[[F_ATTENTION]]
 A {transformer} is many layers of attention stacked up. It's the engine of ChatGPT-style models, protein language models, and much of AlphaFold.
 #! Why it suits proteins
 Two amino acids 200 places apart in the chain can touch when it folds. Older methods passed information along step by step and lost it on the way. Attention connects **any two positions directly**.
@@ -89,6 +91,7 @@ win: Attention lets everything look at everything. That's its power, and its cos
 why: Explain how models like AlphaFold 3 and RFdiffusion create structures.
 # Learn to clean up
 Take a real structure. Add a little random noise, then more, until only a cloud is left. Train a model to **undo one step of noise**. To create something new, start with a random cloud and clean it up, step by step. That's {diffusion}, the same idea behind AI image makers.
+[[F_DIFFUSION]]
 ?> Put the steps of **creating** a new structure in order.
 Start with atoms in random positions
 Estimate what the clean structure might be
@@ -132,6 +135,7 @@ why: Describe how it works in four steps, and read its two confidence maps corre
 2. Pass information back and forth between two tables: one of **relatives**, one of **pairs of positions**
 3. Turn the pair table into 3D positions
 4. Feed the result back in and repeat ({recycling})
+[[F_AF2]]
 # The two tables talk
 If positions 40 and 90 change together among relatives, the pair table marks them as likely neighbours. That then helps to read the relatives better. The part that does this is the {Evoformer}.
 #! Triangles
