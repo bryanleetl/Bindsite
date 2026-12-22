@@ -392,7 +392,6 @@ why: Discuss computing budgets sensibly: what more chips buy, and what they don'
 # Two very different bills
 - **{Training}:** a huge cost, now and then. One AlphaFold 3-style model (Chai-1) used 128 chips for 30 days.
 - **{Inference}:** a small cost each time, multiplied by every molecule, every pose and every retry.
-[[F_DMTA]]
 ?1 A lab spends $2 million training a model. It then runs it at $0.05 per prediction on 20 million molecules a month. After a year, which cost more?
 - Training, because it takes weeks on hundreds of chips at full power | $2 million, against 12 months at $1 million.
 + Inference, because small costs add up to $12 million over the year | Right. Success makes the second bill grow.
