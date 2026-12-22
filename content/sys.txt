@@ -90,7 +90,13 @@ The brain's blood vessels are sealed tight, and pumps such as {P-glycoprotein} t
 + The target doesn't matter for depression in people | Full engagement with no benefit points towards the biology.
 - The drug was pumped out of the brain before it could act | It blocked its target fully, so that didn't happen.
 - The dose was too low to occupy enough of the target | Same reason: the target was fully blocked.
+?1 Antidepressants such as SSRIs block the serotonin pump **within hours**, but mood usually lifts after weeks. What does this suggest?
+- The drug needs weeks to get into the brain in useful amounts | The pump is blocked within hours, so it's already there.
+- The pump recovers at first, and gives way after repeated doses | Nothing here suggests the block wears off and returns.
++ The benefit comes from slower changes that the block sets off | Right. The first effect starts a chain of adjustments in the brain. That's also why early results can mislead.
+- The early effect is real, but patients are too unwell to notice | People would notice a real lift in mood.
 win: In brain drugs, getting in is only the first filter. Staying in, measuring benefit and hitting the right circuit are the others.
+src: Getting small molecules across the blood-brain barrier, 2022 | https://pmc.ncbi.nlm.nih.gov/articles/PMC9324459
 
 @ cnsdrugs | How brain drugs work (and what we don't know) | 6
 why: Explain the famous brain medicines honestly, including the parts nobody understands.
@@ -129,10 +135,10 @@ In September 2024 a different approach was approved: xanomeline-trospium (Cobenf
 Alzheimer's brains contain clumps of {amyloid}. The antibodies lecanemab and donanemab clear it and were approved after trials showed a modest slowing of decline, with a risk of brain swelling and small bleeds.
 In April 2026 a Cochrane review pooled trials of anti-amyloid antibodies and judged the clinical effects trivial or absent on average. Critics said it mixed older failed drugs with the newer ones. **Clearing a marker and helping a patient are different claims.**
 ?1 What makes the amyloid story hard to settle, even with several large trials?
-- The antibodies fail to remove amyloid, so the idea is still untested | They remove it very well.
-- The trials had no placebo groups, so any benefit can't be measured | They did have placebo groups.
-- Amyloid can't be seen in living people, so doctors can't confirm it | Brain scans show it clearly.
-+ Amyloid clears, but the benefit is small enough to dispute its value | Right. The mechanism works. The argument is about whether it matters enough.
+- The antibodies clear amyloid, but nobody has compared them with placebo | Large placebo-controlled trials have been done.
+- The antibodies clear amyloid, but too slowly for a trial to pick up | They clear most of it within about 18 months.
+- The antibodies slow the disease, but no one can show that they clear amyloid | Brain scans show it clearly.
++ The antibodies clear amyloid, but help so little that its value is disputed | Right. The mechanism works. The argument is about whether it matters enough.
 ?= Match each pair of drugs to why they're given together.
 Levodopa + carbidopa = Block an enzyme in the body but not in the brain
 Xanomeline + trospium = Block receptors in the body but not in the brain
@@ -140,6 +146,8 @@ Benzodiazepine + opioid = Dangerous, because both slow breathing
 ! The first two use the blood-brain barrier as a tool. The third is a combination doctors try to avoid.
 win: Many brain drugs work by turning a dial we only partly understand. Be clear about what is measured and what is assumed.
 src: Cochrane review of anti-amyloid antibodies, 2026 | https://www.cochrane.org/evidence/CD016297_are-medicines-anti-amyloid-monoclonal-antibodies-reduce-build-abnormal-proteins-brain-effective
+src: FDA: Cobenfy approval, September 2024 | https://www.fda.gov/news-events/press-announcements/fda-approves-drug-new-mechanism-action-treatment-schizophrenia
+src: Critics respond to the Cochrane review, April 2026 | https://www.appliedclinicaltrialsonline.com/view/cochrane-review-anti-amyloid-alzheimerstrials-criticism
 
 @ pain | Pain and how to stop it | 5
 why: Choose where on the pain route to act, and predict the side effects that follow.
@@ -185,6 +193,8 @@ In {neuropathic pain}, the nerve is damaged and fires for no reason. Anti-inflam
 - Drop the drug, since a fair test in real patients has now failed | Fair, but not informative about the group it was meant for.
 win: Where a pain drug acts decides its risks. And "pain" is several diseases, so matching drug to type matters.
 src: Vertex pain portfolio update | https://pharmaphorum.com/news/vertex-smarting-pain-portfolio-setback
+src: Vertex: phase 2 sciatica results, December 2024 | https://www.businesswire.com/news/home/20241218007731/en/Vertex-Announces-Results-From-Phase-2-Study-of-Suzetrigine-for-the-Treatment-of-Painful-Lumbosacral-Radiculopathy
+src: FDA: suzetrigine (Journavx) approval, January 2025 | https://www.fda.gov/news-events/press-announcements/fda-approves-novel-non-opioid-treatment-moderate-severe-acute-pain
 
 @ cardio | Heart, vessels and cholesterol | 6
 why: Follow blood pressure and cholesterol drugs one step at a time, and see why close neighbours behave differently.
@@ -226,12 +236,13 @@ Statins block cholesterol-making in the liver. The liver responds by putting out
 In long-term heart failure, stress hormones drive the weak heart harder. It seemed mad to slow it with a beta-blocker. Yet started low and raised carefully, beta-blockers **prolonged life**. The body's response had become part of the disease.
 SGLT2 inhibitors, made for diabetes, are now used for heart failure and kidney disease, even in people without diabetes.
 ?1 A drug blocks a reaction the body uses to cope with a disease. Patients feel slightly worse in the first week. What does the beta-blocker story suggest?
-- Stop at once, since blocking a natural response can't be helpful | Beta-blockers showed that it can be.
-- Double the dose, since the early decline shows that it's working | An early decline isn't proof of benefit, and speed is risky here.
-- Ignore outcomes, since a sound mechanism is enough to continue | The mechanism looked wrong at first. Trials settled it.
-+ Go slowly and measure outcomes, since the response may do harm | Right. Only long-term results can tell help from harm.
+- Stop now, since a drug that makes patients feel worse is unlikely to help | Beta-blockers made people feel worse first, and then saved lives.
+- Carry on, since feeling worse at first is a sign that the drug is working | An early decline isn't proof of benefit.
+- Raise the dose, since the body will adjust to the drug more quickly | Fast increases are what made beta-blockers dangerous in heart failure.
++ Go slowly, since the body's response may be doing harm in the long run | Right. Then let long-term results decide.
 win: Always ask what else your target does. ACE and bradykinin, COX-2 and vessels, statins and receptors: the second job decides the story.
 src: Baxdrostat approval, May 2026 | https://www.hcplive.com/view/fda-approves-baxdrostat-uncontrolled-hypertension-background-therapy
+src: Aldosterone synthase inhibitors: a review | https://pmc.ncbi.nlm.nih.gov/articles/PMC10348457
 
 @ immune | The immune system | 5
 why: Explain why the first infection is slow, the second is fast, and why calming immunity has a price.
@@ -303,10 +314,10 @@ Take off the brake and T cells may attack healthy tissue: gut, skin, lungs, thyr
 {CAR-T|CAR-T cells} are a patient's own T cells fitted with an artificial receptor. They don't need MHC to see a target. In some blood cancers they've produced long remissions.
 Solid tumours are harder. Few targets are found **only** on the tumour, and the cells struggle to get in and stay active.
 ?1 CD19 is on nearly all B cells, healthy and cancerous. Why is it still a good CAR-T target?
-- Cancerous B cells carry a mutated form that the CAR-T can single out | It's the same CD19. The treatment kills healthy B cells as well.
-- Healthy B cells hide their CD19 whenever they are under attack | They don't. They're wiped out too.
-+ People can live without B cells for a while, with infection support | Right. The target is shared, but the loss is tolerable. That's rare in solid tumours.
-- Healthy B cells have a brake that shields them from CAR-T cells | They aren't spared. The loss is managed.
+- Cancerous B cells carry far more CD19, and healthy ones are left alone | Healthy ones have plenty and are killed too.
+- Healthy B cells are replaced within days, and patients hardly notice | It can take months, and infections are a real risk.
++ Healthy B cells are killed too, and patients can live without them | Right. The loss is tolerable, with support against infections. That's rare in solid tumours.
+- Healthy B cells are killed too, and that helps to calm the side effects | It doesn't. The side effects come from T cells.
 # Reading the trials
 Ivonescimab blocks PD-1 and {VEGF} at once. In one lung cancer trial it delayed growth from a median of 4.4 to 6.8 months. Survival was 16.8 against 14.0 months, just short of statistical significance (p = 0.057). In November 2026 the FDA declined to approve it in that setting, citing survival.
 ?1 What was the FDA's main objection in this case?
@@ -314,6 +325,11 @@ Ivonescimab blocks PD-1 and {VEGF} at once. In one lung cancer trial it delayed 
 - Tumour growth wasn't slowed by enough to be sure it was real | That effect was clear (hazard ratio 0.52).
 - Survival was shorter on the drug, which outweighed the benefit | Survival leaned in the drug's favour. It just wasn't conclusive.
 - The drug blocked two targets, so its effect can't be explained | Dual action wasn't the objection.
+?1 A new drug draws T cells into **cold** tumours. On its own it doesn't shrink them. Should the company test it together with a PD-1 blocker?
+- No, because a drug that fails alone has nothing to add to another | It may do the one job that the other can't.
++ Yes, because one brings T cells in and the other keeps them working | Right. Each fixes a different missing step.
+- No, because the two would compete for the same brake on the T cell | They act on different steps.
+- Yes, because any two cancer drugs together do better than either one | Most combinations add side effects and little else.
 win: Checkpoint drugs release T cells that are already there. No T cells, no benefit.
 src: FDA declines ivonescimab, November 2026 | https://www.biopharminternational.com/view/fda-rejects-summit-s-pd-1-vegf-bispecific-ivonescimab-in-egfr-mutated-nsclc-citing-lack-of-survival-benefit
 
@@ -331,17 +347,17 @@ Cancer is hundreds of diseases with common abilities: ignoring stop signals, avo
 # Drivers and passengers
 Tumours carry many mutations. **Drivers** push growth. **Passengers** came along for the ride. A frequent mutation isn't necessarily a driver.
 ?1 Which finding best shows that a mutated kinase is a _driver_?
-- It is mutated in 40% of tumours of this type | Common, but some DNA regions simply mutate more often.
-- It is present at very high levels in the tumour | High levels can be a result of the cancer rather than its cause.
-- It is mutated in every cell of one large tumour | It arose early, but an early passenger would look the same.
-+ Blocking it makes the tumour cells stop growing | Right. Only testing the effect of removing it shows dependence.
+- It is mutated in 40% of tumours, and hardly ever in healthy tissue | Strong hint, but some DNA regions simply mutate more often in tumours.
+- It is more active in the tumour, and falls when the tumour shrinks | Activity can be a result of the cancer rather than its cause.
+- It is mutated in every cell of the tumour, and so it must have come first | It arose early, but an early passenger would look the same.
++ It is blocked in the lab, and the tumour cells then stop growing | Right. Only testing the effect of removing it shows dependence.
 #! Resistance is evolution
 A tumour holds billions of varied cells. A drug kills the sensitive ones. If a few happen to be resistant already, they inherit the space. The drug **didn't cause** the resistance. It selected it.
 ?1 A tumour shrinks by 95% on a new drug, then grows back fully resistant. A sample stored **before** treatment is tested with very sensitive methods. What will it most likely show?
-- No resistant cells, because the drug triggers the mutation | Usually the mutation is there first, and the drug selects for it.
-+ A few resistant cells, because they were there from the start | Right. Rare to begin with, common after selection.
-- Mostly resistant cells, because the drug worked only briefly | A 95% shrinkage means most cells were sensitive.
-- No tumour cells, because the sample was taken much too early | The tumour was already there. It was about to be treated.
+- None, because the resistant cells appeared after the drug had been started | Usually the mutation is there first, and the drug selects for it.
++ A few resistant cells, because rare ones were there before treatment | Right. Rare to begin with, common after selection.
+- Mostly resistant cells, because the tumour came back in a resistant form | A 95% shrinkage means most cells were sensitive.
+- About 5% resistant cells, because that's the share that didn't shrink | Tempting. But most of that 5% was simply slower to die. True resistant cells are far rarer.
 ?1 Two drugs block a tumour in unrelated ways. One in a million cells resists each drug. Why is giving them **together** better than one after the other?
 - Each drug makes the other one stronger inside the tumour cell | Possible for some pairs, but the logic works without it.
 - The total dose is lower, so healthy tissue has time to recover | Combinations often add side effects.
@@ -389,20 +405,20 @@ After a meal, sugar rises, the pancreas releases {insulin}, and tissues take sug
 # The design problem was time
 Your own GLP-1 lasts about 2 minutes before an enzyme destroys it. Semaglutide was made to resist that enzyme and to ride on {albumin} in the blood. Its {half-life} is about a week, so it's a weekly injection.
 ?1 What was the key step from natural GLP-1 to a useful medicine?
-+ Making it survive for days, since the natural version vanishes | Right. The biology was known. Staying power was missing.
-- Making it bind far more tightly, since the natural version is weak | The natural hormone binds well enough.
-- Making it more selective, since the natural version hits other targets | Selectivity wasn't the obstacle.
-- Making it smaller, since the natural version can't reach its target | It reaches the target, just very briefly.
++ Making it last for days, as the natural hormone is gone in minutes | Right. The biology was known. Staying power was missing.
+- Making it stronger, as the natural hormone hardly binds its receptor | The natural hormone binds well.
+- Making it cleaner, as the natural hormone acts on several receptors | Selectivity wasn't the obstacle.
+- Making it smaller, as the natural hormone is too large to be absorbed | The first medicines were still injected peptides.
 # From sugar to weight
 At higher doses these drugs strongly reduce appetite, and weight loss turned out to be a major use.
 - **Tirzepatide** acts on two hormone receptors, GLP-1 and {GIP}.
 - **Retatrutide** adds a third, glucagon. In 2026 trials it cut weight by about 21 to 23% at the top doses over 80 weeks. It isn't approved yet.
 - **Orforglipron** (Foundayo), approved in April 2026, is a small-molecule pill you can take without food rules.
 ?1 Oral semaglutide must be taken on an empty stomach with a sip of water. Orforglipron needn't be. Why?
-- It is taken at a higher dose, so losing some of it doesn't matter | Dose isn't the main difference.
-+ It is a small molecule, not a {peptide}, so the gut absorbs it well | Right. Peptides are digested like food and barely absorbed.
-- It works inside the gut, so it needn't enter the blood at all | It does enter the blood, and acts at the same receptor.
-- It is injected first, so the tablets only top up its level | It's a pill from the start.
+- It's a {peptide} with a protective coat, and the stomach can't get at it | That's closer to how semaglutide tablets work, and why they're fussy.
++ It's a small molecule, and the gut absorbs it much as it does aspirin | Right. Peptides are digested like food and barely absorbed.
+- It's a {peptide} given in a larger dose, and enough of it survives | It isn't a peptide.
+- It's a small molecule, and it acts in the gut without entering the blood | It has to reach the blood to act on the brain and pancreas.
 ?1 A trial reports 22% average weight loss with 13% of patients stopping because of side effects, against 3% loss and 5% stopping on placebo. What is the drug's own effect on weight?
 - About 22%, because that is what patients on the drug lost | Some of that would have happened on placebo.
 - About 13%, because side effects account for the remainder | Stopping rates aren't subtracted from weight loss.
@@ -456,3 +472,5 @@ People inherit fast, normal or slow versions of some enzymes. **Codeine** is mos
 + A lower or less frequent dose, because it's cleared more slowly | Right. Slower exit means build-up at the normal dose.
 - A shorter course, because older people need less of most drugs | The reason here is kidney function, not age as such.
 win: For any drug, ask how it leaves. Then ask what would block, speed up or slow that exit.
+src: FDA: grapefruit juice and some drugs don't mix | https://www.fda.gov/consumers/consumer-updates/grapefruit-juice-and-some-drugs-dont-mix
+

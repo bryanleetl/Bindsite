@@ -23,19 +23,19 @@ Before binding, a molecule tumbles freely. Once bound it is pinned, and that los
 A flat surface offers too few contacts to cover the fee, so binding there isn't just weak. It's often **too weak to measure at all**.
 [[F_LEDGER]]
 ?1 Two sites on a protein can each make the same type of contact with your molecule. Site A allows 4 contacts and site B allows 12. Binding to B is easily measured. What should you expect at A?
-- About a third of B's affinity, because contacts add up one by one | Energy adds up, but affinity depends on energy exponentially, and the entry fee comes off first.
-- About the same affinity as B, because the contact type is identical | Number matters as much as type. Eight fewer contacts is a huge loss.
-- Weaker affinity than B, but fixable by simply raising the dose | You can't dose your way past binding that never pays its entry fee.
-+ Possibly no detectable binding, because the entry fee is not covered | Right. The fee is similar at both sites, so four contacts may leave nothing over.
+- About a third of B's affinity, as each contact adds the same amount | Contacts share one entry fee, so they don't simply add up.
+- About the same affinity as B, as the kind of contact is identical | One contact against three isn't the same.
+- Much weaker affinity than B, but a higher dose would make up for it | You can't dose your way to a grip that isn't there.
++ Perhaps no affinity at all, as one contact may not cover the entry fee | Right. Below the fee, nothing binds long enough to notice.
 # The hidden player: water
 An empty greasy pocket is full of water that can't form its usual hydrogen bonds. When a drug moves in, that unhappy water escapes to join the rest, and the gain helps hold the drug in place. This is the {hydrophobic effect}.
 So part of a drug's grip is not attraction to the protein. It is water being glad to leave.
 [[F_WATER]]
 ?1 A chemist fills an empty corner of a pocket with a plain greasy group that makes no hydrogen bonds. Affinity jumps tenfold. What's the best explanation?
-+ Trapped water was released from the corner into the surrounding fluid | Right. Displacing unhappy water pays well even when the new group forms no specific bonds.
-- The greasy group formed a strong bond with the protein's surface atoms | Greasy contacts are individually weak. No strong bond is needed to explain this.
-- The larger molecule now tumbles more slowly, so it stays bound longer | Tumbling speed in solution isn't what sets a tenfold gain here.
-- The pocket's own hydrogen bonds were freed up to grip the molecule | The group makes no hydrogen bonds, so the pocket's own don't explain the gain.
++ The new group pushed out trapped water, which was glad to leave the corner | Right. Freed water can pay for a lot of binding, with no new bond to the protein.
+- The new group formed a strong bond, which was missing from the crystal view | A small greasy group has nothing to form a strong bond with.
+- The new group made the molecule heavier, which slows down its escape | Weight isn't what holds a molecule in place.
+- The new group made the molecule more rigid, which always improves binding | Rigidity can help, but not always, and nothing here says it became rigid.
 # Four ways to be undruggable
 | Problem | Example |
 | No fixed shape to bind | MYC, a floppy {transcription factor} |
@@ -77,10 +77,10 @@ People with low cholesterol have fewer heart attacks. But they may also be riche
 A gene variant is dealt at conception, before diet or income. So if a variant that lowers {LDL} also lowers heart disease, lifestyle can't be the cause. This is {Mendelian randomisation}.
 [[F_MR]]
 ?1 A survey finds that people with high blood levels of protein X get more strokes. Which extra finding would most strengthen X as a drug target?
-- A second, much larger survey finds the same link in another country | A bigger survey repeats the same confounding on a larger scale.
-- Protein X is found at high levels inside the blocked brain arteries | It may have arrived because of the damage, not caused it.
-+ People born with variants that lower X have fewer strokes than others | Right. The variant came first and wasn't chosen by lifestyle, so it points to cause.
-- Patients whose X falls after a stroke recover faster than the others | Recovery may lower X, rather than lower X speeding recovery.
+- People with high X have more strokes, and this holds in three countries | Still only a link. Something else may raise both.
+- People with high X have more strokes, and drugs that lower X exist already | Having a drug isn't evidence. You'd need its result.
++ People born with variants that lower X have fewer strokes than others | Right. The variant came first and was dealt at random, so it points to cause.
+- People whose X falls after a stroke recover better than those with high X | Recovery may be what lowers X.
 # PCSK9, the model case
 PCSK9 is a protein that destroys LDL receptors on liver cells.
 - Families with an **overactive** version had very high cholesterol.
@@ -105,18 +105,18 @@ Best of all is an {allelic series}: the more function people lose, the more prot
 > How much it helps
 > A 2024 analysis found that drug mechanisms with human genetic support were 2.6 times as likely to go from phase 1 to approval. The boost was largest when the causal gene was clear. It improves the odds. It doesn't settle the bet.
 ?1 Healthy adults who completely lack protein Q are found. Your drug blocks Q by 95% in 60-year-olds and causes serious side effects. Which explanation fits both facts?
-- The adults must carry an undetected second gene that makes some of the Q | The case states they completely lack it. This throws away the evidence.
-- The drug must be hitting some other protein, since losing Q is harmless | Possible, but lifelong absence doesn't prove that sudden loss is harmless.
-- The side effects must come from the remaining 5% of Q that is still active | Less Q was fine in the adults who have none, so a remnant isn't a likely culprit.
-+ The adults adapted to lacking Q from birth, and the patients could not | Right. Absent from birth and suddenly blocked are different situations.
+- The adults carry a hidden second gene that makes some Q, and the patients don't | The case states they completely lack it. This throws away the evidence.
+- The adults have no Q at all, and the 5% left in the patients is what's harmful | Less Q was fine in the adults, so a remnant isn't a likely culprit.
+- The adults are healthy without Q, and so the harm must be an off-target effect | Possible, but lifelong absence doesn't prove that sudden loss is harmless.
++ The adults adapted to having no Q from birth, and the patients had no such time | Right. Absent from birth and suddenly blocked are different situations.
 # A humbling result
 {Lp(a)|Lipoprotein(a)} is a cholesterol-carrying particle set mostly by your genes. People born with high levels have more heart attacks, so it looked like a model target.
 In November 2026 the HORIZON trial reported on 8,323 patients. The drug pelacarsen cut Lp(a) by 78%. Heart attacks, strokes and heart deaths **didn't change**. Other Lp(a) trials are still running, so the target isn't settled, but strong genetics was not enough here.
 ?1 Which reading of the HORIZON result is best supported so far?
-- The gene studies were confounded, because richer people have lower Lp(a) | Lp(a) is mostly inherited, so wealth isn't a good explanation.
-- The drug was too weak, because a 78% drop leaves most of the Lp(a) behind | 78% is a deep cut. "Too weak" may be part of a story, but the wording here is wrong.
-+ Lowering Lp(a) late, in people with existing disease, may not undo its harm | Right. It's one live explanation: lifelong exposure and late treatment aren't the same.
-- The target is disproved, because a large trial outranks the genetic studies | One drug in one population was neutral. Other trials are still under way.
+- Lp(a) has no role in heart disease, and the gene studies pointed the wrong way | One drug in one population was neutral. Other trials are still under way.
+- Lp(a) does its harm early, and this trial has now shown that beyond doubt | It's a fair idea, but this trial can't show it. It never tested early treatment.
++ Lp(a) may do its harm early, so that lowering it late doesn't undo it | Right. It's one live explanation, not yet a proven one.
+- Lp(a) may need a deeper cut than 78% before patients see any benefit | 78% is already a deep cut, so this is the weaker explanation.
 ?n Which of these would make you trust a genetic clue _more_? Pick all that apply.
 + Several variants show bigger effects on the protein and bigger effects on disease | That's an allelic series, the nearest thing to a natural dose-response.
 + The variant changes the protein itself, so the responsible gene is not in doubt | Knowing the causal gene is where genetic support pays off most.
@@ -153,10 +153,10 @@ Away from that site, small differences pile up. So a side pocket on one relative
 A {positive allosteric modulator} makes a receptor respond better to its natural signal. It adds little when that signal is absent.
 Benzodiazepines do this at the GABA-A receptor. They boost calming signals where the brain is already sending them, which is part of why they're safer than older drugs that can force the channel open.
 ?1 A positive allosteric modulator is given to a tissue that is releasing none of the natural signal. What should happen?
-- A strong effect, because nothing is competing for the receptor | It uses a different site, so competition was never the issue.
-- A reversed effect, because the modulator now acts as a blocker | It doesn't turn into a blocker when the signal is missing.
-- A slow effect, because the modulator has to replace the signal | A pure modulator doesn't stand in for the signal at all.
-+ Little effect, because there is no signal for it to strengthen | Right. It turns up a signal. With no signal, there's nothing to turn up.
+- A strong effect, because there is nothing competing for the same site | It uses a different site, so competition was never the issue.
+- A normal effect, because the modulator's site is still free to bind it | It binds. But on its own, binding does nothing.
+- A slow effect, because the modulator has to stand in for the signal | A pure modulator doesn't stand in for the signal at all.
++ Hardly any effect, because the modulator can only change a signal | Right. It turns up a signal. With no signal, there's nothing to turn up.
 # Pockets that come and go
 A {cryptic pocket} is closed in the usual structure and opens only for moments. KRAS's drug groove was one of these.
 Two ways a drug can end up in one:
@@ -172,11 +172,12 @@ Two ways a drug can end up in one:
 All kinases bind the same fuel, {ATP}, in a similar cleft. When switched **on**, they look alike. When switched **off**, they differ far more.
 Imatinib binds an _off_ shape of its target. It got much of its selectivity from a shape, not from a unique sequence.
 ?1 A company wants a more selective version of a drug that binds the _on_ shape of a kinase. Based on the imatinib story, which plan is most promising?
-- Improve the fit to the on shape until its affinity is unbeatable | The on shape is the one the family shares most closely.
-+ Find a molecule that needs an off shape which few relatives adopt | Right. Off shapes vary more, so demanding one narrows the list of targets.
-- Find a molecule that binds both shapes equally to cover all cases | That keeps the shared on shape in play, so relatives still get hit.
-- Raise the dose of the current drug so the off shape is also filled | A higher dose hits more relatives, not fewer.
+- Improve the grip on the on shape, so relatives can be left out by dose | The on shape is the one the family shares most closely.
++ Look for a grip on an off shape, as relatives differ more in that state | Right. Off shapes vary more, so demanding one narrows the list of targets.
+- Look for a grip on both shapes, as relatives rarely have the two of them | That keeps the shared on shape in play, so relatives still get hit.
+- Improve the grip on ATP's site, so relatives with less ATP are left out | They all hold ATP. It's the most shared part of the site.
 win: The obvious site is usually the shared one. Side pockets, brief openings and off shapes are where selectivity hides.
+src: UCSF: how the KRAS pocket was found, September 2026 | https://www.ucsf.edu/news/2026/09/432706/how-scientists-cracked-undruggable-kras-cancer-mutation
 
 @ gpcr | GPCRs, the workhorse receptors | 6
 why: Explain why a third of medicines target this one family, and why "how much is bound" isn't "how much it works".
@@ -223,17 +224,17 @@ Buprenorphine works this way at the opioid receptor. It eases withdrawal, pushes
 Receptors also recruit {beta-arrestin}, which quiets them and sends signals of its own. A {biased agonist} favours one route.
 The hope was an opioid with pain relief but no slowed breathing. Oliceridine (approved 2020) was built on that idea, yet its real-world separation is modest and the theory behind it has been challenged. An elegant mechanism is a hypothesis about patients, not a result.
 ?1 What does the oliceridine story teach about picking a mechanism?
-+ A drug can hit its designed mechanism and still gain little for patients | Right. Bias was achieved. The clinical difference it was meant to buy was small.
-- A drug can't be made to favour one signalling route over the other one | It was made to. Achieving bias wasn't the problem.
-- A drug with a biased signal is usually weaker, so it needs more dosing | Bias is about direction, not strength. Potency can be high or low.
-- A drug's side effects can be removed once the right route is identified | That was the hope. The link between route and side effect turned out shakier.
++ A drug can hit its designed mechanism, and patients may gain little from it | Right. Bias was achieved. The clinical difference it was meant to buy was small.
+- A drug can be given a biased signal, and that makes it safer for patients | That was the hope. The link between route and side effect turned out shakier.
+- A drug can't be given a biased signal, and earlier lab results were wrong | It was achieved. That wasn't the problem.
+- A drug with a biased signal is weaker, and patients then need a higher dose | Bias is about direction, not strength.
 ?1 Two GPCR drugs have equal affinity. Drug A lifts the signal to 100, drug B to 40. A chemist doubles B's affinity. What happens to B's ceiling in the same cells?
 - It roughly doubles to 80, since twice as much drug is now bound | At high doses the receptors were already full. Tighter binding can't add more.
 - It rises to about 100, since affinity was what held the drug back | A and B had equal affinity from the start, so that wasn't the limit.
 + It stays near 40, since the ceiling reflects what bound drug does | Right. Affinity sets how much you need. {Efficacy} sets how high you can go.
 - It drops below 40, since tighter binding keeps the receptor closed | Tighter binding on its own doesn't lower efficacy.
 win: Occupancy, potency and maximum effect are three different things. In GPCRs, amplification and efficacy pull them apart.
-src: Lorente et al., Nature Reviews Drug Discovery 2025: GPCR drug discovery | https://www.nature.com/articles/s41573-025-01139-y
+src: GPCR drug discovery resource, 2025 | https://www.biorxiv.org/content/10.1101/2025.01.11.632537.full.pdf
 
 @ kinase | Kinases and the shared fuel pocket | 6
 why: Explain why selectivity is the central problem in kinase drugs, and name four ways round it.
@@ -283,14 +284,14 @@ So a drug that competes with ATP can look superb in the assay and 10 to 100 time
 Chronic myeloid leukaemia is driven by BCR-ABL, a fused kinase that's stuck on. Healthy cells don't have it, and the cancer depends on it. Survival now approaches that of the general population.
 Most tumours aren't like this. They rely on several signals and route around a single block.
 > Where the field is now
-> More than 85 small-molecule kinase inhibitors have FDA approval, most of them for cancer. Many are never fully selective, and a few work partly _because_ they hit several kinases.
+> By mid-2025, 85 small-molecule kinase inhibitors had FDA approval, most of them for cancer. Many are never fully selective, and a few work partly _because_ they hit several kinases.
 ?1 A new kinase drug shrinks tumours for four months, then growth resumes. Tests show the kinase is still fully blocked and unmutated. What's the most likely reason?
-- The gatekeeper has changed, so the drug can't enter its pocket | The kinase is unmutated and still blocked.
-+ The tumour is now using another signal to keep itself growing | Right. This is a bypass. The drug still works, but the tumour no longer needs that kinase.
-- The cells have raised their ATP, so the drug is losing its grip | The kinase is stated to be fully blocked, so the drug hasn't lost its grip.
-- The drug has turned from a type II into a type I form over time | Types describe how a molecule binds. A drug doesn't switch between them.
+- The tumour is now carrying a changed gatekeeper that the drug can't get past | The kinase is unmutated and still blocked.
++ The tumour is now relying on another signal to keep itself growing | Right. This is a bypass. The drug still works, but the tumour no longer needs that kinase.
+- The tumour is now making so much ATP that the drug is being pushed out | The kinase is stated to be fully blocked, so the drug hasn't lost its grip.
+- The tumour is now breaking the drug down before it can reach the kinase | Then the kinase wouldn't be fully blocked.
 win: Binding a kinase is easy because they share a pocket. Selectivity comes from what they don't share: off shapes, side pockets and odd cysteines.
-src: FDA-approved kinase inhibitors, 2025 overview | https://pmc.ncbi.nlm.nih.gov/articles/PMC12828158
+src: The 85 kinase inhibitors approved by mid-2025 | https://oncodaily.com/insight/85-fda-approved-drugs-330730
 
 @ channels | Ion channels | 5
 why: Explain how a drug can find sick tissue by its firing pattern alone.
@@ -338,10 +339,10 @@ Their pores are very similar. So chemists turned to the {voltage sensor|voltage 
 Its human genetics are about as good as it gets: no channel, no pain. Yet drug after drug failed in trials. Deep, lasting block of one subtype was hard to reach, and block in adulthood isn't the same as absence from birth.
 Suzetrigine, which blocks Nav1.8, was approved in January 2025 for moderate to severe _acute_ pain.
 ?1 Which summary of Nav1.7 is most accurate?
-- The genetics were misread, because the people without pain had other changes | The link to this gene is among the strongest in human genetics.
-- The target was wrong, because Nav1.8 turned out to carry all pain signals | Both channels contribute. Suzetrigine's success doesn't erase Nav1.7's role.
-- The drugs were too selective, because pain needs several subtypes blocked | Losing Nav1.7 alone is enough to abolish pain in people born without it.
+- The target was sound, but the drugs were too selective to stop all pain | Losing Nav1.7 alone is enough to abolish pain in people born without it.
+- The target was wrong, but the genetics looked strong in a few families | The link to this gene is among the strongest in human genetics.
 + The target was sound, but matching the genetic effect with a drug was hard | Right. Strong validation and practical success are separate hurdles.
+- The target was wrong, but it led scientists to Nav1.8, which carries pain | Both channels contribute. Suzetrigine's success doesn't erase Nav1.7's role.
 # The channel you must not hit
 {hERG} is a potassium channel in the heart with a roomy, sticky inner cavity. Many unrelated molecules get caught in it, which can disturb heart rhythm. Nearly every programme checks for it early.
 win: A channel's state is information. Drugs that prefer busy states find overactive tissue without needing a unique target.
@@ -353,10 +354,10 @@ why: Explain how one drug can block a receptor in the breast and switch it on in
 A steroid is small and greasy, so it slips straight through the cell membrane. Inside, a {nuclear receptor} is waiting. The pair settles on DNA and turns genes up or down.
 No cascade and no second messengers. But making new proteins takes time, so effects arrive in **hours to days** and outlast the drug.
 ?1 A patient takes a steroid tablet. Blood levels peak at 1 hour and are nearly gone by 8 hours. When is the anti-inflammatory effect likely to be strongest?
-- At about 1 hour, because effect follows the level of drug in blood | That suits a drug that works by sitting on a surface receptor.
-+ Several hours in, because new gene activity has to build up first | Right. The receptor changes which proteins get made, and that lags behind the drug.
-- At about 8 hours, because the effect starts once the drug has gone | The drug's departure isn't the trigger. Gene activity starts while it's present.
-- Several days in, because the drug must first collect in the nucleus | The drug reaches the nucleus quickly. The delay comes afterwards.
+- At about 1 hour, because the effect follows the level in the blood | That suits a drug that works by sitting on a surface receptor.
++ At about 6 hours, because the cell first has to make new proteins | Right. The receptor changes which proteins get made, and that lags behind the drug.
+- At about 8 hours, because the effect starts as the drug is leaving | The drug's departure isn't the trigger. Gene activity starts while it's present.
+- After several days, because the cell first has to replace its DNA | The DNA stays as it is. Only its use changes.
 #! Helix 12 decides
 At the end of the receptor sits a short piece called {helix 12}.
 - With an **activating** hormone, it closes over the pocket like a lid. That completes a groove where a {coactivator} docks, and genes turn on.
@@ -453,6 +454,7 @@ One small daily dose is enough, because each day only about a tenth of platelets
 - Platelets absorb aspirin actively, while the vessel cells pump it back out | Neither is the accepted reason. Recovery is the difference.
 - Vessel cells are protected because they use the enzyme only occasionally | They use it regularly. They simply replace it.
 win: Ask two things of any enzyme blocker: what can push it off, and what brings the enzyme back?
+src: Covalent inhibitors: a 2022 review | https://pmc.ncbi.nlm.nih.gov/articles/PMC9786830/
 
 @ affinity | What potency numbers really mean | 6
 why: Read a Kd or IC50 in a paper without being misled.
@@ -508,6 +510,7 @@ You can almost always gain affinity by making a molecule bigger and greasier. Yo
 + If either is covalent, how long was it left to act? | A longer wait makes a covalent drug look stronger.
 - Is 2 nM strong enough for the compound to be a drug? | Sounds sensible, but no single number settles that, and it doesn't test the claim.
 win: Kd belongs to the molecule. IC50 belongs to the experiment. Neither tells you how large the effect can be.
+src: Tonge 2019: measuring how tightly molecules bind | https://pmc.ncbi.nlm.nih.gov/articles/PMC6570549
 
 @ adme | Getting there and lasting: ADME | 6
 why: Explain why a brilliant binder can still make a useless medicine.
@@ -526,10 +529,10 @@ The features that help a drug bind (big, greasy, many contacts) often hurt it he
 - {Bioavailability}: the share of a swallowed dose that reaches the bloodstream intact
 The {therapeutic window} is the band between "works" and "harms".
 ?1 A drug works whenever its level stays above 10, and causes nausea above 100. One 200 mg tablet peaks at 160 and falls below 10 after 9 hours. Which change is the best first try?
-- 100 mg once a day, to bring the peak down below 100 | The peak is fixed at 80, but the level drops below 10 even sooner.
-- 400 mg once a day, to stay above 10 for a longer time | It lasts a bit longer, but the peak doubles and makes nausea worse.
-+ 100 mg twice a day, to lower the peak and refill the gap | Right. Same daily total, with a lower peak and shorter gaps.
-- 200 mg twice a day, to stay above 10 for the whole day | It covers the gap, but every peak still causes nausea.
+- 200 mg twice a day, to keep the peak and close the gap | It covers the gap, but every peak still causes nausea.
+- 400 mg once a day, to raise the peak and close the gap | It lasts a bit longer, but the peak doubles and makes nausea worse.
++ 100 mg twice a day, to lower the peak and close the gap | Right. Same daily total, with a lower peak and shorter gaps.
+- 100 mg once a day, to lower the peak and keep the gap | The peak is fixed at 80, but the level drops below 10 even sooner.
 #! Half-life is a result, not a cause
 Half-life comes from two deeper things:
 = half-life ≈ 0.7 × Vd / CL
@@ -690,3 +693,5 @@ If shapes are nearly free, the bottleneck moves on:
 - Drug companies were slow to adopt them, so the benefit was mostly lost | Uptake was quick. The remaining steps are the slow ones.
 - Approvals lag discovery by a year or two, so the leap is about to appear | The lag is more like 10 years or more, so timing alone can't settle it either.
 win: A structure shows one shape of one protein. Whether it matters, moves or can be bound tightly are separate questions.
+src: Karelina and colleagues, eLife 2023: drug poses in AlphaFold models | https://pmc.ncbi.nlm.nih.gov/articles/PMC10746139
+

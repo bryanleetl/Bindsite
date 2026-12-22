@@ -12,10 +12,10 @@ Training repeats four steps:
 #! It learns what the loss rewards
 The loss is the model's **only** idea of success. If the loss ignores something you care about, the model will too.
 ?1 A model predicts how strongly molecules bind. Its loss is the average error over all molecules, and 98% of them are weak. It turns out to be poor on the strong ones. Why?
-- Strong binders follow different physics, which networks can't represent | Same physics. The network could learn it.
-- Strong binders were seen last, so the model had no time left to learn | Order is shuffled in training.
-+ Being good on the 98% earns nearly all the reward, so the rest is ignored | Right. Change the loss, or the mix of examples, to say what matters.
-- The model is too small, since bigger models are better at rare examples | Size might help a little, but the incentive stays the same.
+- The strong ones follow other rules, and a network can only learn one set | Same physics. The network could learn it.
+- The strong ones are the largest, and the network ran out of capacity | Size might help a little, but the incentive stays the same.
++ The strong ones hardly count, and the loss is nearly all about the weak | Right. Change the loss, or the mix of examples, to say what matters.
+- The strong ones are measured badly, and the network has learned the noise | Strong binders are usually measured with more care.
 # Learning rate: the size of each step
 Steps too big and the model jumps past good answers. Too small and it takes forever. This is a {hyperparameter}: a setting that people choose, rather than one the model learns.
 ?1 Loss on the training data keeps falling. Loss on the validation data fell for a while and is now **rising**. What's happening, and what would you do?
@@ -162,10 +162,10 @@ There were only about 170,000 known structures. So the team had an early version
 - It will become slower, as it has more structures to search through | It doesn't search its training data.
 - It will stop improving, as its predictions contain nothing new | They helped measurably.
 ?1 AlphaFold 2 predicts nearly the same structure for a normal protein and for one with a single harmful mutation. What does this tell you?
-- The mutation is harmless, because the structure hasn't changed | The mutation may still destroy the protein's function.
-- The mutation changes the shape, but by less than the model can draw | Perhaps, but you can't tell from this.
-- The database has an error, because harmful mutations change the shape | Many don't.
-+ Little, because it isn't sensitive to the effect of single changes | Right. It leans on the family as a whole, and one letter barely shifts that.
+- That the mutation is harmless, as harmful ones change a protein's shape | Many don't. They can block a site or make the protein unstable.
+- That the mutation acts elsewhere, as this protein is clearly unaffected | You can't conclude that the protein is fine.
+- That the model is out of date, as newer ones do show single changes | Newer ones struggle with this as well.
++ That the model can't tell, as single changes hardly affect its answer | Right. It leans on the family as a whole, and one letter barely shifts that.
 win: It reads evolution, reasons in triangles, and tells you separately how sure it is about shape and about arrangement.
 src: Jumper and colleagues, Nature 2021: AlphaFold | https://www.nature.com/articles/s41586-021-03819-2
 
@@ -204,10 +204,10 @@ Researchers took a protein that holds ATP and replaced the parts that grip it. I
 # Still a snapshot
 AlphaFold 3 gives still pictures. For one protein it drew the closed shape even without its partner, when it should be open. It also gets handedness wrong in about 4% of test cases, and more runs give better answers for {antibody|antibodies}.
 ?1 For antibodies, AlphaFold 3's best answer kept improving up to 1,000 runs per target. What follows for planning?
-- Accuracy is free, because each extra run costs nothing after training | Each run uses computer time.
-- Training was unfinished, because a complete model needs a single run | More tries help even a finished model.
-+ Computing cost after training can matter as much as training itself | Right. Quality is partly bought with each use, for each target.
-- The model learns from each run, so later runs are better than earlier ones | It doesn't learn between runs. You just get more tries to choose from.
+- Training was cut short, as a finished model would need only a single run | More tries help even a finished model.
+- Training can be cheaper, as running a model many times makes up for it | More tries can't replace what it never learned.
++ Running it can be a major cost, as quality is bought again for each target | Right. For hard cases, computing after training can matter as much as training itself.
+- Running it teaches it, as later answers were better than the earlier ones | It doesn't learn between runs. You just get more tries to choose from.
 win: Co-folding is excellent near what it has seen, and weaker where drug hunters most need it. Ask how similar your case is.
 src: Abramson and colleagues, Nature 2024: AlphaFold 3 | https://pmc.ncbi.nlm.nih.gov/articles/PMC11168924
 src: Runs N' Poses: evaluating generalisation in co-folding | https://sciety.org/articles/activity/10.1038/s41594-026-01797-5
@@ -237,10 +237,10 @@ Remember: 1.4 kcal/mol is about a **tenfold** change in strength.
 # Boltz-2
 Released openly by MIT and Recursion in June 2025. Its makers reported accuracy close to FEP on standard tests, over **1,000 times faster**. An independent 2026 study on two targets found it useful for a first pass but **unable to rank the top 100** compounds.
 ?1 How can both reports be honest?
-- The makers tested an older version, and accuracy fell in later versions | Nothing suggests that.
-- The independent team used it wrongly, since makers know their tool best | Possible, but there's a simpler explanation.
-- The makers used physics as the yardstick, and the others used experiments | It was closer to the reverse.
-+ Sorting good from bad is easier than ranking compounds that are all good | Right. A wide range flatters any method. A narrow one exposes it.
+- The makers tested the model on easy targets, and the others chose hard ones | Perhaps in part. But the two reports measured different things.
+- The makers tested its speed, and the others tested its accuracy | Both looked at accuracy.
+- The makers tested it against physics, and the others against real patients | Neither used patients.
++ The makers tested wide ranges, and the others looked within the best 100 | Right. Sorting good from bad is easier than ranking compounds that are all good.
 ?1 You have a million candidates and can make 50. What's the best way to combine the methods?
 - FEP on all of them, since it's the most accurate method of the three | A million FEP runs would take far too long.
 - Docking on all, then make the best 50, since docking is the fastest | You'd be relying on the weakest ranking.
@@ -268,10 +268,10 @@ In February 2026 Isomorphic Labs described its **Drug Design Engine** (IsoDDE): 
 - **Binding strength:** better than physics-based methods on several public tests, with no lab structure needed
 - **Hidden pockets:** finds sites from the sequence alone
 ?1 Why did the company highlight the **hardest** group rather than its overall score?
-- Because the overall score had gone down, so it needed something better to show | Nothing suggests that.
-- Because the hardest group has the most cases, so its result is the steadiest | Hard groups are often small.
-+ Because doing well on unfamiliar cases is what drug discovery needs most | Right. Easy cases can be solved by memory. New targets can't.
-- Because easy cases had been left out, as is standard practice in this field | They're usually reported as well.
+- Hard cases are the most common ones, so they decide the overall score | They're usually the smaller share.
+- Hard cases were left out of earlier reports, so nobody could compare | AlphaFold 3 had been tested on them.
++ Hard cases are the unfamiliar ones, and new drugs come from those | Right. Easy cases can be solved by memory. New targets can't.
+- Hard cases are the larger molecules, and those need the most compute | "Hard" here means unlike the training data, not large.
 ?1 "More than twice as accurate on the hardest cases." Which question matters **most** for judging how useful this is?
 - Twice as accurate as which version of AlphaFold 3, and on which computer? | Fine detail. The bigger question is the level.
 + What were the two scores? A small number doubled is still small | Right. They were reported as about 23% and 50%, so half of the hardest cases are still wrong.
@@ -280,9 +280,9 @@ In February 2026 Isomorphic Labs described its **Drug Design Engine** (IsoDDE): 
 #! Impressive, and unverified
 The report gives results but not the method, and outsiders can't run the system. One well-known independent scientist called it a major advance on the scale of an "AlphaFold 4", and also said that "we know nothing of the details". Others pointed out that private data from partners may have helped.
 ?1 What's the fairest one-line summary for a board?
-- "It's marketing, because no result counts until others have repeated it." | Too harsh. The tests are public and respected experts took it seriously.
-- "It's proven, because the tests that were used are public and well known." | The tests are public. The system isn't, so nobody else can confirm it.
-- "It's ahead, and rivals can't catch up without the same private data." | A rival developer said he saw room to match it with public data.
+- "It looks like a real advance, proven on public tests that anyone can check." | The tests are public. The system isn't, so nobody else can confirm it.
+- "It looks like a small advance, reported by its maker and praised too much." | The reported gains aren't small.
+- "It looks like marketing, as none of the results come from outside experts." | Too harsh. Respected experts took it seriously.
 + "It looks like a real advance, reported by its maker and not yet repeated." | Right. Credit and caution in one sentence.
 # Generalisation: the prize
 {Generalisation} here means being right about a pocket or molecule **unlike anything seen before**. That's where new medicines are, and where older models drop off.
@@ -322,17 +322,17 @@ In 2025 Chai Discovery reported that **16%** of its designed antibodies bound, w
 - Because fewer than 20 designs would be too few to calculate a hit rate | The aim is a binder, not a statistic.
 - Because more than 20 designs would start to repeat the same solutions | It could make many more different ones.
 ?1 If each design has a 16% chance, about 97% of targets should get a hit from 20 tries. Only 50% did. What does this suggest?
-- The hit rate was overstated, because the two numbers can't both be true | They can.
-- The lab tests missed half of the binders, because weak ones are hard to see | Some perhaps, but there's a simpler reason.
-+ Some targets are easy and others very hard, so the average hides a split | Right. High rates on some, none on others. Ask which group yours is in.
-- The designs were too alike, because the model copies its best solution | It may add to it, but the split between targets explains it.
+- The 16% is too high, and the true rate must be nearer to 4% per design | A 4% rate would indeed give about half. But the 16% was measured, so look for another reason.
+- The 50% is too low, and more tries would have found the missing binders | Perhaps a few. It doesn't explain a gap this large.
++ The 16% is an average, and hides some easy targets and some very hard ones | Right. High rates on some, none on others. Ask which group yours is in.
+- The 50% is an average, and hides some designs that bound several targets | Designs are made for one target each.
 # Binding is the first hurdle
 A useful antibody must also be stable, easy to make, not stick to other things, not trigger the immune system, and **do** something when it binds. The word for the first few is {developability}.
 ?1 A designed antibody binds its target very tightly, exactly where planned. In cells it has no effect. What's the likeliest reason?
-- It binds too tightly, so it can't move on to the next target molecule | Tight binding is rarely the problem for a blocker.
-- It was designed by computer, so it lacks the features of a natural one | Its origin isn't the issue.
-+ The spot it covers isn't one the target needs in order to work | Right. Where you bind decides what happens.
-- It is too large, so it can't get close enough to touch the target | It binds, so it does get there.
+- The antibody holds its target too tightly to be released and used again | Tight binding is rarely the problem for a blocker.
+- The antibody holds its target on the wrong face, as the design had failed | It binds exactly where planned. The plan was the problem.
++ The antibody holds its target at a spot that isn't needed for its function | Right. Where you bind decides what happens.
+- The antibody holds its target in the test tube, but can't enter the cells | Possible for a target inside cells, but antibodies are aimed at targets outside them.
 ?n A company says its AI-designed antibody is "ready for development". What would you want to see? Pick all that apply.
 + That it stays in solution when concentrated for an injection | Without this, it can't become a practical product.
 + That it has the desired effect in cells, and not only binding | Function is the point.
@@ -348,18 +348,18 @@ A {benchmark} is a shared test. Without one, everyone claims victory. With one, 
 #! Every benchmark wears out
 Once a test is popular, people tune for it, and its answers leak into training data. Scores rise faster than real ability.
 ?1 A field's best score on a public test rises from 70 to 92 over five years. On a **new** test of the same skill, all those models score between 68 and 73. What happened?
-- The new test is unfair, because it uses molecules that are less common | It's the same skill on fresh examples.
-- The skill got harder, because easy problems had been solved by then | The skill didn't change.
-+ Most of the gain was specific to the old test, not to the skill itself | Right. The field learned the exam.
-- The models wore out, because older ones do worse on data that is newer | They all scored about the same, new and old.
+- The new test is harder, and its lower scores say little about the models | It's the same skill on fresh examples.
+- The field stopped improving, and newer models are copies of the old ones | Then the old test's scores wouldn't have risen.
++ The field learned the old test, and gained little in the skill behind it | Right. The score rose. The skill hardly did.
+- The older models were better, and newer ones only look good on old data | They all scored about the same on the new test.
 # A real case: the virtual cell contest
 In 2025, over 1,200 teams tried to predict how cells respond when a gene is switched off. Some discovered that simply **making their predictions more extreme** raised one of the scores. The organisers added a new prize based on seven measures.
 And on a third measure, plain average error, almost all did worse than a trivial baseline.
 ?1 What's the main lesson for someone who runs a research team?
-- Contests are a poor use of time, because clever teams will always cheat | They weren't cheating. They optimised what was scored.
-- One measure is best, because several of them make it unclear who has won | One measure is easier to exploit.
-- Complex models are worse, because the best teams were using simple ones | Several winners combined neural networks and statistics.
-+ Whatever you score is what you'll get, so check what else is changing | Right. The same applies to your team's targets.
+- Scores can be exploited, so ask experts to judge the results instead | Experts can be fooled as well, and it's harder to notice.
+- Scores can be exploited, so change them often and don't announce them | Then nobody knows what to aim for.
++ Scores can be exploited, so check what else changes when they go up | Right. The same applies to your team's targets.
+- Scores can be exploited, so choose one that's too simple to be fooled | A single simple score is the easiest to exploit.
 # Simple rivals
 Another 2025 study compared seven deep learning models for predicting the effect of gene changes with very simple methods, such as "assume nothing changes" or "add the two effects". **None** did better.
 ?1 What does that result **not** show?
@@ -401,10 +401,10 @@ why: Discuss computing budgets sensibly: what more chips buy, and what they don'
 #! More compute helps, if something else isn't the limit
 In language, bigger models with more data improve in a **predictable** way ({scaling laws}). In biology, the limit is often **data**, not chips. Making a model ten times larger won't help if it has already squeezed out what 50,000 noisy measurements can teach.
 ?1 You double a model's size and training time. Results on new molecules don't move. What's the best next investment?
-- Doubling it again, because gains often appear after a certain size | Sometimes, but the evidence points elsewhere.
-- Faster chips, because the same training would then finish sooner | The same plateau, sooner.
-- More engineers, because the training code may contain hidden errors | Worth a check, but it isn't the most likely limit.
-+ New and different data, because the model has used up what it has | Right. Find the limit first, then spend there.
+- A model twice the size again, because gains can come late and suddenly | Sometimes, but the evidence points elsewhere.
+- More training on the same data, because the model may still be learning | You already doubled the time, with no change.
+- A better way to tune it, because the settings may be holding it back | Worth a quick check. It isn't the most likely limit.
++ New kinds of data, because the model has used up what it was given | Right. Find the limit first, then spend there.
 # A small model that won
 In a 2026 blind contest to predict how the body handles drugs, about 370 groups took part. The winner leaned on a fairly simple type of model plus **extra private data**, and beat larger general models.
 ?1 What would be the **wrong** conclusion to draw from that?
@@ -422,10 +422,10 @@ Chips are shared, so every big training run means other experiments wait. Good t
 # Who has what
 In 2026 Lilly switched on a supercomputer with 1,016 of Nvidia's latest chips. It lets smaller companies use models built on its data. They improve the models without handing over their own data, by {federated learning}.
 ?1 In federated learning, what actually moves between a small company and the shared model?
-- The company's molecules, with names replaced by random codes | That would still reveal the molecules.
-+ Changes to the model, calculated from data that stays where it is | Right. The learning travels and the data doesn't. Some information can still leak, so it needs care.
-- The company's results, but only averages across all its molecules | Not averages of results.
-- Copies of the model's training data, so the company can add to it | The training data isn't shared either.
+- The company's molecules, with the names and structures replaced by codes | The molecules never leave.
++ Changes to the model, worked out from molecules that never leave the company | Right. The learning travels and the data doesn't. Some information can still leak, so it needs care.
+- The company's results, added up so that no single molecule can be seen | Not results, even added up.
+- A copy of the shared data, so the company can train a model of its own | The other side's data isn't shared either.
 win: Ask what the limit is: chips, data, ideas or lab time. Money spent elsewhere won't show.
 src: Nvidia on Lilly's AI factory, February 2026 | https://blogs.nvidia.com/blog/lilly-ai-factory-live
 src: Lessons from the OpenADMET-ExpansionRx challenge, 2026 | https://www.collaborativedrug.com/cdd-blog/applying-a-focused-modeling-strategy-in-the-openadmet-expansionrx-blind-challenge-lessons-from-top-performers
