@@ -136,7 +136,7 @@ export class Device extends DurableObject {
     let status = 0, reason = "";
     try {
       const auth = await this.env.DEVICE.get(this.env.DEVICE.idFromName("keys")).token(url.origin);
-      const res = await fetch(r.sub.endpoint, { method: "POST", body: await encrypt(r.sub, text), headers: { Authorization: auth, "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "10800", Urgency: "high", Topic: "bindsite-" + kind } });
+      const res = await fetch(r.sub.endpoint, { method: "POST", body: await encrypt(r.sub, text), headers: { Authorization: auth, "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "10800", Urgency: "high" } });
       status = res.status; if (!res.ok) reason = clean(await res.text(), 200);
     } catch (e) { reason = clean(e.message, 200); }
     r.last = { at: Date.now(), kind, status, reason, title };
