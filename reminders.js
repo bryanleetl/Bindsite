@@ -52,8 +52,9 @@
     } catch (e) { return { ok: false, error: e.message }; }
   }
   // Runs on every app open: follows your time zone, and quietly repairs a lost connection.
+  const set = (patch) => { const s = read(); for (const k of ["times", "days", "paused"]) if (k in patch) s[k] = patch[k]; return write(s); };
   async function sync(patch) {
-    if (patch) { const s = read(); for (const k of ["times", "days", "paused"]) if (k in patch) s[k] = patch[k]; write(s); }
+    if (patch) set(patch);
     const s = read(); if (!s.on) return { ok: true, on: false };
     if (where() !== "on") return { ok: false, blocked: true, error: "Notifications are switched off for Bindsite in your phone's settings." };
     const body = Object.assign({ id: id(), tz: tz(), times: s.times, days: s.days, paused: s.paused }, patch || {});
@@ -64,5 +65,5 @@
   const test = () => api("/test", { id: id() });
   const status = () => api("/status", { id: id() });
   async function off() { const s = read(); await api("/forget", { id: id() }); try { const r = await ready, sub = r && (await r.pushManager.getSubscription()); if (sub) await sub.unsubscribe(); } catch (e) {} write(Object.assign(s, { on: false })); return { ok: true }; }
-  window.Reminders = { read, where, enable, sync, test, status, off, ready, ios, installed };
+  window.Reminders = { read, set, where, enable, sync, test, status, off, ready, ios, installed };
 })();

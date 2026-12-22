@@ -1,10 +1,11 @@
 // Turns content/*.txt into data.json and checks every quiz question for giveaways.
 import fs from "fs";
+import { createHash } from "crypto";
 const UNITS = [
-  ["mol", "Targets and molecules", "What makes a protein worth drugging, and how molecules grip it", "#e23d76"],
+  ["mol", "Targets and molecules", "What makes a protein worth drugging, and how molecules grip it", "#d62f69"],
   ["sys", "The body's systems", "How drugs act on nerves, heart, immunity, cancer and metabolism", "#11808f"],
-  ["pipe", "The discovery pipeline", "From an idea on paper to an approved medicine", "#e07a1f"],
-  ["bio", "Bioinformatics", "Reading sequences, genomes, single cells and the key databases", "#178a4f"],
+  ["pipe", "The discovery pipeline", "From an idea on paper to an approved medicine", "#b85a08"],
+  ["bio", "Bioinformatics", "Reading sequences, genomes, single cells and the key databases", "#15804a"],
   ["ai", "AI essentials", "What machine learning can and can't do for drug discovery", "#5b3fd6"],
   ["model", "Inside the models", "Transformers, diffusion, AlphaFold, affinity, antibodies and agents", "#2f6fde"],
   ["lead", "Running an AI research team", "Roadmaps, compute, people, partners, boards and safety", "#b0318f"],
@@ -41,7 +42,7 @@ for (const [u] of UNITS) {
   for (const raw of fs.readFileSync(p, "utf8").split("\n")) {
     const l = raw.trimEnd(); let m;
     if (l.startsWith("//")) continue;
-    if ((m = l.match(/^@ (\S+) \| (.+?) \| (\d+)$/))) { flush(); L = { id: m[1], u, t: m[2], min: +m[3], s: [], src: [] }; if (ids.has(L.id)) errs.push("duplicate lesson " + L.id); ids.add(L.id); lessons.push(L); }
+    if ((m = l.match(/^@ (\S+) \| (.+?) \| (\d+)$/))) { flush(); L = { id: m[1], u, t: esc(m[2]), min: +m[3], s: [], src: [] }; if (ids.has(L.id)) errs.push("duplicate lesson " + L.id); ids.add(L.id); lessons.push(L); }
     else if (!L) { if (l) errs.push(p + ": text before first lesson: " + l); }
     else if ((m = l.match(/^why: (.+)/))) L.why = inline(m[1], L.id);
     else if ((m = l.match(/^win: (.+)/))) { flush(); L.win = inline(m[1], L.id); }
@@ -88,3 +89,12 @@ const g = {}; for (const k in glossary) if (used.has(k)) g[k] = glossary[k].map(
 const f = {}; for (const k of figUsed) f[k] = figs[k];
 fs.writeFileSync("data.json", JSON.stringify({ checked: "2026-12-22", units: UNITS.map(([id, t, d, c]) => ({ id, t, d, c })), lessons, glossary: g, figs: f }));
 console.log("data.json", Math.round(fs.statSync("data.json").size / 1024) + " KB");
+// ---------- version stamp ----------
+// One version number covers every file, so a phone never mixes old and new parts of the app.
+const files = ["index.html", "app.css", "app.js", "reminders.js", "data.json", "manifest.webmanifest", "fonts/nunito.woff2", "icons/icon-192.png", "icons/logo.svg"], h = createHash("sha256");
+const strip = (t) => t.replace(/\?v=\w+"/g, '?v=0"').replace(/const V = "\w*"/, 'const V = "0"');
+for (const n of [...files, "sw.js"]) h.update(/\.(html|js)$/.test(n) ? strip(fs.readFileSync(n, "utf8")) : fs.readFileSync(n));
+const V = h.digest("hex").slice(0, 8);
+fs.writeFileSync("index.html", fs.readFileSync("index.html", "utf8").replace(/\?v=\w+"/g, `?v=${V}"`));
+fs.writeFileSync("sw.js", fs.readFileSync("sw.js", "utf8").replace(/const V = "\w*"/, `const V = "${V}"`).replace(/const FILES = \[.*?\]/, `const FILES = ${JSON.stringify(files.filter((n) => n !== "index.html"))}`));
+console.log("version", V);
