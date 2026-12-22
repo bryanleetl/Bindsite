@@ -17,7 +17,7 @@
   async function api(path, body) {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
     try {
-      const res = await fetch(API + path, body ? { method: "POST", body: JSON.stringify(body), signal: ctl.signal } : { signal: ctl.signal });
+      const res = await fetch(API + path, body ? { method: "POST", body: JSON.stringify(body), signal: ctl.signal, keepalive: true } : { signal: ctl.signal });
       return await res.json();
     } catch (e) { return { ok: false, offline: true, error: "Couldn't reach the reminder service. Check your connection and try again." }; }
     finally { clearTimeout(t); }

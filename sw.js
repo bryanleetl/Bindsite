@@ -1,6 +1,6 @@
 // Bindsite background helper: keeps a full copy of the app for offline use, shows reminders, and opens the app when one is tapped.
 // build.mjs fills in the next two lines. Don't edit them by hand.
-const V = "94046bdd";
+const V = "20d82557";
 const FILES = ["app.css","app.js","reminders.js","data.json","manifest.webmanifest","fonts/nunito.woff2","icons/icon-192.png","icons/logo.svg"];
 const CACHE = "bindsite-" + V, HOME = new URL("./", self.registration.scope).href;
 // Every file must download, and the page must match this version. Otherwise the old copy stays in use and the phone tries again later.

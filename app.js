@@ -308,7 +308,7 @@ function reminders() {
   return header("Reminders", "me") + `<div class="wrap">${b}${remMsg ? `<div class="note" role="status"><p>${esc(remMsg)}</p></div>` : ""}${times}</div>`;
 }
 const picking = () => document.activeElement && document.activeElement.dataset.time !== undefined;
-let pushT; function setRem(patch, now, quiet) { R.set(patch); if (!quiet) draw(true); clearTimeout(pushT); if (!R.read().on) return; pushT = setTimeout(async () => { const out = await R.sync({}); health = out.offline ? Object.assign({}, health, { offline: true }) : out; if (!out.ok) remMsg = "Saved on this phone, but the reminder service couldn't be reached. Bindsite tries again next time you open it."; else remMsg = ""; if (view === "reminders" && !picking()) draw(true); }, now ? 0 : 900); }
+let pushT, pushNow = null; function setRem(patch, now, quiet) { R.set(patch); if (!quiet) draw(true); clearTimeout(pushT); pushNow = null; if (!R.read().on) return; const send = async () => { clearTimeout(pushT); pushNow = null; const out = await R.sync({}); health = out.offline ? Object.assign({}, health, { offline: true }) : out; if (!out.ok) remMsg = "Saved on this phone, but the reminder service couldn't be reached. Bindsite tries again next time you open it."; else remMsg = ""; if (view === "reminders" && !picking()) draw(true); }; pushNow = send; pushT = setTimeout(send, now ? 0 : 900); }
 // An iPhone time wheel fires a change for every turn, so a time is saved once, when the wheel closes.
 function commitTime(el) { const i = +el.dataset.time, v = el.value, t = [...R.read().times], old = t[i]; if (v === old) return; if (!/^\d\d:\d\d$/.test(v)) { el.value = old; return; } if (t.includes(v)) { el.value = old; return toast("You already have a reminder at " + clock(v) + "."); } t[i] = v; setRem({ times: t }, false, true); }
 async function remTest() { remBusy = true; remMsg = "Sending a test…"; draw(true); const r = await R.test(); remBusy = false; remMsg = r.ok ? "Sent. It should arrive within a few seconds. If you don't see it, swipe down from the top of the screen to check your notifications." : "The test failed: " + (r.error || (r.last && r.last.status + " " + r.last.reason) || "unknown problem") + ". Copy this message to Claude."; if (r.last) health = Object.assign({}, health, { last: r.last }); if (view === "reminders") draw(true); }
@@ -359,7 +359,8 @@ document.addEventListener("keydown", (e) => {
 // ---------- opening the app ----------
 let openedOn = "";
 function wake() { const t = today(); if (openedOn && openedOn !== t) { roll(); if (view !== "play") draw(true); } openedOn = t; syncReminders(); if (R) R.ready.then((r) => r && r.update && r.update().catch(() => {})); }
-document.addEventListener("visibilitychange", () => { if (document.hidden) { if (picking()) commitTime(document.activeElement); if (session && session.st !== "end") keepPlace(); } else if (D) wake(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) { if (picking()) commitTime(document.activeElement); if (pushNow) pushNow(); // a change made just before closing the app still gets sent
+    if (session && session.st !== "end") keepPlace(); } else if (D) wake(); });
 addEventListener("storage", (e) => { if (e.key === KEY && !session && D) { load(); look(); draw(true); } });
 if ("serviceWorker" in navigator) { let had = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener("controllerchange", () => { freshVersion = had; had = true; }); }
 addEventListener("error", (e) => { if (!D || !e.message) return; try { localStorage.setItem("bindsite_lasterror", new Date().toISOString() + " " + e.message); } catch (_) {} });
