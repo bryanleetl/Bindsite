@@ -1,0 +1,412 @@
+// SECTION 7: Running an AI research team
+
+@ partner | The partner to a research team | 5
+why: Know what a non-scientist can add to a research team, and how to earn the right to add it.
+# What the job is
+Someone in operations or strategy who works beside research leaders helps them decide what matters, keeps work joined up, spots trouble early, and explains the work to people outside it. You don't make the scientific calls. You make sure the **right calls get made, in time, by the right people**.
+#! Trust comes before influence
+Researchers decide quickly if you're useful. What helps:
+- Learn enough to ask a **specific** question
+- Take work **off** them before adding any
+- Say "I don't know" early
+- Keep every small promise
+?1 You're new. The team is skeptical of "business people". Which first move is most likely to earn trust?
+- Present a new planning process, so that they can see how you'd help | You've added work before you understand theirs.
+- Ask each researcher to explain their project, so that you can catch up | Useful, but it costs them time and gives nothing back yet.
+- Share your record from past roles, so that they know what you can do | Credentials rarely move researchers.
++ Fix something that wastes their time, such as slow access to test data | Right. It's visible, useful, and teaches you how they work.
+# Good questions beat good opinions
+Questions that open things up:
+- "What result would change your mind?"
+- "What does the simple version score?"
+- "What are you waiting for that isn't in your control?"
+?1 A researcher says: "The model is nearly there. It needs a few more weeks." It said the same last month. What's the most useful question?
++ "Which result are you waiting to see, and what will you do if it doesn't come?" | Right. It turns a feeling into a test, without accusing anyone.
+- "Can you promise a date, so that I can let the other teams know when to expect it?" | You'd get a date, not the truth.
+- "Should we add another person, so that it's certain to be ready in a few weeks?" | More people won't fix a problem nobody has named.
+- "Why did it slip, and what can we learn from this for the next project we plan?" | Good later on. Now it puts them on the defensive.
+# Influence without authority
+You'll rarely be anyone's boss. What moves people is showing them **what they gain**, giving them **facts they can check**, and making the good choice the **easy** one.
+?1 Two team leads each want the other to clean a shared data set. Neither reports to you. What should you try first?
+- Take it to their boss, since a shared problem needs someone in charge | Sometimes needed. As a first step, it costs you trust with both.
+- Clean it yourself, since it's quicker than settling who should do it | You may lack the skill, and it teaches them you'll always step in.
++ Show what the mess costs each of them, and suggest how to split the work | Right. Facts they can check plus a fair, easy next step.
+- Leave it for now, since they'll act when it begins to slow them down | It already does. They just can't see it.
+# Translating both ways
+Leaders need to know what a result **means for decisions**. Researchers need to know **why** a decision was made. Losing either half breaks trust.
+?1 The board cuts a project. How do you tell the researchers?
+- "The board has decided. I argued for you, but they wouldn't listen." | It protects you and damages everyone's trust in the board.
+- "Good news: you'll have more time for the projects that matter more." | They'll see through it.
+- "It's paused for the moment, and we may be able to look at it again." | Kind in the moment, but it isn't true.
++ "It's stopped. This is why, this is what would have changed it, and what's next." | Right. Clear, honest and useful for the next decision.
+?1 A senior researcher makes a claim that you suspect is wrong, in front of partners. What do you do?
+- Correct it at once, because partners shouldn't leave with a wrong idea | If you're mistaken, or even if not, you've embarrassed a colleague.
+- Say nothing at all, because you aren't the scientific expert in the room | The partners may act on something wrong.
++ Ask them about it in private right after, and correct the record if needed | Right. You check first, protect the relationship, and still fix the error.
+- Email the partners later, because written corrections are more accurate | Not before talking to your colleague.
+win: Take work away, ask questions with an edge, and be the person who always closes the loop.
+
+@ roadmap | A roadmap for research | 5
+why: Plan work whose outcome nobody can know, without pretending otherwise.
+# Research isn't construction
+A builder's plan lists tasks. A research plan lists **bets**: things that might not work. Pretending that they'll all work gives you a neat chart and nasty surprises.
+#! Write each bet so that it can lose
+A good bet has five parts:
+1. **Question:** what we want to find out
+2. **Why it matters:** which decision it changes
+3. **Test:** the smallest thing that would tell us
+4. **Bar:** the result that means "go on"
+5. **Date:** when we'll look, whatever the result
+?1 Which is the best-written research goal?
+- "Lead the field in antibody design by the end of the year." | How would you know? Which field, by what measure?
+- "Finish training the version 3 antibody model by 30 June." | It's a task. You could finish it and have learned nothing.
+- "Improve the antibody model as much as possible by June." | No bar, so it can't fail or finish.
++ "By 30 June, learn if design works on 5 unseen targets: at least 2 hits." | Right. A question, a test, a bar and a date.
+# A mix of bets
+Balance work that's **likely** to help soon with work that's **unlikely but large**. Many teams set rough shares, such as 70% core, 20% next step, 10% long shots, and then defend them.
+?1 Every quarter, the long shots lose their people to urgent requests. The lead says "we still believe in them". What works best?
+- Remind the team each month that long-term research is important | They agree already. It changes nothing.
+- Move long shots to a yearly plan, when there are fewer urgent requests | There will always be urgent requests.
++ Fix their share in advance, and make leaders agree openly to any raid | Right. It makes the cost visible, and someone has to own it.
+- Drop the long shots, because a plan that isn't followed misleads people | You'd be letting the urgent decide your strategy.
+# Order by what you'd learn
+If one unknown could sink the whole plan, test it **first**, even if it's awkward. It's tempting to begin with the easy parts, which feel like progress.
+?1 A plan has four parts. Parts 1 to 3 are routine and take 5 months. Part 4 has a 70% chance of failing, and without it the rest is worthless. What should come first?
++ Part 4, because its failure would save five months of routine work | Right. Kill the biggest doubt early.
+- Parts 1 to 3, because they'll be needed if part 4 turns out to work | 70% of the time, you've wasted five months.
+- All four at once, because the team will then finish as soon as possible | You'd still waste most of the routine work when part 4 fails.
+- Part 1, because an early success will keep the team's confidence high | It's comfort, not progress.
+# Two kinds of dates
+Give **commitments** for things you control ("we'll have run the test by May"). Give **forecasts**, with a chance attached, for things you don't ("60% that it works").
+?1 The CEO asks, "When will the model find binders for hard targets?" What's the best answer?
+- "By September, and we'll do what it takes to reach that date." | You've promised a discovery.
+- "It's research, so nobody can give you a date for that." | True, and no help to anyone.
+- "By December, to leave some room in case something goes wrong." | Still a promise about something you can't control.
++ "We'll have a clear test by June. I'd say 40% that it passes." | Right. A firm date for the test, honest odds for the outcome.
+?1 Halfway through the quarter, a rival publishes a method that solves one of your bets. What do you do?
+- Carry on, because changing plans in mid-quarter unsettles the team | You'd spend weeks on an answer you could read.
++ Check that it works on your data, then free those people for the next bet | Right. The question got answered, just not by you.
+- Speed up, because your own version has to be out before people adopt theirs | Being second to a solved problem has little value.
+- Stop the quarter's plan, because it was based on what was known before | Only this bet has changed.
+win: Plan the tests, not the discoveries. Biggest doubt first.
+
+@ allocation | Sharing compute and people | 5
+why: Decide who gets scarce chips and time in a way that people accept, even when they lose.
+# Scarce and visible
+In an AI lab, chips are budget, and everyone can see who gets them. Unclear rules lead to lobbying, hoarding and resentment.
+#! Three pots
+A common approach is to divide the total into:
+- **Core:** agreed priorities, planned by the quarter
+- **Open:** small runs that anyone can start without asking
+- **Reserve:** held back for surprises
+?1 A lab gives **all** of its compute to agreed priorities. What's most likely to suffer?
+- Large training runs, because priorities will compete for the same chips | They're the ones that get it.
+- Cost control, because agreed projects have no reason to use less | Possible, but it isn't the biggest loss.
++ New ideas, because nobody can try something before it has been approved | Right. Tomorrow's priorities begin as today's small runs.
+- Reporting, because it's harder to follow many projects than just a few | It's easier when everything is planned.
+# Judge by value per chip
+Ask of each request: what will we learn, which decision does it change, and could a smaller run tell us the same?
+?1 A team asks for 1,000 chips for a month. They've never tested the idea at a small scale. What do you offer?
+- The full amount, since a small test can't show what happens at scale | Often it shows enough to stop or go on.
+- Half of the amount, since a compromise keeps both sides content | Half of a big run may teach you nothing.
+- Nothing yet, since the team should have come with better evidence | They need some compute to get that evidence.
++ A few chips this week to test it, with a clear bar for the full run | Right. Cheap evidence first, and they know what earns the rest.
+# Unused isn't free
+Teams that fear losing their share will **hold on** to chips they aren't using. "Use it or return it" rules help, if returning them isn't punished later.
+?1 You find that one team uses 35% of the chips it has reserved. What's the best first step?
+- Cut its share to 35%, since that's what it has shown that it needs | You'll teach every team to look busy.
++ Ask why, and make it safe to give chips back and get them again later | Right. Hoarding usually comes from fear of not getting them back.
+- Publish the use of each team, since openness will change behaviour | It may lead to pointless runs to raise the number.
+- Leave it alone, since the team may have a large run planned for later | Perhaps. So ask.
+# People are scarcer than chips
+A specialist split across four projects mostly attends meetings. Two is usually the limit.
+?1 Your only expert in protein chemistry is wanted by five projects. What's the best plan?
+- A day a week for each, since all five of the projects are approved | Five projects, each waiting four days for an answer.
+- All five in order of request, since that's the fairest way to do it | First come isn't the same as most valuable.
+- As much as each lead can negotiate, since they know their needs best | The best negotiator wins, not the best project.
++ Two projects in depth, and one open hour a week for the other three | Right. Real progress where it matters, and a small way in for the rest.
+# When you must say no
+People accept a loss if they see the **rule**, were **heard**, and know **what would change the answer**.
+?1 Two strong requests, and only enough for one. What makes the losing team most likely to accept the result?
+- Learning that the winners had asked for less than they did | It explains little.
+- Hearing the news from the most senior person in the lab | Rank doesn't make it feel fair.
++ Knowing how the choice was made before the choice was made | Right. Agree on the rule first, then apply it.
+- Getting a promise that they'll be first in line next time | It ties your hands, and it's hard to keep.
+win: Agree on the rules before the fight, keep a pot for small ideas, and make giving back safe.
+
+@ stopping | When to stop a project | 5
+why: Spot a project that should end, and end it so that people will still take risks for you.
+# The hardest call
+Projects seldom die by themselves. There's always one more thing to try, and people have given it years. That pull is the {sunk cost} trap: money already spent can't be recovered, so it **shouldn't** count.
+?1 A project has cost $8 million. Finishing will cost $3 million more, with a 10% chance of something worth $15 million. What should decide it?
+- The $11 million total, because it has to be set against the $15 million | The $8 million is gone either way.
+- The $8 million, because stopping would mean that it had been wasted | It's spent whether you stop or not.
++ The $3 million, because 10% of $15 million is only worth $1.5 million | Right. From today, you'd pay 3 to get an average of 1.5.
+- The $15 million, because a result of that size justifies some risk | Only at the right odds and price.
+#! Decide before you begin
+Agree on the stopping rule **while nobody is attached**: "If we haven't got X by date Y, we stop." It's far easier than arguing at the end.
+?1 The date arrives. The result is 80% of the agreed bar. The team asks for two more months. What's the best response?
+- Agree, because 80% shows that the bar will be reached in time | It doesn't show that.
++ Ask what's new since the bar was set. If nothing is, stop as agreed | Right. New information can change a decision. Hope can't.
+- Refuse, because a rule that bends once will never be taken seriously | Ignoring real new facts would be just as careless.
+- Lower the bar, because the original one must have been too ambitious | That's how bars lose their meaning.
+# AstraZeneca's example
+Around 2011, AstraZeneca reviewed its own failures and changed how it chose projects, asking five questions, starting with "is this the **right target**?". It ran **fewer** projects. The share that got from candidate to the end of phase 3 rose from 4% to 19%.
+?1 What's the main lesson for research leaders?
+- That a small company will usually beat a large one in research | It's about the same company, before and after.
+- That success rates go up when there are more reviews per project | It was the questions, not the number of meetings.
+- That a five-question checklist can replace scientific judgement | The questions guide judgement.
++ That asking harder questions of fewer projects can be worth more | Right. Volume had been rewarded before. Quality of evidence paid off.
+# Look for trouble before it starts
+In a {premortem}, everyone imagines it's a year from now and the project has **failed**. Each person writes down why. It makes doubt welcome.
+?1 Why does a premortem bring out worries that "any concerns?" doesn't?
++ Failure is assumed, so naming a cause is helpful rather than disloyal | Right. It changes what a good team member is supposed to say.
+- People write rather than speak, so they have more time to think it over | It helps, but the main change is the question.
+- The most senior person speaks last, so the others aren't influenced | Good practice, but not what defines it.
+- The project hasn't begun, so nobody knows enough to be worried by it | People usually have worries from the start.
+# End it well
+Write down what was learned. Thank people in public. Move them to something **good**. If a stopped project hurts careers, nobody will admit the next failure.
+?1 Which sign best tells you that a team stops projects well?
+- Few of its projects are stopped, because they're chosen with care | It may mean that nobody dares to stop one.
+- Its projects are stopped by leaders, who can see the whole picture | Then the people who know most aren't speaking up.
+- Its stopped projects all come with a long and detailed final report | Reports are easy. Honesty is hard.
++ People propose to stop their own projects, and then get good new ones | Right. It shows that honesty is safe.
+win: Count only what's ahead of you. Set the exit before you enter, and make stopping safe.
+src: AstraZeneca on transforming R&D productivity | https://www.astrazeneca.com/what-science-can-do/topics/disease-understanding/transforming-astrazenecas-rd-productivity.html
+
+@ linking | Linking research to drug programmes | 5
+why: Close the gap between a model that scores well and a medicine that moves faster.
+# Two worlds
+| | AI research | Drug programme |
+| Rhythm | Days to weeks | Months to years |
+| Success | A better model | A better molecule |
+| Fear | Being scooped | Harm to patients, lost years |
+Both are right. Someone has to join them up.
+#! A model nobody uses is worth nothing
+The question isn't "how accurate is it?" but "**which decision changed because of it?**"
+?1 A new model is clearly better on benchmarks. After three months, chemists still aren't using it. What should you find out first?
+- If the chemists have been trained, since new tools take time to learn | Possibly. You need to find out, not assume.
+- If the benchmark was right, since chemists would use a better model | They may have good reasons that aren't about accuracy.
++ If it answers a question they have, at the moment when they decide | Right. Sit with them for a day. Often the answer comes too late, or to the wrong question.
+- If their managers support it, since people follow what leaders value | Pressure gets clicks, not trust.
+# Close the loop
+The most valuable data is often what happened to the model's own suggestions, **including the ones that failed**. This only works if somebody records them.
+?1 Chemists make 200 molecules in a year. 60 were suggested by the model. Which record is most useful for improving it?
+- The 60 suggestions, and which of them became better compounds | Good, but you've nothing to compare with.
+- The best 20 molecules, and whether the model had suggested them | Only winners, so you can't see its mistakes.
+- The model's scores, and how they changed from version to version | That says nothing about reality.
++ All 200 results, with who suggested each one and what was predicted | Right. Hits and misses, model and human, on equal terms.
+# Put people side by side
+Teams with one shared goal, one chemist and one model builder in the same room beat a "service desk" where requests are thrown over a wall.
+?1 Model builders say that chemists ignore them. Chemists say that the models ignore reality. What's the best structural fix?
++ One small joint team, with a shared goal that neither can reach alone | Right. Same goal, daily contact, shared credit.
+- A monthly meeting, where each side presents its work to the other | Better than nothing. They remain two sides.
+- A written agreement, setting out what each side owes to the other | It settles duties, not understanding.
+- A new manager in between, who passes on the requests of each side | You've added a wall, with a person in it.
+# Fair comparison
+To know if a model helps, compare like with like: similar projects, or model picks against chemist picks **in the same round**, with nobody knowing which is which.
+?1 "Projects that used our model reached a candidate 30% sooner." What's the first thing to check?
+- If 30% is a large enough gain to be worth the cost of the model | First find out if the 30% is real.
++ If the easier projects were the ones that chose to use the model | Right. If so, the difference may have nothing to do with the model.
+- If the candidates were also better, or had just been found sooner | Good second question.
+- If the same gain was seen by other companies that use this model | Useful, but it could have the same flaw.
+?1 A programme leader wants to use a model outside the kind of chemistry it was tested on, because "it's been great so far". What do you suggest?
+- Use it as before, because it has earned the team's trust by now | Trust earned in one place doesn't carry over.
+- Don't use it, because a model must not be used outside of its range | You might miss something useful.
+- Use it, but ask the builders to raise its confidence cut-off a little | Its confidence is just what you can't trust there.
++ Test it first on 20 known molecules of the new kind, then decide | Right. A quick, cheap check turns a hunch into a decision.
+win: Measure decisions changed, not benchmarks won. Record the failures too.
+
+@ partnerships | Pharma partnerships | 5
+why: Read a deal announcement and see what's really been agreed.
+# What's really in the headline?
+"A deal worth up to $2.7 billion" is mostly **if**. Three parts:
+- **{Upfront}:** paid now, whatever happens
+- **{Milestone|Milestones}:** paid if goals are reached
+- **{Royalty|Royalties}:** a share of sales, if there ever are any
+Lilly's 2026 deal with Insilico was worth up to about $2.75 billion, of which **$115 million** was upfront: around 4%.
+?1 Two offers for the same work. A: $20 million upfront, up to $2 billion in total. B: $90 million upfront, up to $600 million. Which says more about how much the partner believes in you?
+- A, because its total is more than three times as large as the total of B | "Up to" costs nothing to say.
+- A, because large milestones show belief in the later stages of the work | They're only paid if things go well.
++ B, because the upfront part is the only money that's certain to be paid | Right. Commitment is measured in what can't be taken back.
+- Neither, because upfront sums depend on the partner's cash that year | They do say something about commitment.
+#! What do you give away?
+The big arguments in AI deals are less about money than about:
+- Who owns the **molecules**?
+- Who owns the **improvements to the model** that came from the partner's data?
+- Can you work on the **same target** with others?
+?1 A partner offers a large data set to train your model. In return, it wants to own "any improvements arising from the data". Why is this dangerous?
+- Data from a partner tends to be noisy, so the model could get worse | You can check quality before you use it.
++ Your model can't unlearn it, so they may have a claim on all later versions | Right. One deal could tie up your most valuable asset.
+- The partner could sell the improvements, so rivals would catch up with you | Possible, but the deeper issue is your own rights.
+- Improvements are hard to measure, so you may be paid less than they're worth | The danger isn't about being underpaid.
+?1 What's a common way to settle that?
+- The partner owns the model, and you're paid each time you use it | You'd be renting your own core asset.
+- Both own everything, so that neither can act without the other one | Shared ownership of everything often leads to deadlock.
+- Neither owns the results, so they're published for others to use | Hardly anyone would pay for that.
++ The partner owns the molecules, and you keep the model and what it learned | Right. Each keeps what its business depends on. Often a separate, closed copy is trained on the partner's data.
+# After the signature
+Most of the value is made or lost **after** signing: shared goals, one named contact on each side, quick decisions, and honest bad news.
+?1 A partner's project is going badly. Your team wants to wait until the next quarterly meeting to say so. What's your advice?
++ Tell them now, with what you know, what you don't, and what you plan | Right. Bad news early builds trust. Bad news late destroys it.
+- Wait for the meeting, because it's the forum that the contract provides | The contract sets a minimum, not a limit.
+- Wait until it's fixed, because a problem with a solution is easier to hear | If you can't fix it, you've hidden it.
+- Tell them now, but play it down, because the results may still improve | They'll remember that you did.
+# Too many partners?
+Each partner needs scientists' time. Signing a fifth deal can slow down the first four, and your own programmes.
+?1 Your lab has three partners and two programmes of its own. A fourth partner offers $50 million upfront. Which question matters most?
+- Is $50 million more than what the other three partners paid upfront? | Useful for bargaining, not for deciding.
+- Is the new partner larger than the other three, and better known? | Prestige won't staff the project.
+- Is the press likely to see a fourth deal as proof of the platform? | A pleasant side effect at best.
++ Which people would do the work, and what would they stop doing? | Right. The real price is paid in attention.
+win: Look at the upfront, the model rights and who'll do the work. Everything else is hope.
+src: BioPharma Dive on Lilly and Insilico, 2026 | https://biopharmadive.com/news/eli-lilly-insilico-ai-medicine-drug-discovery/816088
+src: A&O Shearman: why AI drug discovery deals are different | https://www.aoshearman.com/en/insights/why-ai-drug-discovery-deals-are-different-from-traditional-pharma-collaborations
+
+@ board | Explaining research to a board | 5
+why: Turn a complicated result into something a board can act on, without overselling it.
+# What boards need
+Not how it works, but: **What changed? So what? What do you need from us? What could go wrong?**
+#! Lead with the decision
+Begin with the conclusion, then the reason, then the evidence. Researchers are trained to go the other way: method, data, conclusion.
+?1 Which opening is best for a board update?
+- "We trained a 2-billion parameter model on 14 million data points." | They can't act on that.
+- "This quarter we ran 41 experiments, and 29 of them have finished." | Activity isn't progress.
+- "Before the results, a short reminder of how diffusion models work." | You'll lose them before the point.
++ "We can now design binders for hard targets. We'd like to start two." | Right. What changed, and what you want.
+# Say how sure you are
+Separate what you **know**, what you **believe**, and what you're **hoping for**. Use numbers: "likely" means 55% to one person and 90% to another.
+?1 Which sentence is the most honest about an early result?
+- "We've shown that the method works, and the full study will confirm it." | You can't know what it will show.
+- "The method may or may not work, and it's too soon to say any more." | You know more than that.
++ "It worked on 4 of 6 targets. I'd put it at 60% that it holds on 20 more." | Right. The facts, then your judgement, clearly labelled.
+- "It worked on two-thirds of targets, well above the industry average." | Six targets is too few for such a comparison.
+# Comparisons need care
+"Ten times faster" means nothing without: than what, measured how, and does it matter to the whole?
+?1 Your team cut one step from 10 weeks to 1. The whole process takes 5 years. How do you put it to the board?
++ "One step is 9 weeks shorter. It matters because it's repeated 12 times." | Right. True in size, and it explains why it's worth more than it seems.
+- "We've made a key step of drug discovery ten times faster than it was." | True, and likely to mislead.
+- "We've saved 9 weeks out of 260, so the effect on the total is small." | Modest, but it hides that the step is repeated.
+- "We've sped up discovery by 90%, and we expect the same in other steps." | The first half is wrong, and the second is a guess.
+# Bad news
+Boards forgive failure more easily than surprise. Tell them early, tell them plainly, and say what you'll do.
+?1 A flagship model failed its key test. Which version is best?
+- "The model did well on most measures, with one area still to improve." | You've hidden the headline.
+- "The model failed. We're looking into it, and will report next quarter." | Honest, but it leaves them with nothing.
+- "The test turned out to be harder than those that others are using." | It sounds like an excuse.
++ "It failed the test that mattered. Here's why, the cost, and our two options." | Right. Plain, complete, and ready for a decision.
+# Expect the question behind the question
+"Are we ahead of the competition?" often means "Should I be worried?" Answer both.
+?1 A board member asks, "Why can't we just use the free open models?" What's the best kind of answer?
+- Explain how your model's design differs from that of the open ones | It answers "how", not "why pay?".
+- Point out that open models aren't used by any of the serious companies | They are.
++ Show where the open ones fail on your targets, and what that gap is worth | Right. A fair question deserves a comparison on your own problems, including where open models are good enough.
+- Agree to look into it, and return with an answer at the next meeting | Fine if you don't know. But this one you should know.
+win: Conclusion first, honest odds, and always say what you need from them.
+
+@ safety | Safety, rules and responsibility | 6
+why: Know which rules apply to AI in drug discovery, and which risks need attention even where no rule exists.
+# Which rules, and when?
+- **Early research** is lightly regulated. The EU's {AI Act} exempts AI built **only** for scientific research.
+- **Evidence for approval** is different. If AI helps to show that a drug is safe or works, regulators want to know how far the model can be trusted **for that specific use**.
+In January 2026 the FDA and Europe's EMA published ten shared principles for good AI practice in drug development.
+?1 The same model is used (i) to suggest molecules to make and (ii) to choose the dose for a trial. How will regulators see it?
+- The same in both cases, because it's the model that gets assessed | It's the use that sets the level of proof.
+- Stricter for (i), because more molecules are affected by the model | Bad suggestions fail in the lab, not in patients.
++ Stricter for (ii), because an error there could directly harm patients | Right. Same tool, different consequences, different proof.
+- Of no interest, because regulators assess drugs and not software | They do assess evidence that software produced.
+# Dates that moved
+In 2026 the EU delayed the AI Act's rules for **high-risk** systems to **December 2027**, and to **August 2028** for AI built into products such as medical devices.
+?1 A company plans to use AI for screening patients in a trial in Europe. A lawyer says: "The AI Act is delayed, so we needn't do anything." What's the best reply?
+- Agreed, because work done before the date can't fall under the new rules | Systems still in use may need to comply later.
++ Medical privacy and trial rules apply today, so prepare for the rest now | Right. One law was delayed. Others weren't.
+- Agreed, because screening patients counts as research and is exempt | The exemption is narrow, and this affects real patients.
+- The delay doesn't matter, because the AI Act has no effect on health care | It does.
+#! Dual use
+A tool that designs helpful proteins may also help design harmful ones. In a study published in October 2025, a Microsoft-led team showed that AI-redesigned **toxins** could slip past the checks that DNA-making companies use. They told the companies first, helped fix the gap, and only then published. The most sensitive details are available only on request.
+?1 What's the best way to describe how they handled it?
+- They kept it secret, because publishing would have helped criminals | They did publish, with care.
+- They published it all, because openness is the best way to be safe | Not all, and not at once.
+- They left it to the authorities, because it's not a matter for science | The researchers led the work themselves.
++ They fixed first, then published, with the riskiest parts held back | Right. It's how security flaws in software are handled as well.
+?1 Your lab is about to release a protein design model to the public. Which question should come first?
+- "Which licence should we use, so that companies can build on it?" | Important, but not first.
+- "How will it compare with other models that are already public?" | It matters for impact, not for safety.
++ "What could the worst user do with it that they can't do today?" | Right. Look at the **added** risk, then decide on full, limited or no release.
+- "How can we make sure that each user has read our safety terms?" | Terms don't stop someone who means harm.
+# Ordinary risks
+Most harm is dull: patient data in the wrong place, a model used outside its range, nobody checking. Clear ownership prevents more than long policies do.
+?1 Which arrangement is most likely to catch a problem with a model in use?
+- A committee that reviews each of the models once a year | A lot can go wrong in a year.
++ One named owner, regular checks, and an easy way to report | Right. Someone is responsible, looks often, and hears about it.
+- A detailed policy that each user has to sign before starting | Signed and forgotten.
+- A rule that only experts may use the model or see its output | Experts make mistakes too, and nobody's watching.
+?n Which of these are good reasons to limit access to a model, rather than release it openly? Pick all that apply.
++ Tests show that it can help redesign known toxins | A direct, specific risk.
++ It was trained on patient data that might be recovered from it | Models can sometimes reveal training data.
+- A rival could use it to catch up with your own work | A business reason, which is legitimate, but it isn't about safety.
+- It makes mistakes on some kinds of protein | Say so in the documentation. Limits aren't a danger in themselves.
+win: Match the proof to the harm. Ask about misuse before release, and give every model an owner.
+src: EU AI Act: the 2026 changes explained | https://www.addleshawgoddard.com/en/insights/insights-briefings/2026/technology/eu-ai-act-ai-omnibus-formally-adopted/
+src: Microsoft Research: when AI meets biology, 2025 | https://www.microsoft.com/en-us/research/blog/when-ai-meets-biology-promise-risk-and-responsibility/
+src: Nuclear Threat Initiative: managed access to biological AI tools, 2026 | https://www.nti.org/analysis/articles/a-framework-for-managed-access-to-biological-ai-tools/
+
+@ competitors | Reading the competition | 6
+why: Compare AI drug companies by what they've shown, not by what they've announced.
+# Who's who (December 2026)
+| Company | Known for | Furthest along |
+| **Isomorphic Labs** | Design engine, from the makers of AlphaFold | Before human trials |
+| **Insilico Medicine** | AI for both target and molecule | Phase 3 (lung scarring) |
+| **Generate Biomedicines** | Designed antibodies | Phase 3 (asthma) |
+| **Recursion** | Huge automated cell experiments | Mid-stage trials, after cuts |
+| **Chai Discovery** | Antibody design models sold to pharma | Supplies tools |
+| **Xaira** | Virtual cell models, over $1 billion at launch | Research |
+#! Three kinds of business
+- **Makes medicines:** big risk, big reward, slow proof
+- **Sells tools:** earlier income, smaller prize
+- **Does both:** partners pay while its own drugs mature
+?1 Company P sells design software to 12 drug makers. Company Q has one drug in phase 2 and no customers. How should you compare them?
+- By money raised, since investors have already compared the two | Investors can be wrong, and they price different things.
+- By size of team, since both need the same kinds of scientist | They don't.
+- By time to approval, since that's the aim of the whole industry | P may never seek an approval.
++ By different yardsticks, since each is trying to prove something else | Right. Repeat customers for P. Patient results for Q.
+# Levels of evidence
+From weak to strong:
+1. A press release
+2. The company's own report
+3. A paper checked by other scientists
+4. Outsiders repeating it
+5. Results in patients
+?> Put these claims in order, from the **weakest** evidence to the strongest.
+"Our platform will transform medicine," says the CEO
+A company report shows its model beating rivals
+Independent labs run the model and get the same result
+A randomised trial shows that patients do better
+! What counts is who could have found out if it were false.
+?1 Company R announces three new pharma partners in one month, with no new scientific results. What does it tell you?
+- Its science has been confirmed, since three firms have checked it | They may have looked closely. You can't see what they found.
++ Its sales are going well, and buyers saw enough to pay for a trial | Right. A real signal, but a commercial one.
+- Its science is weak, since it would publish results if it had them | Many companies keep results private.
+- Its rivals are in trouble, since pharma has a limited budget for AI | Drug makers often sign with several.
+# Closed or open?
+Open models (such as Boltz) improve quickly because everyone can test them. Closed ones may use private data and can be ahead, but outsiders can't check. The lead can also shrink.
+?1 A closed model is clearly ahead today. Which would do the most to make its lead **last**?
+- A larger team, so that it can publish more often than its rivals | Publishing more helps rivals too.
+- A better design, so that rivals need time to work out how it's done | Designs get copied within a year or two.
++ New lab data all the time, from testing its own designs that failed or worked | Right. Rivals can copy an idea. They can't copy results they've never seen.
+- A longer head start, so that rivals become discouraged and drop out | They rarely do.
+# Your own bias
+We judge rivals by their **results** and ourselves by our **plans**. Use the same table for both.
+?1 Your team says: "Their result is only on easy targets." What's the most useful reply?
++ "How do we do on the same targets, and what do they get on ours?" | Right. Same test for both, or no conclusion.
+- "Then let's tell the board that their result isn't relevant to us." | You haven't checked.
+- "Then we should publish our own result on the targets that are hard." | Maybe later. First find out where you stand.
+- "How long will it take them before they can do the hard ones too?" | Good question, but you've accepted the claim untested.
+?1 You can watch just **one** thing about a rival for a year. Which tells you most about its real progress?
+- The number of papers that its scientists have published | It depends on policy more than on progress.
+- The amount of money that it has raised from its investors | It shows belief, not results.
+- The number of people that it has hired from other companies | A hint of ambition.
++ The projects that it moves forward, and those that it drops | Right. Companies show what they believe by where they spend, and by what they stop.
+win: Ask who could have caught it if the claim were false. And hold yourself to the same table.
+src: AI drug discovery start-up landscape, 2026 | https://newmarketpitch.com/blogs/news/ai-drug-discovery-startup-landscape
+src: GEN: pharma races to scale AI, August 2026 | https://www.genengnews.com/topics/artificial-intelligence/pharma-races-to-scale-ai-as-billions-flow-into-drug-discovery-2/

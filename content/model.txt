@@ -274,7 +274,7 @@ In February 2026 Isomorphic Labs described its **Drug Design Engine** (IsoDDE): 
 - Because easy cases had been left out, as is standard practice in this field | They're usually reported as well.
 ?1 "More than twice as accurate on the hardest cases." Which question matters **most** for judging how useful this is?
 - Twice as accurate as which version of AlphaFold 3, and on which computer? | Fine detail. The bigger question is the level.
-+ Twice what? If it went from 20% to 45%, over half are still wrong | Right. (Those figures are only an example.) A ratio hides the starting point.
++ What were the two scores? A small number doubled is still small | Right. They were reported as about 23% and 50%, so half of the hardest cases are still wrong.
 - How long does each prediction take, and what does it cost to run? | Useful for planning. It doesn't tell you if you can trust the answer.
 - Who wrote the report, and had they worked on AlphaFold 3 before that? | It doesn't change the result.
 #! Impressive, and unverified
