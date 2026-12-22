@@ -68,7 +68,7 @@ nav svg{width:26px;height:26px}nav button[aria-current=page]{color:var(--violet)
 .dot{position:absolute;top:2px;left:calc(50% + 6px);min-width:22px;height:22px;border-radius:11px;padding:0 6px;background:#d62f69;color:#fff;font-size:.74rem;font-weight:900;display:grid;place-items:center}
 
 /* lesson player */
-.play{min-height:100dvh;display:flex;flex-direction:column}
+.play{overflow-x:clip;min-height:100dvh;display:flex;flex-direction:column}
 .pbar{position:sticky;top:0;z-index:6;background:var(--bg);padding:calc(env(safe-area-inset-top) + 8px) 0 8px}.pbar .wrap{display:flex;align-items:center;gap:12px;width:100%}
 .pbar .bar{height:16px;flex:1}.x{width:44px;height:44px;margin-left:-8px;display:grid;place-items:center;color:var(--soft);border-radius:12px;flex:none}.x svg{width:26px;height:26px}
 .pbody{flex:1;width:100%;padding-top:8px;padding-bottom:24px;animation:slide .26s ease-out}@keyframes slide{from{opacity:0;transform:translateX(24px)}}

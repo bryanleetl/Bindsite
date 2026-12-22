@@ -17,7 +17,7 @@ async function open(o = {}) {
 }
 const base = (x) => Object.assign({ v: 2, hi: true, hush: "2099-01-01" }, x);
 // Runs inside the page: plays the open session. plan(question number) gives "right", "wrong" or "guess".
-const PLAY = `window.playAll=(D,plan)=>{const $=(s)=>document.querySelector(s),$$=(s)=>[...document.querySelectorAll(s)],T=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.trim()},wide=[];let i=0,guard=0,seen=[];const fits=()=>{if(document.documentElement.scrollWidth>innerWidth)wide.push('page: '+$('#stem').textContent);$$('.opt .grow,.card,figure,th,td,.stem,.pfoot .btn').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth)wide.push(e.className+' '+e.tagName+': '+e.textContent.slice(0,50))});};
+const PLAY = `window.playAll=(D,plan)=>{const $=(s)=>document.querySelector(s),$$=(s)=>[...document.querySelectorAll(s)],T=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.trim()},wide=[];let i=0,guard=0,seen=[];const fits=()=>{if(document.documentElement.scrollWidth>innerWidth)wide.push('page: '+($('#stem')||$('h1')).textContent);$$('.opt .grow,.card,figure,th,td,.stem,.pfoot .btn').forEach(e=>{if(e.scrollWidth>e.clientWidth+1&&e.clientWidth)wide.push(e.className+' '+e.tagName+': '+e.textContent.slice(0,50))});};
 while(!$('.done')&&guard++<200){fits();if($('.pfoot [data-a=check]')){const st=T($('#stem').innerHTML),q=D.lessons.flatMap(l=>l.s).find(s=>s.k&&T(s.q)===st);if(!q)throw new Error('question not found: '+st);const again=!!$('.crumb .tag'),how=again?'right':plan(i++);seen.push(q.k);
 const by=(sel,t)=>$$(sel).find(e=>e.querySelector('.grow').textContent===T(t));
 if(q.k==='one')by('.opt',q.a.find(a=>!!a[1]===(how!=='wrong'))[0]).click();

@@ -138,14 +138,15 @@ let view = "learn", session = null, tab = "all", find = "", wordFind = "", flash
 const TABS = [["learn", "Learn"], ["review", "Review"], ["words", "Words"], ["me", "Me"]];
 const header = (t, back) => `<header class="top"><div class="wrap">${back ? `<button class="back" data-a="go" data-v="${back}" aria-label="Back">${I.back}</button>` : '<img src="icons/icon-192.png" alt="">'}<h1>${t}</h1>${back ? "" : `<div class="chips"><button class="chip" data-a="streak" aria-label="${many(S.streak, "day")} streak">${I.flame}${S.streak}</button><button class="chip" data-a="goal" aria-label="${S.days[today()] || 0} of ${S.goal} points today">${ring((S.days[today()] || 0) / S.goal)}${S.days[today()] || 0}</button></div>`}</div></header>`;
 function draw(keep) {
-  hidePop(); const y = scrollY; document.body.classList.toggle("playing", view === "play"); nav.hidden = view === "play";
+  hidePop(); $("#fx")?.remove(); const y = scrollY; document.body.classList.toggle("playing", view === "play"); nav.hidden = view === "play";
   if (view !== "play") { const d = dueList().length, cur = view === "reminders" ? "me" : view; nav.innerHTML = `<div>${TABS.map(([v, t]) => `<button data-a="go" data-v="${v}" ${cur === v ? 'aria-current="page"' : ""}>${I[v]}${t}${v === "review" && d ? `<span class="dot" aria-label="${d} due">${d > 99 ? "99+" : d}</span>` : ""}</button>`).join("")}</div>`; }
   app.innerHTML = { learn, review, words, me, reminders, play }[view](); if (view === "learn") watchUnits();
   if (keep) scrollTo(0, y); else scrollTo(0, 0);
 }
 function go(v, replace) {
   if (freshVersion && v !== "play") { location.hash = "#" + v; return location.reload(); }
-  const h = "#" + v; if (location.hash !== h) history[replace ? "replaceState" : "pushState"](null, "", h); view = v; draw();
+  const h = "#" + v; try { if (location.hash !== h) history[replace ? "replaceState" : "pushState"](null, "", h); } catch (e) {} // Safari limits how often this can be called
+  view = v; draw();
 }
 addEventListener("popstate", () => { closeSheet(); const v = location.hash.slice(1); if (view === "play" && session) leave(); view = ["learn", "review", "words", "me", "reminders"].includes(v) ? v : "learn"; draw(); });
 
@@ -223,11 +224,13 @@ function play() {
   if (a.st === "ask") foot = `<div class="pfoot"><div class="wrap"><button class="btn" data-a="check" ${full(s, a) ? "" : "disabled"}>Check</button></div></div>`;
   else {
     const ok = a.st === "right", ans = s.k === "one" ? s.a.find((x) => x[1]) : null, mine = s.k === "one" ? s.a[a.pick[0]] : null;
-    const text = ok ? (s.k === "one" ? `<p>${ans[2]}</p>` : "") + (s.x ? `<p>${s.x}</p>` : "") : s.k === "one" ? `<p>${mine[2]}</p><p><b>Answer: ${ans[0].replace(/\.$/, "")}.</b> ${ans[2].replace(/^(Right|Yes|Correct|Exactly)[.,!:]?\s+(\w)/, (_, w, ch) => ch.toUpperCase())}</p>${s.x ? `<p>${s.x}</p>` : ""}` : `<p>${s.x || ""}</p>`;
+    const text = ok ? (s.k === "one" ? `<p>${bare(ans[2])}</p>` : "") + (s.x ? `<p>${s.x}</p>` : "") : s.k === "one" ? `<p>${mine[2]}</p><p><b>Answer: ${ans[0].replace(/\.$/, "")}.</b> ${bare(ans[2])}</p>${s.x ? `<p>${s.x}</p>` : ""}` : `<p>${s.x || ""}</p>`;
     foot = `<div class="pfoot ${ok ? "ok" : "no"}"><div class="wrap"><div class="fb"><h3>${ok ? I.tick : I.x}${ok ? shout() : "Not quite"}</h3>${text}${!ok && s.ref ? `<button class="link" data-a="reread">Read “${s.ref.c.replace(/<[^>]+>/g, "")}” again</button>` : ""}</div>${ok && !c.again ? `<div class="row"><button class="btn alt" style="flex:1" data-a="guess" aria-pressed="${a.guess}">${a.guess ? "Marked as a guess" : "I guessed"}</button><button class="btn good" style="flex:1.400" data-a="next">Continue</button></div>` : `<button class="btn ${ok ? "good" : "bad"}" data-a="next">Continue</button>`}</div></div>`;
   }
   return `<div class="play">${bar}<article class="wrap pbody">${top}${options(s, a)}</article>${foot}</div>`;
 }
+// The heading already says it is right, so drop an opening "Right." from the explanation.
+const bare = (t) => t.replace(/^(Right|Yes|Correct|Exactly)[.,!:]\s+(\w)/, (_, w, ch) => ch.toUpperCase());
 const SH = ["That's right", "Spot on", "Exactly", "You've got it", "Correct"]; const shout = () => SH[(session.right + session.i) % SH.length];
 const prevCard = () => { for (let i = (session.peek ?? session.i) - 1; i >= 0; i--) if (!session.steps[i].s.k) return i; return -1; };
 function redraw(focus) { const y = scrollY; app.innerHTML = play(); scrollTo(0, y); if (focus) $(focus)?.focus({ preventScroll: true }); }
