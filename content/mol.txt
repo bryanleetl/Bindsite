@@ -24,9 +24,9 @@ A flat surface offers too few contacts to cover the fee, so binding there isn't 
 [[F_LEDGER]]
 ?1 Two sites on a protein can each make the same type of contact with your molecule. Site A allows 4 contacts and site B allows 12. Binding to B is easily measured. What should you expect at A?
 - About a third of B's affinity, as each contact adds the same amount | Contacts share one entry fee, so they don't simply add up.
-- About the same affinity as B, as the kind of contact is identical | One contact against three isn't the same.
+- About the same affinity as B, as the kind of contact is identical | Same kind, but a third as many.
 - Much weaker affinity than B, but a higher dose would make up for it | You can't dose your way to a grip that isn't there.
-+ Perhaps no affinity at all, as one contact may not cover the entry fee | Right. Below the fee, nothing binds long enough to notice.
++ Perhaps no affinity at all, as four contacts may not cover the entry fee | Right. Below the fee, nothing binds long enough to notice.
 # The hidden player: water
 An empty greasy pocket is full of water that can't form its usual hydrogen bonds. When a drug moves in, that unhappy water escapes to join the rest, and the gain helps hold the drug in place. This is the {hydrophobic effect}.
 So part of a drug's grip is not attraction to the protein. It is water being glad to leave.
@@ -172,10 +172,10 @@ Two ways a drug can end up in one:
 All kinases bind the same fuel, {ATP}, in a similar cleft. When switched **on**, they look alike. When switched **off**, they differ far more.
 Imatinib binds an _off_ shape of its target. It got much of its selectivity from a shape, not from a unique sequence.
 ?1 A company wants a more selective version of a drug that binds the _on_ shape of a kinase. Based on the imatinib story, which plan is most promising?
-- Improve the grip on the on shape, so relatives can be left out by dose | The on shape is the one the family shares most closely.
-+ Look for a grip on an off shape, as relatives differ more in that state | Right. Off shapes vary more, so demanding one narrows the list of targets.
-- Look for a grip on both shapes, as relatives rarely have the two of them | That keeps the shared on shape in play, so relatives still get hit.
-- Improve the grip on ATP's site, so relatives with less ATP are left out | They all hold ATP. It's the most shared part of the site.
+- Aim for a still better fit to the on shape, as small differences may add up | The on shape is the one the family shares most closely.
++ Aim for an off shape, as relatives are most alike when they're switched on | Right. Off shapes vary more, so demanding one narrows the list of targets.
+- Aim for both shapes at once, as few relatives may be able to match the two | That keeps the shared on shape in play, so relatives still get hit.
+- Aim for the ATP site alone, as different relatives hold their ATP differently | They hold it in much the same way. That's the problem.
 win: The obvious site is usually the shared one. Side pockets, brief openings and off shapes are where selectivity hides.
 src: UCSF: how the KRAS pocket was found, September 2026 | https://www.ucsf.edu/news/2026/09/432706/how-scientists-cracked-undruggable-kras-cancer-mutation
 
@@ -224,10 +224,10 @@ Buprenorphine works this way at the opioid receptor. It eases withdrawal, pushes
 Receptors also recruit {beta-arrestin}, which quiets them and sends signals of its own. A {biased agonist} favours one route.
 The hope was an opioid with pain relief but no slowed breathing. Oliceridine (approved 2020) was built on that idea, yet its real-world separation is modest and the theory behind it has been challenged. An elegant mechanism is a hypothesis about patients, not a result.
 ?1 What does the oliceridine story teach about picking a mechanism?
-+ A drug can hit its designed mechanism, and patients may gain little from it | Right. Bias was achieved. The clinical difference it was meant to buy was small.
-- A drug can be given a biased signal, and that makes it safer for patients | That was the hope. The link between route and side effect turned out shakier.
-- A drug can't be given a biased signal, and earlier lab results were wrong | It was achieved. That wasn't the problem.
-- A drug with a biased signal is weaker, and patients then need a higher dose | Bias is about direction, not strength.
++ A drug can do just what it was designed to do, and patients still don't do better | Right. Bias was achieved. The clinical difference it was meant to buy was small.
+- A drug can do just what it was designed to do, and that may be what harmed patients | It wasn't notably harmful. It just wasn't clearly better.
+- A drug may favour one signal in the lab, and then lose that preference in patients | The preference held up. Its value was the question.
+- A drug may favour one signal only at a small dose, and patients need a larger one | That isn't what limited it.
 ?1 Two GPCR drugs have equal affinity. Drug A lifts the signal to 100, drug B to 40. A chemist doubles B's affinity. What happens to B's ceiling in the same cells?
 - It roughly doubles to 80, since twice as much drug is now bound | At high doses the receptors were already full. Tighter binding can't add more.
 - It rises to about 100, since affinity was what held the drug back | A and B had equal affinity from the start, so that wasn't the limit.
@@ -286,10 +286,10 @@ Most tumours aren't like this. They rely on several signals and route around a s
 > Where the field is now
 > By mid-2025, 85 small-molecule kinase inhibitors had FDA approval, most of them for cancer. Many are never fully selective, and a few work partly _because_ they hit several kinases.
 ?1 A new kinase drug shrinks tumours for four months, then growth resumes. Tests show the kinase is still fully blocked and unmutated. What's the most likely reason?
-- The tumour is now carrying a changed gatekeeper that the drug can't get past | The kinase is unmutated and still blocked.
-+ The tumour is now relying on another signal to keep itself growing | Right. This is a bypass. The drug still works, but the tumour no longer needs that kinase.
-- The tumour is now making so much ATP that the drug is being pushed out | The kinase is stated to be fully blocked, so the drug hasn't lost its grip.
-- The tumour is now breaking the drug down before it can reach the kinase | Then the kinase wouldn't be fully blocked.
+- The tumour has changed the kinase, and the drug may no longer fit so well | The kinase is unmutated and still blocked.
++ The tumour has switched to another signal, and no longer needs the kinase | Right. This is a bypass. The drug still works on its target, which has stopped mattering.
+- The tumour has raised its ATP, and may be pushing the drug out little by little | The kinase is stated to be fully blocked, so the drug hasn't lost its grip.
+- The tumour has learned to break the drug down, and little of it gets through | Then the kinase wouldn't be fully blocked.
 win: Binding a kinase is easy because they share a pocket. Selectivity comes from what they don't share: off shapes, side pockets and odd cysteines.
 src: The 85 kinase inhibitors approved by mid-2025 | https://oncodaily.com/insight/85-fda-approved-drugs-330730
 

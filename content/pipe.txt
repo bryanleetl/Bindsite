@@ -127,10 +127,10 @@ A {fragment} is a very small molecule. It binds weakly, but every atom earns its
 # From list to lead
 Hits are confirmed, checked for tricks, tested in cells and grouped into families. A **family** of related active molecules is more convincing than one strong loner, because a pattern is hard to fake.
 ?1 After screening, you have one very strong hit with no active relatives, and a family of eight moderate hits. Why might the family be worth more?
-- It has more members, so one of them is likely to be stronger than the loner | None is so far. That isn't the main value.
-+ It has a pattern, so you can see which changes matter and that it's real | Right. You already have the start of a map from shape to strength.
-- It has moderate strength, so its side effects are likely to be moderate too | Strength on the target doesn't predict side effects.
-- It has a shared core, so a single patent is likely to cover all of it | Useful for lawyers, and not the reason to prefer it now.
+- It gives more chances: one of the eight may well turn out to be stronger | None is so far. That isn't the main value.
++ It gives a pattern: you see at once which changes help and which ruin it | Right. You already have the start of a map from shape to strength, and patterns are hard to fake.
+- It gives lower risk: moderate hits may have fewer side effects than strong ones | Strength on the target doesn't predict side effects.
+- It gives better cover: a patent on a family may be harder to work around | Useful for lawyers, and not the reason to prefer it now.
 ?n Your screen for a blocker gives a hit. Which results would make you **less** confident that it's real? Pick all that apply.
 + It also blocks four unrelated enzymes at about the same strength | A sign of clumping or general reactivity.
 + A fresh batch of the same compound shows no activity | The first batch may have held an impurity.
@@ -166,10 +166,10 @@ The liver often attacks particular carbon-hydrogen spots. Swapping that hydrogen
 # Same job, different part
 A {bioisostere} is a swap that keeps the useful behaviour while changing something you dislike, such as poor absorption or toxicity. It can also move a molecule outside a competitor's patent.
 ?1 A key acid group grips the target but stops the drug from entering cells. What's the best first idea?
-- Remove the acid, and accept weaker binding for better entry | You'd lose the key grip.
-+ Swap the acid for a group that grips in a similar way but crosses better | Right. That's a bioisostere. A tetrazole or a masked {prodrug} are common tries.
-- Add a second acid, so that binding makes up for the poor entry | Two acids would enter even less well.
-- Add a long greasy tail, so that the acid is dragged into the cell | It might enter, but you've traded one problem for several.
+- Remove the acid, and look for a small new contact in another part of the pocket | You'd lose the key grip, and may never win it back.
++ Replace the acid with a group that makes the same contact but isn't charged | Right. That's a bioisostere. A tetrazole or a masked {prodrug} are common tries.
+- Keep the acid, and add a greasy group so that the two may balance each other | It might enter, but you've traded one problem for several.
+- Keep the acid, and test whether a larger dose will push enough of it inside | A charged molecule at a higher dose is still kept out.
 ?n The team wants to add a large greasy group that improves strength tenfold. Which consequences should they check for? Pick all that apply.
 + Lower solubility | Greasier molecules usually dissolve less well.
 + Faster breakdown in the liver | Liver enzymes like greasy molecules.
@@ -185,10 +185,10 @@ why: Find the real bottleneck in a chemistry team, and know why "more compounds"
 # Where time goes
 Design takes hours or days. **Making** often takes weeks. **Testing** adds more. So a better design tool may leave the team waiting for chemistry just as long as before.
 ?1 A cycle takes 6 weeks: design 3 days, make 4 weeks, test 10 days, analyse 1 day. New software cuts design to 1 hour. How much faster is the loop?
-- About half the time, because design guides every other step | It guides them, but it was only 3 of about 42 days.
-- About a third faster, because three of the four steps are linked | They're linked, but their durations haven't changed.
-+ About 7% faster, because making and testing still dominate | Right. Three days saved out of about 42.
-- No faster at all, because the chemists have to check the designs | There's a small gain, but it's small.
+- About a half, because design is where the main decisions are made | They are, but it was only 3 of about 42 days.
+- About a third, because the first step holds up the other three | They wait for it, but it's short.
++ About 7%, because three days saved is all that has changed | Right. Three days out of about 42. Making and testing still dominate.
+- About zero, because a new tool may need some time to learn | There's a small gain, but it's small.
 #! Fewer rounds, not only faster ones
 Good design can still help greatly in another way: **needing fewer rounds**, because each batch teaches more or starts closer to the goal.
 ?1 Which measure best shows that a design model is really helping a project?
@@ -206,10 +206,10 @@ If you make 20 near-copies of your best compound, you learn little. A useful bat
 # The finish line
 A {candidate} is ready when it's strong, selective, lasting, safe enough in early tests, and can be made at scale. It's a **balance**, agreed in advance.
 ?1 A project's compounds have improved for 18 months but always fail on one property: when absorption improves, safety gets worse. What's the best reading?
-- The two properties are both too strict, and one of the goals should be relaxed | A safety goal isn't there to be relaxed because it's inconvenient.
-- The two properties need more compounds, and one will pass both in the end | If they're tied together, volume won't separate them.
-+ The two properties may share a cause, and a new family could separate them | Right. When two goals always trade off, the shared core is often to blame.
-- The two properties are measured by faulty tests, and both should be redone | Linked properties are normal. It isn't evidence of a fault.
+- The two goals are too strict together, and safety can be relaxed a little | A safety goal isn't there to be relaxed because it's inconvenient.
+- The two goals need a larger batch, and one compound will pass in the end | If they're tied together, volume won't separate them.
++ The two goals are tied together in this family, and it's time to try another | Right. When two goals always trade off, the shared core is often to blame.
+- The two goals are tied together in all families, and the target must change | You've only seen one family.
 ?1 Two project teams each made 400 compounds this year. Team A's best compound improved in 14 of 16 rounds. Team B's improved in 3 of 16. Which question would tell you most about team B?
 - Did team B make its compounds more slowly, and so get fewer results? | They made the same number, in the same number of rounds.
 - Did team B aim for a harder target, and so start further from its goal? | It may well be part of it. It doesn't explain why round after round taught them nothing.
@@ -320,10 +320,10 @@ why: Read a trial result and know what it does and doesn't prove.
 - **{Blinding}** stops hopes from colouring the results.
 - A **{control group}** shows what would have happened anyway.
 ?1 In a study, patients **choose** the new drug or standard care. Those on the new drug live longer. The groups match in age, sex and disease stage. What's the main remaining worry?
-- Patients who chose the drug were hoping it would work, and so lived longer | Hope can change how people feel. It rarely changes survival this much.
-- Patients who chose the drug were seen more often, and so were counted twice | Nothing suggests double counting.
-+ Patients who chose the drug may differ in ways that nobody has measured | Right. Matching only works on what you measured. Randomising covers the rest.
-- Patients who chose the drug were too similar, and so the result is narrow | The worry is differences between groups, not within them.
+- They may have hoped for more, and hope could be what kept them alive | Hope can change how people feel. It rarely changes survival this much.
+- They may have been seen more often, and small problems were found sooner | Possible, and it's one example of the real issue.
++ They differ from the others in the one thing we know: they chose the drug | Right. Whatever made them choose, such as wealth, energy or a good doctor, may be why they lived longer. Matching can't fix what wasn't measured.
+- They may be too few in number, and a small difference could be just luck | Size isn't mentioned. The problem would remain in a huge study.
 # What a p-value isn't
 A {p-value} of 0.04 means: **if the drug did nothing**, a result at least this big would turn up about 4% of the time.
 It is **not** the chance that the drug doesn't work. And it says nothing about whether the benefit is big enough to matter.

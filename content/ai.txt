@@ -32,10 +32,10 @@ There may be around 10^60^ possible drug-like molecules. Only a sliver has ever 
 # And why it's hard
 Language models had endless text, instant feedback and cheap answers. Drug discovery has little data, slow feedback, and answers that can cost a clinical trial. Worse, the interesting molecules are the ones **least like** the training data. That gap is called {distribution shift}.
 ?1 A solubility model works well on a company's past projects. A new project uses ring-shaped peptides, which the company has never made. What should you expect?
-+ Less reliable, and it may look just as sure of itself as before | Right. Most models answer just as confidently when they're out of their depth.
-- Less reliable, and it will show this by giving lower confidence | Only if it was built and tested to do so. Many aren't.
-- Just as reliable, as the rules of solubility are the same for all | The physics is the same, but the model learned examples, not physics.
-- Just as reliable, once it has made predictions for enough peptides | Predicting doesn't teach it. Only training with answers does.
++ They'll be worse, and the model will sound just as sure as it did before | Right. Most models answer just as confidently when they're out of their depth.
+- They'll be worse, and the model may show it by giving a lower confidence | Only if it was built and tested to do so. Many aren't.
+- They'll be as good, as solubility may follow the same rules in new molecules | The physics is the same, but the model learned examples, not physics.
+- They'll be as good, once the model has predicted a few different peptides | Predicting doesn't teach it. Only training with answers does.
 ?= Match each symptom to its most likely cause.
 Great on training data, poor on new data = Overfitting
 Poor on training data and on new data = Model too simple, or no signal in the data
@@ -76,10 +76,10 @@ On many small data sets, simple fingerprints with a basic method such as a {rand
 # Shape isn't fixed
 A flexible molecule can take thousands of shapes ({conformation|conformations}). A protein holds just one or a few of them. A 3D description must pick, and may pick wrongly.
 ?1 You give a 3D model the **lowest-energy** shape of a molecule floating alone. Why might its binding prediction still be off?
-- The model may be wrong, as a molecule on its own has no lowest energy | It does, and it can be calculated.
-- The model may be right, as the lab test could have used the wrong shape | The lab test measures whatever really happens.
-+ The protein may hold another shape, as a tight fit can pay for the strain | Right. The bound shape often isn't the resting shape.
-- The protein may avoid that shape, as low energy means that it's inactive | There's no such rule.
+- The lone molecule may have two best shapes, and the model was given only one | Possible, but the point holds even if there's one best shape.
+- The lone molecule may be too small for a 3D model, and a graph would do better | Size isn't the issue.
++ The bound molecule is often held in a shape that it wouldn't choose when alone | Right. A tight fit can pay for the strain of an uncomfortable shape.
+- The bound molecule is often broken by the protein, and its atoms then move apart | Most drugs keep all their bonds when they bind.
 ?n Which questions can a **fingerprint** answer reasonably well? Pick all that apply.
 + Does this molecule contain a ring with a nitrogen in it? | That's a small piece, which is what fingerprints record.
 + How alike are these two molecules, in terms of the pieces they share? | It's their most common use.
@@ -147,10 +147,10 @@ This is {Goodhart's law}: when a measure becomes a target, it stops being a good
 - The target can't be drugged, because 30 good designs all failed | They were only good according to the score.
 + The generator found flaws in the score rather than ways to bind | Right. The harder you optimise a stand-in, the more its errors matter.
 ?1 Which change would best protect the project next time?
-- Run the generator for longer, and keep the designs with the best scores | More searching means more exploiting of the same flaws.
-- Raise the score needed to pass, and send fewer designs to the lab | A flawed score with a higher bar is still flawed.
-+ Test small batches early, and use the results to correct the score | Right. Regular contact with real data keeps the stand-in honest.
-- Add a second docking program, and keep the designs that both score well | It helps a bit, but two similar programs share many of the same flaws.
+- Let the generator run on, and test the few designs that score best of all | More searching means more exploiting of the same flaws.
+- Let two docking programs score each design, and test those that both like | It helps a bit, but similar programs share many of the same flaws.
++ Send a batch to the lab each month, and correct the score when it's wrong | Right. Regular contact with real data keeps the stand-in honest.
+- Send fewer designs to the lab, and test each of them in a different way | You'd learn less about where the score goes wrong.
 # Can anyone make it?
 A design nobody can make is worth nothing. Newer tools build designs only from reactions that work and ingredients you can buy, so each idea comes with a recipe. Planning that recipe backwards is called {retrosynthesis}.
 ?1 Tool A's designs score higher, but chemists manage to make 1 in 20 of them. Tool B's score a bit lower and 16 in 20 can be made. Each attempt takes weeks. Which would you give the team?
@@ -338,10 +338,10 @@ Most models assume that similar molecules behave alike. An {activity cliff} brea
 # What failures teach
 Published data is mostly successes. A model trained only on molecules that work learns nothing about what **doesn't**. Companies that record their failures carefully own something rare.
 ?1 A public data set holds 5,000 active molecules and no inactive ones. A team adds 5,000 random molecules and labels them "inactive". The model scores 0.97. Why be suspicious?
-- The groups are the same size, and real screens have far fewer actives | True, but it isn't why the score is so high.
-- The groups overlap, and some of the random molecules will be active | Possibly a little, but that would lower the score.
-- The groups are too small, and 10,000 molecules can't cover chemistry | Few data sets are larger.
-+ The groups differ in simple ways, and size alone may tell them apart | Right. It may be telling "drug-like" from "random", not active from inactive.
+- The two groups share some actives, and the labels may be a little wrong | That would lower the score, not raise it.
+- The two groups are equal in size, and a real screen has far fewer actives | True, but it isn't why the score is so high.
+- The two groups are small, and may not cover enough different chemistry | Few data sets are larger.
++ The two groups weren't chosen alike, and size alone could tell them apart | Right. It may be telling "drug-like" from "random", not active from inactive.
 ?n Which steps would make a published result more believable? Pick all that apply.
 + The model was fixed before the test compounds were measured | A true blind test, the strongest kind.
 + The authors show how a simple method does on the same split | Now you can see what was gained.

@@ -211,10 +211,10 @@ To know if a model helps, compare like with like: similar projects, or model pic
 - If the candidates were also better, or had just been found sooner | Good second question.
 - If the same gain was seen by other companies that use this model | Useful, but it could have the same flaw.
 ?1 A programme leader wants to use a model outside the kind of chemistry it was tested on, because "it's been great so far". What do you suggest?
-- Use it on the project, and check how well it did when the year is over | You'd find out after making the wrong molecules.
-- Use it on the project, and take only the predictions that it's sure of | Its confidence is just what you can't trust there.
-+ Try it on 20 known molecules of the new kind, and then decide on its use | Right. A quick, cheap check turns a hunch into a decision.
-- Leave it out, and go back to it once it's been trained on the new kind | You might miss something useful that a small test would show.
+- Let them use it, and compare the results with other projects at the end | You'd find out after making the wrong molecules.
+- Let them use it, but only for predictions in which it's very confident | Its confidence is just what you can't trust there.
++ Try it on 20 such molecules whose results are known, and decide after that | Right. A quick, cheap check turns a hunch into a decision.
+- Ask them to wait, and retrain the model with a few different data sets | You might not need to. Check first.
 win: Measure decisions changed, not benchmarks won. Record the failures too.
 
 @ partnerships | Pharma partnerships | 5

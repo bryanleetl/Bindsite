@@ -80,10 +80,10 @@ Each read has occasional errors. Reading each position about 30 times ({coverage
 # AI enters: AlphaGenome
 Models such as {AlphaGenome} read up to a million letters and predict how a change affects gene activity, including between genes. They still struggle with very distant switches and with differences between tissues, and they aren't meant for diagnosis.
 ?1 AlphaGenome predicts that a variant lowers gene X in liver cells. What have you learned?
-- The patient has less X in the liver, and a drug that raises it could help | It's a prediction about sequence, not a measurement in the patient.
-- The variant causes the disease, and other patients can be tested for it | A link to gene activity isn't a link to disease.
-+ The variant might lower X, and an experiment in liver cells could show it | Right. It tells you which experiment to do first.
-- The variant can't be judged, and a model has nothing to add to that | Models can help here, which is their main appeal.
+- The patient makes less X in the liver, and may benefit from a drug to raise it | It's a prediction about sequence, not a measurement in the patient.
+- The variant lowers X, and a small trial could test if this causes the disease | You haven't yet shown that it lowers X.
++ The variant is worth testing in liver cells, to see if X really goes down | Right. It tells you which experiment to do first.
+- The variant is beyond what models can judge, and the result means little | Models can help here, which is their main appeal.
 win: Finding variants is easy. Deciding which one matters takes frequency, biology and an experiment.
 src: Google DeepMind on AlphaGenome | https://deepmind.google/en/blog/alphagenome-ai-for-better-understanding-the-genome/
 
@@ -153,10 +153,10 @@ Each dot is a cell. Dots that are close have similar activity. These maps ({UMAP
 If you study 3 patients and 3 healthy people, you have **six** independent samples, however many cells you read. Treating each cell as separate is called {pseudoreplication}, and it produces hundreds of false discoveries.
 The fix is simple: add up the cells **per person** first, then compare people ({pseudobulk}).
 ?1 A paper compares 40,000 cells from 2 patients with 40,000 from 2 healthy people and reports 3,000 changed genes, many with p below 10^-50^. What's your main concern?
-- The 3,000 genes are too many, so the threshold must have been too loose | The threshold was extremely strict. The unit of counting is the problem.
-- The 80,000 cells are too few, so weakly active genes have been missed | More cells wouldn't fix the real problem.
-+ The four people are too few, so the changes may just be personal ones | Right. Any two people differ. More cells make you more certain about those **four people**.
-- The two groups are too alike, so the changes must be from the lab | Nothing suggests that.
+- Too many genes: with 20,000 tested, a few thousand may pass by luck alone | Not at a p-value of 10^-50^. The unit of counting is the problem.
+- Too few cells: weakly active genes may be missed, and others look stronger | More cells wouldn't fix the real problem.
++ Too few people: with two on each side, any personal difference will show up | Right. Any two people differ. More cells make you more certain about those **four people**.
+- Too few differences: 3,000 may be only a small part of what has changed | The question is whether these 3,000 are about the disease at all.
 ?1 You have the budget for one improvement to that study. Which is best?
 - Read more cells from each person, and keep the number of people at four | You'd learn more about the same four people.
 - Read more genes in each cell, and keep the number of people at four | Same four people again.
@@ -199,10 +199,10 @@ What's the evidence linking this gene to asthma? = Open Targets
 #! Checked by people, or by software?
 UniProt has two parts. About **576,000** entries are reviewed by experts. About **154 million** are filled in automatically, often by copying from a relative.
 ?1 An unreviewed UniProt entry says that your protein is "a kinase, by similarity". How should you treat it?
-- As settled, because UniProt entries are checked before they're released | Only the reviewed part is checked by people.
-+ As a lead, because the label was copied and may not have been tested | Right. Look for the experiment behind it.
-- As a lead, because the label is tested but hasn't been repeated yet | "By similarity" means nobody tested this protein itself.
-- As a mistake, because copied labels are wrong more often than right | Most are right. You just can't be sure which.
+- As fact, because the label may be old but comes from the standard source | The standard source says itself that this part isn't reviewed.
++ As a lead, because no one has checked it on this particular protein | Right. "By similarity" means it was copied from a relative. Look for the experiment behind it.
+- As a lead, because the experiment behind it may still need repeating | There's no experiment on this protein.
+- As an error, because a small difference can turn a kinase into something else | It can, but most copied labels are right.
 # Mixing data that doesn't mix
 ChEMBL gathers results from thousands of papers. Two values for the same molecule may come from different tests, in different conditions.
 ?1 A team trains a model on all {IC50} values for one target in ChEMBL, taken from 90 papers. What's the biggest hidden problem?
