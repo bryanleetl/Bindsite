@@ -1,0 +1,411 @@
+// SECTION 3: The discovery pipeline
+
+@ pipeline | The long funnel | 6
+why: Say where drug programmes really fail, and what that means for anyone promising to speed things up.
+# From many to one
+A programme moves from target, to {hit}, to {lead}, to {candidate}, and then through three phases of human trials.
+[[F_FUNNEL]]
+For drugs entering human trials between 2014 and 2023, one large analysis found:
+| Step | Share that pass |
+| Phase 1 | 47% |
+| Phase 2 | 28% |
+| Phase 3 | 55% |
+| Approval filing | 92% |
+| **All the way** | **about 6.7%** |
+?1 You can improve **one** step by 10 percentage points. Which gives the biggest boost to the overall success rate?
+- Phase 1, from 47% to 57%, because it is the first gate | That multiplies the overall rate by about 1.21.
++ Phase 2, from 28% to 38%, because its rate is the lowest | Right. That multiplies it by about 1.36, the biggest gain of the four.
+- Phase 3, from 55% to 65%, because it is the costliest step | That multiplies it by about 1.18.
+- All the same, because 10 points is an equal gain at each step | Rates multiply, so the same 10 points is worth more on a low number.
+#! Most fail because they don't work
+The biggest single cause of late failure isn't poison or poor chemistry. It's lack of **efficacy**: the drug doesn't help enough. Usually that means the target was wrong or the evidence for it was weak. And {phase 2} is where this first shows clearly.
+?1 A company's platform designs excellent molecules in half the usual time, for targets picked the usual way. What's the likely effect on its phase 2 success rate?
+- It should roughly double, because better molecules reach more patients | Better molecules don't fix a wrong target.
+- It should fall, because faster design leaves out important safety work | Nothing says safety work was skipped.
++ It should change little, because most failures come from the target | Right. They'd reach the same coin toss sooner.
+- It should rise to match phase 3, because the weak molecules are gone | Phase 2 fails mostly for biological reasons.
+# Money and time
+Deloitte put the average cost of a new drug at about $2.67 billion in 2025. Much of that pays for the **failures**, plus the cost of waiting a decade or more.
+**Eroom's law** (Moore's law backwards) is the observation that new drugs per billion dollars halved roughly every nine years from 1950 to 2010. Tools improved enormously while output per dollar fell.
+?1 Why does killing a doomed project early save so much more than running trials slightly more cheaply?
++ Because the expensive stages come last, and a doomed drug never reaches them | Right. The best saving is a phase 3 that never starts.
+- Because early stages are where most of the money is spent in total | Each early project is cheap. The late trials cost most per project.
+- Because stopping early means the approved drugs can be priced lower | Price isn't what's being saved here.
+- Because regulators charge less when fewer projects are submitted | Fees are a tiny part of the cost.
+?1 A headline says "AI cuts drug discovery time by 70%". The company means the time from target to candidate. What's the fairest reading?
+- Total time to approval falls by about 70%, since stages scale together | Trials and review don't shrink with discovery.
+- The claim must be false, since no step of discovery can shrink so much | It could be true of that step.
+- Total time is unchanged, since saved time is lost again in the trials | Time saved early is still saved. It's just a smaller share.
++ A few years might be saved, but the trials still take most of the time | Right. Always ask: 70% of what?
+# How many make it
+The FDA's drug centre approved 46 new drugs in 2025. Hundreds of candidates enter trials each year.
+?> Put these in the order they usually happen.
+Choose a protein linked to the disease
+Find a first molecule that acts on it
+Improve that molecule into a candidate
+Test safety in a small group of people
+Look for signs that it helps patients
+Compare it with current care in a large trial
+! Target, hit, candidate, phase 1, phase 2, phase 3. Discovery ends at the candidate, and that's where the most expensive half begins.
+win: Most drugs fail in phase 2 because the target was wrong. Speeding up everything before that gets you to the same question faster.
+src: Clinical success rates 2014 to 2023 (Citeline data) | https://www.norstella.com/why-clinical-development-success-rates-falling/
+src: Deloitte: cost and returns of pharma R&D, May 2026 | https://www.deloitte.com/uk/en/about/press-room/weight-loss-drugs-boom-drives-pharma-r-and-d-returns.html
+src: FDA approvals in 2025 | https://www.raps.org/resource/cder-approved-46-novel-drugs-in-2025-half-for-rar.html
+
+@ targetid | Choosing the target | 5
+why: Judge how strong the case for a target is, and spot what would change your mind.
+# Decide what winning looks like
+Before chemistry starts, good teams write a {target product profile}: who it's for, how it's taken, how much better than current care, and what side effects are acceptable. It prevents the finish line moving later.
+?1 A team has a good inhibitor of an asthma target. It must be injected daily. Current care is an inhaler plus an injection every month. When should this have been noticed?
+- After phase 2, once the size of the benefit is known | Years and many millions too late.
+- During lead optimisation, once the molecule's behaviour is clear | Better, but the need was knowable earlier.
++ Before chemistry began, when the product profile was written | Right. Nobody will swap a monthly injection for a daily one without a very big benefit.
+- At filing, once regulators have compared it with current care | By then the money is spent.
+# Several kinds of evidence
+No single result is enough. Strong cases combine:
+- **Human genetics:** variants that change risk
+- **Human tissue:** the target is active where the disease is
+- **Experiments:** changing it changes the disease process
+- **Drugs already tried:** what happened when someone hit it
+?1 Which evidence is most convincing that target T **causes** disease D in people?
+- T is ten times higher in diseased tissue than in healthy tissue | It could be a consequence.
+- Removing T from mice prevents an artificial version of the disease | Helpful, but the mouse version may not match the human one.
+- T is the top-ranked protein in a list from an AI model of the disease | The ranking is only as good as the data behind it.
++ People with inherited loss of T develop D far less often than others | Right. It's human, it came before the disease, and it shows direction.
+#! Papers aren't proof
+In 2012, scientists at Amgen reported they could confirm only **6 of 53** landmark cancer studies. A striking published result is a reason to test, not a fact to build on.
+?1 A famous paper shows that blocking target K shrinks tumours in mice. What should a company do first?
+- Start screening, because delay would let competitors take the lead | They'd be building on something that may not hold.
++ Repeat the key experiment, because many such results don't hold up | Right. It's a small cost next to a wasted programme.
+- License the paper's compound, because it has already shown activity | You'd be buying into the same untested claim.
+- Wait for a second paper, because one confirmation will settle it | A second paper from the same field may share the same flaw.
+# Safety clues in advance
+Look at where else the target is active, and what happens to people or animals that lack it. If it's vital in the heart, you know the problem before making a molecule.
+?1 Two targets have equal evidence for benefit. Target A is active in many healthy organs. Target B is active only in the diseased tissue. B is less studied. Which is the better bet, and what's the catch?
++ B is safer on paper, but its thin record may hide surprises | Right. Restricted activity is a real advantage, and unknowns are the price.
+- A is safer on paper, because more is known about blocking it | Being well studied doesn't make wide activity safe.
+- A is better, because wide activity means it affects more disease | It means it affects more of everything, including healthy tissue.
+- B is better, and thin evidence means fewer problems were found | Absence of reports isn't evidence of safety.
+?n Which of these should lower your confidence in a target? Pick all that apply.
++ Two earlier drugs blocked it well in patients and neither helped | Good drugs, full block, no benefit: strong evidence against.
++ All of the support comes from one lab using one cell line | One setting can produce one lab's artefact.
+- Its genetic effect is small, though it's consistent across studies | Small genetic effects can still point to excellent drug targets.
+- No drug has reached trials yet, though a pocket has been found | That's an opportunity, not evidence against it.
+win: Choosing the target is the most valuable decision in the whole process, and the one with the least certainty.
+
+@ hts | Finding a first molecule | 5
+why: Tell a real hit from a trick of the test.
+# Somewhere to start
+A {hit} is a molecule that shows some real effect. Ways to find one:
+- **{High-throughput screening}:** test up to millions of compounds with robots
+- **{DNA-encoded library}:** billions of barcoded molecules in one tube
+- **{Fragment} screening:** tiny molecules that bind weakly but efficiently
+- **Virtual screening:** rank molecules by computer, then test the best
+[[F_CASCADE]]
+#! The assay is the question
+An {assay} is a test that turns biology into a signal, such as light. You find what the assay rewards, not what you meant. If it rewards dimming the light, you'll find things that dim light.
+?1 An assay glows when an enzyme is active. 2,000 compounds reduce the glow. What's the best next step?
+- Rank them by strength and move the top 50 into chemistry | The strongest may be the best at cheating.
+- Repeat the same assay, keeping those that work a second time | A cheat will cheat again in the same test.
++ Retest them in a different type of assay for the same enzyme | Right. True blockers work in both. Tricks rarely survive a change of method.
+- Test them on related enzymes to see which are most selective | Useful later, once you know they're real.
+# Molecules that cheat
+Some compounds clump together and trap proteins, react with anything, absorb light, or destroy the signal. Many are known and catalogued, and are nicknamed {PAINS}.
+?1 A hit loses all its activity when a little detergent is added. What does that suggest?
++ It was forming clumps that trapped the enzyme, not binding properly | Right. Detergent breaks up the clumps. It's a classic check.
+- It was binding very tightly, and the detergent stripped it off the site | A proper tight binder usually survives mild detergent.
+- It was reacting permanently with the enzyme until detergent stopped it | Permanent bonds aren't undone by detergent.
+- It was dissolving poorly, and the detergent has now made that worse | Detergent usually helps things dissolve.
+# Weak can be better
+A {fragment} is a very small molecule. It binds weakly, but every atom earns its place. That leaves room to grow. A large hit at the same strength is carrying dead weight.
+?1 You can take one hit forward. Hit F has 13 heavy atoms and binds at 200 micromolar. Hit G has 42 heavy atoms and binds at 2 micromolar. Which has the better {ligand efficiency}?
+- G, because it binds a hundred times more tightly than F does | Tighter overall, but you're asked about energy per atom.
+- G, because larger molecules make better use of the pocket | Not per atom, in this case.
+- Neither, because efficiency can't be compared across sizes | Comparing across sizes is exactly what it's for.
++ F, because it gets more binding energy from each atom | Right. About 5 kcal/mol over 13 atoms (0.39) against 7.8 over 42 (0.19).
+# From list to lead
+Hits are confirmed, checked for tricks, tested in cells and grouped into families. A **family** of related active molecules is more convincing than one strong loner, because a pattern is hard to fake.
+?1 After screening, you have one very strong hit with no active relatives, and a family of eight moderate hits. Why might the family be worth more?
+- Its members can be mixed, so that their moderate effects add up | You wouldn't combine them. They likely share one site.
++ Its pattern shows which changes matter, and suggests it's real | Right. You already have the start of a map from shape to strength.
+- Its members are more likely to be free of patents than a loner is | Not in general.
+- Its moderate strength means that side effects will also be moderate | Strength on the target doesn't predict side effects.
+win: You get what your assay rewards. Always confirm a hit with a test that could prove it wrong.
+
+@ medchem | Improving a molecule | 5
+why: Think like a chemist: change one thing, watch five others move.
+# A map from shape to strength
+Chemists change one part of a molecule and measure what happens. Do it often enough and you get a {SAR}: which parts matter, which can be changed, which must be left alone.
+?1 Swapping one hydrogen for a methyl group makes a compound 500 times weaker. What's the most useful conclusion?
+- The compound family is unstable and should be dropped from the project | A single cliff is information, not a verdict.
+- The measurement is wrong, since such a small change can't do this | It can, and it happens regularly.
++ The molecule fits tightly at that spot, with no room for more bulk | Right. A steep loss often marks a wall in the pocket.
+- The methyl group makes it too greasy to dissolve in the assay | One methyl rarely makes that much difference to solubility.
+#! Everything moves at once
+You can't improve one property alone. Making a molecule greasier often raises strength **and** ruins solubility, breakdown and safety. So chemists juggle many goals together: {multiparameter optimisation}.
+[[F_MPO]]
+?1 Compound 12 is very strong but is destroyed by the liver in minutes. Compound 19 is 8 times weaker, lasts for hours and dissolves well. Which is the better lead?
+- 12, because strength is the hardest property to regain later | Often strength is easier to add than good behaviour in the body.
++ 19, because balanced molecules have fewer problems left to solve | Right. An eightfold gap can close. A molecule that vanishes helps nobody.
+- 12, because a higher dose can make up for being destroyed quickly | Dosing against rapid breakdown means very high peaks and side effects.
+- Neither, because a lead has to be strong and stable from the start | Then no project would ever begin.
+# The fluorine trick
+The liver often attacks particular carbon-hydrogen spots. Swapping that hydrogen for **fluorine** can block the attack without changing the shape much. About a fifth or more of modern drugs contain fluorine.
+?1 Tests show that the liver attacks a compound at one ring position. Chemists add fluorine there, but the compound disappears just as fast, and a **different** product appears. What happened?
+- The fluorine fell off, and exposed the original position again | Then you'd see the same product as before.
+- The fluorine attracted the enzyme and sped up the first attack | The first attack would give the first product.
+- The kidneys are now removing the compound instead of the liver | A new breakdown product points to metabolism, not the kidneys.
++ The enzyme moved to the next-best spot, now that one is blocked | Right. It's called metabolic switching. Block, look again, repeat.
+# Same job, different part
+A {bioisostere} is a swap that keeps the useful behaviour while changing something you dislike, such as poor absorption or toxicity. It can also move a molecule outside a competitor's patent.
+?1 A key acid group grips the target but stops the drug from entering cells. What's the best first idea?
+- Remove the acid, and accept weaker binding for better entry | You'd lose the key grip.
++ Swap the acid for a group that grips in a similar way but crosses better | Right. That's a bioisostere. A tetrazole or a masked {prodrug} are common tries.
+- Add a second acid, so that binding makes up for the poor entry | Two acids would enter even less well.
+- Add a long greasy tail, so that the acid is dragged into the cell | It might enter, but you've traded one problem for several.
+?n The team wants to add a large greasy group that improves strength tenfold. Which consequences should they check for? Pick all that apply.
++ Lower solubility | Greasier molecules usually dissolve less well.
++ Faster breakdown in the liver | Liver enzymes like greasy molecules.
++ More off-target binding, including hERG | Greasy molecules stick to many things.
+- Weaker grip on the intended target | The change was chosen because it improved this.
+win: A drug isn't the strongest molecule. It's the one where nothing is bad enough to stop it.
+
+@ dmta | The design loop | 5
+why: Find the real bottleneck in a chemistry team, and know why "more compounds" can be the wrong goal.
+# Four steps, over and over
+**Design, make, test, analyse**: the {DMTA} cycle. A project may go round dozens of times and make hundreds to thousands of molecules.
+[[F_DMTA]]
+# Where time goes
+Design takes hours or days. **Making** often takes weeks. **Testing** adds more. So a better design tool may leave the team waiting for chemistry just as long as before.
+?1 A cycle takes 6 weeks: design 3 days, make 4 weeks, test 10 days, analyse 1 day. New software cuts design to 1 hour. How much faster is the loop?
+- About half the time, because design guides every other step | It guides them, but it was only 3 of about 42 days.
+- About a third faster, because three of the four steps are linked | They're linked, but their durations haven't changed.
++ About 7% faster, because making and testing still dominate | Right. Three days saved out of about 42.
+- No faster at all, because the chemists have to check the designs | There's a small gain, but it's small.
+#! Fewer rounds, not only faster ones
+Good design can still help greatly in another way: **needing fewer rounds**, because each batch teaches more or starts closer to the goal.
+?1 Which measure best shows that a design model is really helping a project?
+- The number of molecules it proposes for each target per week | Ideas are cheap. Making them isn't.
+- The accuracy it reaches on a public set of past measurements | It may not carry over to your chemistry.
+- The share of its proposals that chemists agree look sensible | Agreement isn't the same as progress.
++ The number of molecules made before the goals are all met | Right. Fewer made, same goal reached: that's saved time and money.
+# Batches that teach
+If you make 20 near-copies of your best compound, you learn little. A useful batch mixes some **safe bets** (likely to improve) with some **questions** (likely to teach). Choosing the most informative tests is called {active learning}.
+?1 A model is confident about compounds 1 to 10 and very unsure about 11 to 20. All 20 are predicted to be equally good. You can make 10. What's a sensible choice?
+- 1 to 10, because confident predictions waste the least effort | You'd confirm what you already believe.
++ A mix, because you need progress now and a better model later | Right. Balance using what you know with learning what you don't.
+- 11 to 20, because an unsure model must be tested to its limits | You'd learn a lot, but risk a whole cycle without progress.
+- None yet, because the model should be sure before chemistry starts | It can't become sure without new data.
+# The finish line
+A {candidate} is ready when it's strong, selective, lasting, safe enough in early tests, and can be made at scale. It's a **balance**, agreed in advance.
+?1 A project's compounds have improved for 18 months but always fail on one property: when absorption improves, safety gets worse. What's the best reading?
+- The team should make more compounds per cycle until one passes | If the two properties are tied together, volume won't separate them.
+- The team should relax the safety goal, since it's the only one failing | Safety limits are there to protect patients.
++ The two problems may share a cause in this family, so try a new one | Right. When two goals always trade off, the shared core is often to blame.
+- The assay for absorption must be faulty, since it moves with safety | Linked properties are normal. It isn't evidence of a fault.
+win: Speed up the slowest step, or need fewer rounds. Making the fast step faster changes little.
+
+@ pkpd | Dose, exposure and effect | 5
+why: When a trial fails, work out whether the idea was wrong or the drug never had a chance.
+# Two halves
+- {Pharmacokinetics} (PK): what the body does to the drug
+- {Pharmacodynamics} (PD): what the drug does to the body
+#! The three pillars
+Before you blame the biology, check three things:
+1. Enough **free drug reached** the target's location
+2. It **bound** the target
+3. The target's **function changed** as intended
+[[F_PILLARS]]
+Pfizer reviewed its own phase 2 projects and found that those meeting all three were far more likely to succeed.
+?1 A phase 2 trial fails. Blood levels were as planned. Nobody measured binding or function in the diseased tissue. What can you say about the target?
+- It is wrong, because the drug reached its planned blood level | Blood isn't the tissue. The drug may never have got there.
+- It is right, because the trial failed for reasons of exposure | You don't know that either.
++ Nothing firm, because the drug may not have engaged the target | Right. The trial cost millions and can't answer its main question.
+- It is only partly right, because some patients may have responded | There's no evidence for or against.
+?1 Another trial fails. Scans show the drug filled 90% of the target in the brain, and its downstream signal fell by 85%. What now?
++ Doubt the target, because the drug did everything it was meant to | Right. This is a useful failure. It closes a question.
+- Raise the dose, because the remaining 10% may be what matters | Possible in rare cases, but 85% signal loss makes it unlikely.
+- Improve the drug's entry, because brain drugs often fall short there | It got there. The scan shows it.
+- Repeat the trial, because one negative result is often down to chance | Possible, but the clean biology makes the target the main suspect.
+# How much is enough?
+Different drugs need different amounts of the target covered.
+- Many **blockers** need most of it covered (often 80% or more) for most of the day.
+- Many **activators** need only a little, thanks to {spare receptors}.
+?1 A blocker fills 95% of its target for 6 hours after a daily dose, then drops to 20%. The disease signal is off for 6 hours and on for 18. What helps most?
+- Raising the peak, so that the target is filled to 99% for 6 hours | Going from 95 to 99 adds little. The problem is the other 18 hours.
+- Making it more selective, so that the 95% is all on the right target | Coverage over time is the problem, not precision.
+- Giving it with food, so that the peak is reached a little sooner | The peak isn't the issue.
++ Longer coverage, so that the target stays blocked through the day | Right. Slower clearance, a slower-release form or twice-daily dosing.
+# Peak or total?
+Some drugs work through their **peak**, others through **time above a level**, others through **total exposure**. Knowing which decides the dosing schedule.
+?1 An antibiotic kills only while its level stays above a threshold. Extra height above it adds nothing. How should a fixed daily amount be given?
+- As one large dose, to reach the highest possible peak | Height above the threshold is wasted here.
+- As one large dose at night, when the body clears drugs slowly | Still mostly wasted height.
++ As several smaller doses, to stay above the threshold longer | Right. Penicillins behave this way.
+- As any schedule, since the total daily amount is identical | Same total, very different time above the line.
+# Guessing the human dose
+Scientists scale up from animals and lab data, then start far below the expected dose in people. **Predicting is useful. Measuring in people is what counts.**
+win: A failed trial only teaches you about the target if the drug demonstrably reached it, bound it and changed it.
+
+@ tox | Is it safe enough to try? | 5
+why: Judge what lab and animal safety tests can and can't promise.
+# The question before people
+Before a first dose in humans, teams look for harm in cells and animals: which organs suffer, at what exposure, and whether it's reversible. The highest dose with no harmful effect is the {NOAEL}. The human starting dose is set well below it.
+# Two kinds of harm
+- **{On-target}:** harm from hitting the _right_ protein in the wrong place. A cleaner molecule won't fix it.
+- **{Off-target}:** harm from hitting something else. A cleaner molecule might.
+?1 A drug causes low platelets in rats. Two unrelated molecules against the same target do the same. What's the best interpretation?
+- Off-target harm, because three molecules can't share one flaw by chance | Unrelated molecules sharing an off-target is less likely than sharing the target.
++ On-target harm, because the target is the one thing they all share | Right. Chemistry can't design it away. You need a different dose, tissue or target.
+- A rat-only effect, because platelets differ between the two species | Possible, but nothing here shows it.
+- An assay error, because platelet counts are difficult to do in rats | Three molecules agreeing makes this unlikely.
+#! TGN1412: when the animals said yes
+In 2006, six healthy volunteers were given an antibody that switches on T cells. The dose was 500 times below the safe level in monkeys. Within hours all six had multi-organ failure. They survived.
+Human T cells of the relevant kind carry the target. The matching monkey cells don't. The safety margin was calculated on the **wrong species**.
+?1 What does TGN1412 teach about safety margins?
+- A margin of 500 is too small, so margins of 5,000 should be used | A bigger number on the wrong basis is still the wrong basis.
+- Animal studies are worthless, so they should be skipped entirely | They catch many problems. They failed on this specific question.
+- Healthy volunteers are too sensitive, so patients should go first | The harm came from the mechanism, not from being healthy.
++ A margin only helps if the animal's biology matches the human's | Right. For immune-activating drugs, starting doses now rest on expected human biology.
+# What animals miss
+Animals are poor guides to some human problems: rare liver injury, immune reactions, mood. A 1-in-10,000 reaction won't appear in 60 rats.
+Rules are changing. In April 2025 the FDA announced a plan to reduce animal testing, starting with {antibody|antibodies}, and in April 2026 it reported on its first year. Human cell models and computer methods are being accepted case by case.
+?1 A drug causes liver failure in 1 of 10,000 patients. A phase 3 trial gives it to 3,000 people. What will the trial most likely show?
++ No cases, so the risk will only appear after approval | Right. The expected number is 0.3. That's why monitoring continues after launch.
+- One case, so the risk will be noted on the first label | You'd need far more than 3,000 people to expect one.
+- Three cases, so the trial will be stopped for safety | That would fit a risk of 1 in 1,000.
+- Mild liver changes in all, so the risk can be predicted | Rare injuries often give no such warning.
+# How much risk is acceptable?
+It depends on the disease. A cancer drug with harsh side effects may be worth it. The same drug for hay fever never would be.
+?1 A drug damages nerves in 2% of people. For which use is this most likely acceptable?
+- Preventing migraines in otherwise healthy young adults | Lasting harm to 1 in 50 healthy people is too much.
+- Lowering slightly raised blood pressure in millions of people | 2% of millions is an enormous number of injuries.
+- Treating acne that hasn't improved with several creams | Unpleasant, but not worth nerve damage.
++ Treating a leukaemia that is fatal within months untreated | Right. The benefit has to be weighed against what happens otherwise.
+win: Safety tests answer the question you ask, in the species you use. The gap between that and a patient is where surprises live.
+src: FDA: first-year progress on reducing animal testing, April 2026 | https://www.fda.gov/news-events/press-announcements/fda-achieves-year-1-goals-reducing-animal-testing-drug-development
+
+@ trials | Clinical trials | 6
+why: Read a trial result and know what it does and doesn't prove.
+# Three questions in order
+[[F_TRIALS]]
+- **{Phase 1}:** Is it safe enough, and at what dose? Usually tens of people.
+- **{Phase 2}:** Does it seem to work? Usually hundreds.
+- **{Phase 3}:** Does it really work, compared with current care? Often thousands.
+#! Why trials are so strict
+- **{Randomisation}** makes the groups alike, including in ways nobody measured.
+- **{Blinding}** stops hopes from colouring the results.
+- A **{control group}** shows what would have happened anyway.
+?1 In a study, patients **choose** the new drug or standard care. Those on the new drug live longer. The groups match in age, sex and disease stage. What's the main remaining worry?
+- The trial is too small, because choosing splits the group unevenly | Size isn't mentioned. The problem would remain in a huge study.
+- Doctors knew who got the drug, so survival was recorded unfairly | Death is hard to record unfairly.
++ The people who chose the drug may differ in unmeasured ways | Right. Matching only works on what you measured. Randomising covers the rest.
+- Standard care may have changed since the study was first planned | It would change for both groups.
+# What a p-value isn't
+A {p-value} of 0.04 means: **if the drug did nothing**, a result at least this big would turn up about 4% of the time.
+It is **not** the chance that the drug doesn't work. And it says nothing about whether the benefit is big enough to matter.
+?1 A trial of 40,000 people finds that a drug lowers blood pressure by 0.5 mmHg, p = 0.001. What's the best description?
++ Probably a real effect, and probably too small to matter to patients | Right. Large trials can detect tiny effects. Real and useful are different.
+- Probably a chance effect, because half a point is within normal variation | The low p-value argues against chance.
+- Certainly a real effect, with 99.9% odds that the drug is useful | It's neither certain nor a statement about usefulness.
+- Probably a strong effect, because the p-value is well below 0.05 | A small p-value can come from size of trial rather than size of effect.
+?1 A company tests 20 unrelated outcomes for a drug that **does nothing**. How many will probably come out with p below 0.05?
+- None, because a useless drug can't produce a positive result | It can, by chance.
++ About 1, because each test has a 5% chance of a false alarm | Right. That's why the main outcome is fixed in advance.
+- About 5, because the threshold allows 5 false alarms per test set | It's 5% of 20, not 5.
+- About 10, because a useless drug passes or fails evenly by chance | The threshold is 5%, not 50%.
+# Avoidable failures
+Some trials fail even though the drug works: wrong dose, wrong patients, wrong measurement, or too few people to see the effect ({statistical power|low power}).
+?1 A trial compares a new drug with standard care in 60 patients. The new drug looks 15% better, p = 0.22. What's the best conclusion?
+- The drug doesn't work, because the result wasn't significant | Not significant isn't the same as no effect.
+- The drug works, because 15% is a clinically important gain | It could easily be chance.
+- The drug works in most patients, but not in enough to count | The data can't show that.
++ The trial was too small to say, so the question remains open | Right. Lack of evidence isn't evidence of lack.
+# A rule in motion
+For decades the FDA generally wanted **two** strong trials. In February 2026 its leaders said **one** good trial plus supporting evidence would become the default, and draft guidance followed in June. Supporters say it's faster. Critics say single trials mislead more often.
+?1 What do you lose by relying on one large trial rather than two?
+- The ability to study rare side effects, which need two trials | That depends on total numbers, not on how many trials.
+- The ability to use a control group, which needs a second trial | Each trial has its own control group.
++ A check that the result repeats with new sites and patients | Right. Repeating a result is the best protection against a fluke.
+- A check on the dose, which is always settled in the second trial | Dose is usually settled in phase 2.
+win: Ask three things: compared with what, chosen how, and is the difference big enough to matter?
+src: The FDA's one-trial approach, October 2026 | https://ldi.upenn.edu/our-work/research-updates/seven-things-to-know-about-the-fdas-one-trial-approach-to-drug-approval/
+
+@ biomarkers | Biomarkers and surrogates | 5
+why: Tell a useful early signal from one that could cost lives.
+# Measuring sooner
+A {biomarker} is something you can measure that reflects biology: a protein in blood, a scan, a gene. It can show who's ill, who may respond, or whether a drug is doing something, long before you'd see fewer heart attacks.
+# Two words people mix up
+- **{Prognostic}:** predicts how the disease will go, **whatever** you give.
+- **{Predictive}:** predicts who'll benefit from **this** treatment.
+?1 Patients with marker M live 10 months on standard care and 10 on the new drug. Patients without M live 20 on standard care and 28 on the new drug. What is M?
+- Prognostic only, because patients with M do worse on any treatment | They do worse, but the drug's benefit differs too.
+- Predictive only, because the drug helps just one of the groups | It also separates outcomes on standard care: 10 against 20.
++ Both, because it tracks outcome and also who gains from the drug | Right. It predicts outcome on standard care, and only patients without M gain.
+- Neither, because the drug gives no benefit to patients with M | That lack of benefit is what makes it predictive.
+# Choosing the right patients
+[[F_ENRICH]]
+If only 1 in 5 patients can respond, testing everyone hides the effect. Selecting them first is called {enrichment}. Trastuzumab for HER2-positive breast cancer is the classic case.
+?1 A drug adds 10 months of life, but only for the 20% who carry a certain mutation. What will a trial in **unselected** patients show on average?
+- About 10 months, because the responders set the overall result | They're a minority of the average.
+- About 5 months, because the groups balance each other out | That would need half to respond.
+- No difference, because most of the patients gain nothing | The average is small, but not zero.
++ About 2 months, because the gain is spread over everyone | Right. 20% of 10 months. It could easily be missed, and a real drug lost.
+#! The trial that changed everyone's mind
+Extra heartbeats after a heart attack predict sudden death. Drugs suppressed them beautifully, so doctors assumed they'd save lives. In 1989 the CAST trial showed that patients on those drugs were **more** likely to die.
+Extra beats were a **sign** of risk, not a **lever** on it.
+A {surrogate endpoint} is a stand-in for what patients care about. It's only as good as the proof that changing it changes the outcome.
+?1 In 2026, pelacarsen cut Lp(a) by 78% without reducing heart attacks or strokes. How does that differ from CAST?
+- It doesn't, since in both cases the drug failed to move its marker | Both drugs moved their markers very effectively.
++ Lp(a) had genetic support as a cause, so the failure was more surprising | Right. Even a marker with good causal evidence needs outcome trials.
+- CAST was about safety, while the Lp(a) trial was about cost and dosing | Both were about whether patients do better.
+- CAST used too few patients, while the Lp(a) trial had far too many | Size isn't what separates the two stories.
+# When can you trust a stand-in?
+The case is strong when **several different kinds of drug** move the marker and all improve the outcome in step. LDL cholesterol passes this test. Many markers don't.
+?1 Which gives the best reason to accept marker S as a stand-in for survival?
+- People with high S die sooner in every country studied so far | It's a strong sign, but so were the extra heartbeats.
+- One excellent drug lowers S and also prolongs life by two years | It may prolong life by another route.
++ Four unrelated drugs lower S, and survival improves in proportion | Right. Different routes, same result: S itself looks like the lever.
+- S falls quickly after treatment and is cheap and easy to measure | Convenient, but that isn't evidence.
+win: A marker of risk isn't automatically a lever on risk. This is also the central warning for any AI trained on a stand-in.
+src: American Heart Association: Lp(a) HORIZON results, November 2026 | https://newsroom.heart.org/news/lp-a-horizon-trial-lp-a-fell-by-78-but-cardiovascular-outcomes-unexpectedly-neutral
+
+@ regulatory | Approval and after | 5
+why: Explain what approval means, and why judging a drug doesn't stop there.
+# What approval says
+Approval means that, for a **stated use**, benefits outweigh risks on the evidence available. It isn't a promise of safety, or proof it's better than rivals, or a decision that anyone will pay.
+?1 A drug is approved in the US for one type of leukaemia. Which statement is accurate?
+- It has been shown to be safe, so side effects will be minor | Safe **enough** for that use. Side effects can still be severe.
+- It has been shown to beat other leukaemia drugs in trials | Not necessarily. It may only have beaten placebo or standard care.
+- It will be available in Europe, because the same data apply | Europe has its own regulator and its own decision.
++ Its benefits were judged to outweigh its risks for that use | Right. Every word matters, especially "for that use".
+#! A bargain: speed now, proof later
+{Accelerated approval} lets a drug for a serious disease onto the market based on a {surrogate endpoint} that's "reasonably likely" to predict benefit. The company must then **confirm** it. If it can't, approval can be withdrawn.
+?1 A cancer drug gets accelerated approval because tumours shrink. The later trial shows tumours shrink, but patients don't live longer or feel better. What should happen in principle?
++ Withdrawal, because the expected benefit wasn't confirmed | Right. The bargain cuts both ways, though withdrawals can be slow and disputed.
+- Full approval, because the original result has been repeated | The stand-in was never the real goal.
+- No change, because approval can't be reversed once granted | It can.
+- A price cut, because the drug has been shown to work less well | Regulators such as the FDA don't set prices.
+# A famous argument
+In 2021 the FDA approved aducanumab for Alzheimer's because it cleared {amyloid}, against the advice of its outside experts. Two trials had given conflicting results. Few insurers paid, and its maker dropped it in 2024.
+?1 What was the central disagreement over aducanumab?
+- Whether the drug really cleared amyloid from the brain | It clearly did.
++ Whether clearing amyloid was good evidence of helping patients | Right. The dispute was over the stand-in.
+- Whether the company had hidden its negative trial from the FDA | Both trials were known.
+- Whether the drug was too similar to one already on the market | It was the first of its kind approved.
+# Watching for rare harm
+Trials include thousands. Real use includes millions. So regulators collect reports of harm after launch ({pharmacovigilance}) and can add warnings, restrict or remove a drug.
+?1 After launch, 40 reports link a drug to a rare rash. What's needed to know whether the drug **causes** it?
+- The number of reports that arrive during the following year | A bigger count still lacks comparison.
+- The opinion of the doctors who sent in the 40 reports | Useful detail, but not a test of cause.
+- The number of patients who have stopped taking the drug | It doesn't tell you about cause.
++ The rate in users compared with similar people not using it | Right. Rare rashes also happen without the drug. You need a comparison.
+# Who pays?
+In many countries a second body decides whether a drug is worth its price. In the UK that's {NICE}. A drug can be approved and still not be offered.
+?= Match each body or process to its question.
+FDA or EMA = Do the benefits outweigh the risks?
+NICE = Is it worth the price to the health service?
+Pharmacovigilance = Is anything going wrong in everyday use?
+Confirmatory trial = Did the early promise turn into real benefit?
+! Approval, payment and monitoring are separate decisions, with separate evidence.
+win: Approval is a judgement for one use, on today's evidence. It can be revised, and it doesn't mean anyone will pay.
