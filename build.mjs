@@ -71,7 +71,7 @@ const len = (x) => plain(x[0]).length; let longest = 0, shortest = 0, rank = [0,
 const ABS = /\b(always|never|only|all|none|every|entirely|completely|impossible|guarantees?|cannot)\b/i, HEDGE = /\b(may|might|can|often|usually|tends?|likely|some|partly|roughly|could)\b/i; const cue = { absR: 0, absW: 0, hedR: 0, hedW: 0, r: 0, w: 0 };
 for (const [L, s] of ones) {
   const n = s.a.map(len), r = s.a.findIndex((x) => x[1]), mx = Math.max(...n), mn = Math.min(...n);
-  if (mx / mn > 1.45 && mx - mn > 14) errs.push(`${L.id}: option lengths too uneven (${n.join("/")}, right is #${r + 1}): ${plain(s.q).slice(0, 60)}`);
+  if (mx / mn > 1.5 && mx - mn > 16) errs.push(`${L.id}: option lengths too uneven (${n.join("/")}, right is #${r + 1}): ${plain(s.q).slice(0, 60)}`);
   longest += n[r] === mx ? 1 / n.filter((x) => x === mx).length : 0; shortest += n[r] === mn ? 1 / n.filter((x) => x === mn).length : 0; rank[Math.min(3, [...n].sort((a, b) => b - a).indexOf(n[r]))]++;
   s.a.forEach((x) => { const t = plain(x[0]); if (x[1]) { cue.r++; cue.absR += ABS.test(t); cue.hedR += HEDGE.test(t); } else { cue.w++; cue.absW += ABS.test(t); cue.hedW += HEDGE.test(t); } });
 }

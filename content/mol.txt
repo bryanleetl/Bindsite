@@ -105,10 +105,18 @@ Best of all is an {allelic series}: the more function people lose, the more prot
 > How much it helps
 > A 2024 analysis found that drug mechanisms with human genetic support were 2.6 times as likely to go from phase 1 to approval. The boost was largest when the causal gene was clear. It improves the odds. It doesn't settle the bet.
 ?1 Healthy adults who completely lack protein Q are found. Your drug blocks Q by 95% in 60-year-olds and causes serious side effects. Which explanation fits both facts?
-- The adults must carry an undetected second copy that makes some Q | The case states they completely lack it. This throws away the evidence.
-- The drug must be hitting another protein, since losing Q is harmless | Possible, but lifelong absence doesn't prove that sudden loss is harmless.
-- The side effects must come from the remaining 5% of active protein | Less Q was fine in the adults who have none, so a remnant isn't a likely culprit.
-+ The adults adapted to lacking Q from birth, which patients had no chance to do | Right. Absent from birth and suddenly blocked are different situations.
+- The adults must carry an undetected second gene that makes some of the Q | The case states they completely lack it. This throws away the evidence.
+- The drug must be hitting some other protein, since losing Q is harmless | Possible, but lifelong absence doesn't prove that sudden loss is harmless.
+- The side effects must come from the remaining 5% of Q that is still active | Less Q was fine in the adults who have none, so a remnant isn't a likely culprit.
++ The adults adapted to lacking Q from birth, and the patients could not | Right. Absent from birth and suddenly blocked are different situations.
+# A humbling result
+{Lp(a)|Lipoprotein(a)} is a cholesterol-carrying particle set mostly by your genes. People born with high levels have more heart attacks, so it looked like a model target.
+In November 2026 the HORIZON trial reported on 8,323 patients. The drug pelacarsen cut Lp(a) by 78%. Heart attacks, strokes and heart deaths **didn't change**. Other Lp(a) trials are still running, so the target isn't settled, but strong genetics was not enough here.
+?1 Which reading of the HORIZON result is best supported so far?
+- The gene studies were confounded, because richer people have lower Lp(a) | Lp(a) is mostly inherited, so wealth isn't a good explanation.
+- The drug was too weak, because a 78% drop leaves most of the Lp(a) behind | 78% is a deep cut. "Too weak" may be part of a story, but the wording here is wrong.
++ Lowering Lp(a) late, in people with existing disease, may not undo its harm | Right. It's one live explanation: lifelong exposure and late treatment aren't the same.
+- The target is disproved, because a large trial outranks the genetic studies | One drug in one population was neutral. Other trials are still under way.
 ?n Which of these would make you trust a genetic clue _more_? Pick all that apply.
 + Several variants show bigger effects on the protein and bigger effects on disease | That's an allelic series, the nearest thing to a natural dose-response.
 + The variant changes the protein itself, so the responsible gene is not in doubt | Knowing the causal gene is where genetic support pays off most.
@@ -116,6 +124,7 @@ Best of all is an {allelic series}: the more function people lose, the more prot
 - The variant is common, so the study could include hundreds of thousands of people | Size gives statistical certainty about the link, not clarity about the mechanism.
 win: Genetics gives you cause and direction in real people. It raises the odds, but a lifelong nudge is not the same as a drug.
 src: Minikel et al., Nature 2024: genetic evidence and clinical success | https://pmc.ncbi.nlm.nih.gov/articles/PMC11096124/
+src: American Heart Association: Lp(a) HORIZON results, November 2026 | https://newsroom.heart.org/news/lp-a-horizon-trial-lp-a-fell-by-78-but-cardiovascular-outcomes-unexpectedly-neutral
 src: FDA: first oral PCSK9 inhibitor, July 2026 | https://www.fda.gov/news-events/press-announcements/fda-approves-first-oral-pcsk9-inhibitor-lower-ldl-cholesterol-adults-high-cholesterol
 
 @ pockets | Moving proteins and hidden pockets | 5
@@ -209,7 +218,7 @@ Buprenorphine works this way at the opioid receptor. It eases withdrawal, pushes
 - Stronger effects, because two agonists now add together | They share the same seats, so they compete rather than add.
 - No change, because the receptors were already occupied | A tighter binder can still displace what's there.
 - Total blockade, because buprenorphine gives no signal | It gives a partial signal. That's what makes it different from naloxone.
-+ Withdrawal symptoms, because a strong signal is swapped for a weaker one | Right. The signal drops from high to middling, and that drop is felt as withdrawal.
++ Withdrawal, because a strong signal is swapped for a weak one | Right. The signal drops from high to middling, and that drop is felt as withdrawal.
 # Steering the message
 Receptors also recruit {beta-arrestin}, which quiets them and sends signals of its own. A {biased agonist} favours one route.
 The hope was an opioid with pain relief but no slowed breathing. Oliceridine (approved 2020) was built on that idea, yet its real-world separation is modest and the theory behind it has been challenged. An elegant mechanism is a hypothesis about patients, not a result.
@@ -332,8 +341,352 @@ Suzetrigine, which blocks Nav1.8, was approved in January 2025 for moderate to s
 - The genetics were misread, because the people without pain had other changes | The link to this gene is among the strongest in human genetics.
 - The target was wrong, because Nav1.8 turned out to carry all pain signals | Both channels contribute. Suzetrigine's success doesn't erase Nav1.7's role.
 - The drugs were too selective, because pain needs several subtypes blocked | Losing Nav1.7 alone is enough to abolish pain in people born without it.
-+ The target was well supported, but matching the genetic effect with a drug was hard | Right. Strong validation and practical success are separate hurdles.
++ The target was sound, but matching the genetic effect with a drug was hard | Right. Strong validation and practical success are separate hurdles.
 # The channel you must not hit
 {hERG} is a potassium channel in the heart with a roomy, sticky inner cavity. Many unrelated molecules get caught in it, which can disturb heart rhythm. Nearly every programme checks for it early.
 win: A channel's state is information. Drugs that prefer busy states find overactive tissue without needing a unique target.
 src: FDA: suzetrigine (Journavx) approval, January 2025 | https://www.fda.gov/news-events/press-announcements/fda-approves-novel-non-opioid-treatment-moderate-severe-acute-pain
+
+@ nhr | Nuclear receptors | 5
+why: Explain how one drug can block a receptor in the breast and switch it on in bone.
+# The receptor is the messenger
+A steroid is small and greasy, so it slips straight through the cell membrane. Inside, a {nuclear receptor} is waiting. The pair settles on DNA and turns genes up or down.
+No cascade and no second messengers. But making new proteins takes time, so effects arrive in **hours to days** and outlast the drug.
+?1 A patient takes a steroid tablet. Blood levels peak at 1 hour and are nearly gone by 8 hours. When is the anti-inflammatory effect likely to be strongest?
+- At about 1 hour, because effect follows the level of drug in blood | That suits a drug that works by sitting on a surface receptor.
++ Several hours in, because new gene activity has to build up first | Right. The receptor changes which proteins get made, and that lags behind the drug.
+- At about 8 hours, because the effect starts once the drug has gone | The drug's departure isn't the trigger. Gene activity starts while it's present.
+- Several days in, because the drug must first collect in the nucleus | The drug reaches the nucleus quickly. The delay comes afterwards.
+#! Helix 12 decides
+At the end of the receptor sits a short piece called {helix 12}.
+- With an **activating** hormone, it closes over the pocket like a lid. That completes a groove where a {coactivator} docks, and genes turn on.
+- With a **blocking** drug, a bulky arm props the lid open. The groove never forms, and a {corepressor} can bind instead.
+So the drug doesn't flip a switch. It sets a shape, and the shape chooses the partner.
+?1 A chemist takes a hormone that fully activates its receptor and adds a long, bulky side arm. It still binds tightly. What's the most likely new behaviour?
+- Stronger activation, because extra contacts hold the lid more firmly shut | The arm sticks out through the space the lid needs.
+- No activity change, because it still binds the same pocket just as tightly | Binding is only half the story. The shape it leaves behind matters.
+- Faster activation, because the arm recruits the coactivator directly to DNA | Coactivators dock on a groove that helix 12 completes, not on the drug.
++ Blocked activation, because the arm stops the lid from closing properly | Right. No closed lid means no groove for the coactivator.
+# One drug, two personalities
+Tamoxifen binds the oestrogen receptor and moves helix 12.
+- In **breast**, the resulting shape attracts corepressors, so it blocks growth.
+- In **bone** and **womb lining**, it attracts coactivators, so it acts partly like oestrogen.
+The drug and the receptor are the same. The tissues differ in which partner proteins they contain. Drugs like this are called {SERM|SERMs}.
+?1 You could change one thing in a breast cell to make tamoxifen act more like oestrogen there. What would work best?
++ Raise the coactivators that recognise the tamoxifen-bound shape | Right. The tissue's partner proteins decide how that shape is read.
+- Raise the number of oestrogen receptors that tamoxifen can bind | More of the same receptor would be read in the same way.
+- Raise the dose of tamoxifen until every receptor is occupied | Occupancy isn't the issue. The occupied receptor is being read as "off".
+- Raise the uptake of tamoxifen so it reaches the nucleus sooner | Speed of arrival doesn't change the meaning of the shape.
+# When benefit and harm share a target
+Steroids like dexamethasone calm inflammation partly by quieting inflammatory genes. Many of their side effects (high blood sugar, bone and muscle loss) come largely from other genes the same receptor switches on.
+A perfectly selective drug still causes both. To separate them, you'd need to favour one **branch** downstream. That has proved very hard.
+?1 A company makes a steroid that hits the steroid receptor and nothing else. Its older rival hits three other receptors too. What should you expect about bone loss?
+- It should vanish, because it came from the rival's other three receptors | Bone loss comes largely from the intended receptor.
+- It should worsen, because all of the drug now reaches a single receptor | Selectivity doesn't mean more effect at the main target for the same occupancy.
++ It should persist, because it comes largely from the intended receptor | Right. Selectivity for a target can't separate two effects of that target.
+- It should shrink over time, because the receptor adapts to a cleaner drug | Nothing about selectivity makes the receptor adapt.
+# From blocking to destroying
+Newer breast cancer drugs don't just block the oestrogen receptor. They get rid of it.
+Vepdegestrant, approved in May 2026, tags the receptor for destruction. In patients whose tumours carry an _ESR1_ mutation, it held the disease for a median of 5.0 months, against 2.1 on fulvestrant. It's the first approved {PROTAC}, which you'll meet in "Beyond small molecules".
+> The prodrug puzzle
+> Tamoxifen is largely activated in the liver by an enzyme called CYP2D6, which makes the much stronger endoxifen. People with a slow version make less of it. Whether that worsens their outcome has been argued over for years, and studies disagree.
+?n A tumour's oestrogen receptor mutates so that its lid closes _without_ any hormone. Which approaches could still work in principle? Pick all that apply.
+- Stop the body from making oestrogen | The mutant no longer needs it.
++ Use a drug that destroys the receptor itself | No receptor means no signal, whatever shape it prefers.
++ Use a tight binder whose arm forces the lid open | If it binds strongly enough, it can still disrupt the active shape.
+- Use a drug that keeps oestrogen from reaching the cell | Same problem: this receptor is on without oestrogen.
+! This is close to what really happens with ESR1 mutations. Removing the hormone stops working, but removing or reshaping the receptor can still help.
+win: A nuclear receptor drug sets a shape. The tissue's own partner proteins decide what that shape means.
+src: First PROTAC approval, May 2026 | https://www.biopharminternational.com/view/fda-approves-first-protac-therapy-for-breast-cancer
+
+@ enzymes | Stopping enzymes, briefly or for good | 6
+why: Predict whether an enzyme blocker will hold up in cells, and how long its effect will last.
+# The hill in the middle
+An {enzyme} speeds up a reaction that could already happen. The obstacle is a hill: halfway through, the molecule passes through a strained shape called the {transition state}.
+Enzymes grip that halfway shape far more tightly than the starting molecule. So a stable copy of it can be an extremely tight-binding drug. HIV protease drugs work like this: they mimic the halfway shape but can't be cut.
+[[F_TS]]
+?1 You have two stable molecules. One is a copy of the enzyme's starting molecule. The other copies its halfway shape. Which is likely to bind more tightly, and why?
+- The starting copy, because the enzyme meets that molecule first | Meeting it first doesn't mean gripping it hardest.
+- The starting copy, because the enzyme must hold it until it reacts | Holding it too tightly would make the reaction harder, not easier.
+- The halfway copy, because it sheds its trapped water more slowly | Shedding water isn't what distinguishes them, and slower would not help.
++ The halfway copy, because gripping that shape is how enzymes work | Right. The enzyme evolved to stabilise the top of the hill.
+# Where you bind decides what beats you
+| Blocker | Binds | Extra starting material ({substrate}) |
+| {Competitive} | The substrate's own site | Weakens it |
+| {Uncompetitive} | Only enzyme already holding substrate | Strengthens it |
+| Non-competitive | A separate site | Makes little difference |
+| {Covalent} | Forms a chemical bond | Can't push it off once bonded |
+[[F_INHIB]]
+?1 A pathway is blocked by a drug, and its substrate piles up tenfold behind the blockage. Which type of blocker works _better_ as this happens?
+- Competitive, because the crowd of substrate holds it in place | The crowd competes for its site and pushes it off.
++ Uncompetitive, because more enzyme is now holding substrate | Right. It needs that enzyme-substrate pair, and a pile-up creates more of them.
+- Non-competitive, because the separate site opens up when crowded | Its site doesn't depend on substrate level.
+- Covalent, because a larger crowd speeds up the bonding step | More substrate would, if anything, protect the enzyme before bonding.
+#! Permanent bonds change the rules
+A {covalent} drug works in two steps. It docks, then a mildly reactive group (the {warhead}) bonds to the enzyme.
+- Its {IC50} falls the longer you wait, so an IC50 without a time means little.
+- The effect lasts until the cell **makes new enzyme**, not until the drug leaves the blood.
+?1 Two covalent drugs have the same IC50 of 10 nM. Drug A was measured after 5 minutes and drug B after 4 hours. What can you say?
++ A is probably more effective, since it got there in far less time | Right. Given 4 hours, A would look far more potent than 10 nM.
+- B is probably more effective, since it was tested more thoroughly | Longer incubation flatters a covalent drug. It isn't a tougher test.
+- They are equally effective, since IC50 already corrects for time | It doesn't. That's exactly the trap with covalent drugs.
+- Nothing at all, since IC50 doesn't apply to permanent inhibitors | You can still compare. You just need to take the time into account.
+?1 Two drugs block different enzymes permanently. Both leave the blood within 3 hours. Drug A works for a day and drug B for a week. What's the likely reason?
+- B binds its enzyme more tightly, so it takes longer to let go of it | Neither lets go. Both bonds are permanent.
+- B is stored in fat, so it keeps leaking out after blood levels fall | The case gives no sign of that, and there's a simpler explanation.
++ B's enzyme is replaced more slowly, so lost activity returns later | Right. Recovery time is set by how fast the body makes new enzyme.
+- B's enzyme works more slowly, so blocking it takes longer to show | That would affect when it starts, not how long it lasts.
+# Making reactivity safe
+A reactive molecule could attack everything. The fix is a **weak** warhead that hardly reacts by chance. It fires only when the rest of the molecule has docked and holds it next to the right {cysteine}.
+So **recognition brings the selectivity, not reactivity**. Examples: osimertinib (EGFR), ibrutinib (BTK). Nirmatrelvir, in Paxlovid, uses a covalent bond that can reverse.
+?1 A covalent drug bonds to many unintended proteins. Which change is most likely to help while keeping its effect on the target?
+- A stronger warhead, so it finishes bonding before it can wander off | A stronger warhead would react with even more bystanders.
+- A longer time in the blood, so the target has more chances to bond | More exposure also gives bystanders more chances.
+- A higher dose taken less often, so exposure is brief but intense | High peaks push up unwanted reactions too.
++ A weaker warhead and a better fit, so bonding needs proper docking | Right. The bond should be the reward for a good fit.
+# Aspirin's long shadow
+Aspirin permanently disables an enzyme, COX-1. It disappears from blood within the hour, yet {platelet|platelets} stay affected for their whole life of 7 to 10 days, because they have no nucleus and can't make more.
+One small daily dose is enough, because each day only about a tenth of platelets are new.
+?1 Why does low-dose aspirin affect platelets far more than the cells lining blood vessels, which use related enzymes?
+- Platelets carry a different form of the enzyme that aspirin fits far better | Fit isn't the main difference. Aspirin can hit the enzyme in both.
++ Vessel cells can make fresh enzyme between doses, and platelets can't | Right. The same hit is temporary in one cell and permanent in the other.
+- Platelets absorb aspirin actively, while the vessel cells pump it back out | Neither is the accepted reason. Recovery is the difference.
+- Vessel cells are protected because they use the enzyme only occasionally | They use it regularly. They simply replace it.
+win: Ask two things of any enzyme blocker: what can push it off, and what brings the enzyme back?
+
+@ affinity | What potency numbers really mean | 6
+why: Read a Kd or IC50 in a paper without being misled.
+# Affinity is a tug of war
+{Kd} is the drug level at which half the target is occupied. Lower means tighter. Underneath, it's a balance of two speeds: how fast the drug lands ({kon}) and how fast it leaves ({koff}).
+= Kd = koff / kon
+Two drugs can share a Kd in opposite ways: quick on and quick off, or slow on and slow off.
+#! How long it stays
+{Residence time} is how long a drug stays put once bound (1 / koff). In a test tube at balance, it doesn't matter. In a body, where drug levels rise and fall, it can matter a lot.
+A slow leaver can keep working after the blood has cleared. Tiotropium, an inhaled lung drug, stays on its receptor for many hours, which helps make it a once-daily medicine.
+?1 Drugs A and B have the same Kd. A lands and leaves 100 times faster than B. Both are cleared from the blood in 2 hours. Which statement is right?
+- A works longer, because it can rebind many times after the dose | With the drug cleared from blood, there's little left to rebind.
+- They work equally long, because Kd sets how many targets are filled | Only while drug levels are steady. Here they're falling fast.
++ B works longer, because it is still attached once the blood clears | Right. Slow leaving outlasts the falling blood level.
+- B works longer, because it reaches more of the target at its peak | B lands slowly, so it may fill less of the target at a brief peak.
+# IC50 is a reading, not a constant
+{IC50} is the level that halves the signal **in the test you happened to run**. Change the amount of {substrate} and it moves. The molecule hasn't changed.
+For a competitive blocker, you can correct for this:
+= Ki = IC50 / (1 + [S]/Km)
+{Ki} is the underlying strength. [S] is the substrate level, and {Km} is the level at which the enzyme runs at half speed.
+?1 Lab 1 reports an IC50 of 5 nM with substrate far below Km. Lab 2 reports 50 nM for a _different_ competitive blocker with substrate at 9 times Km. Which molecule is really stronger?
+- Lab 1's, because its IC50 is ten times lower in a clean test | The tests weren't comparable, so the raw numbers mislead.
+- Lab 2's, because it still worked with far more substrate around | Correct the number first: 50 / (1 + 9) = 5 nM. It isn't ahead.
++ Neither, because both correct to a Ki of about 5 nM | Right. 50 / (1 + 9) = 5, and Lab 1's 5 / (1 + about 0) = 5.
+- Neither can be ranked, because the two IC50s are unrelated | They can be compared once you correct for substrate.
+# Two different axes
+- **Potency:** how much drug you need. A position along the dose axis.
+- **{Efficacy}:** how big the effect can get. The height of the curve.
+A drug can be hugely potent with a feeble maximum, or weak with a complete effect.
+[[F_DOSE]]
+?1 At a very low dose, drug P gives 30% relief and drug Q gives 10%. At high doses, P is stuck at 40% and Q reaches 95%. How would you describe them?
+- P is more potent and also more effective at the doses that matter | P wins only at low doses. Its ceiling is far lower.
++ P is more potent, but Q has the greater efficacy | Right. P needs less drug, and Q can achieve more.
+- Q is more potent, but P has the greater efficacy | The terms are swapped.
+- Q is more potent and P only appears stronger at first | At low dose P really does need less drug. That is potency.
+?1 A full agonist reaches half its maximum effect at 1 nM, but its Kd is 50 nM. How can both be true?
+- The Kd must be wrong, because effect can't come before binding | Effect doesn't come before binding. It comes before _most_ binding.
+- The drug must also act on a second target that it binds at 1 nM | You don't need a second target to explain this.
+- The drug must stay bound longer in the tissue than in the test | Residence time isn't what separates these two numbers.
++ The tissue must have spare receptors, so a few are enough | Right. Amplification lets a small share of receptors give half the effect.
+# Earned or bought?
+You can almost always gain affinity by making a molecule bigger and greasier. You'll pay for it later in poor absorption and fast breakdown. So chemists track strength **for its size and greasiness**.
+- {Ligand efficiency}: binding energy per heavy atom. About 0.3 is healthy.
+- {Lipophilic efficiency}: potency (pIC50) minus greasiness (logP). Above 5 is a common goal.
+?1 Four compounds hit the same target. Which is the best starting point to improve?
+- 10 nM (pIC50 8), logP 5.5, large molecule | Efficiency 2.5. Much of its strength was bought with grease.
+- 30 nM (pIC50 7.5), logP 4.5, large molecule | Efficiency 3. Better, but there's little room left to grow.
++ 300 nM (pIC50 6.5), logP 1.0, small molecule | Right. Efficiency 5.5, and there is plenty of room to add to it.
+- 3,000 nM (pIC50 5.5), logP 2.5, small molecule | Efficiency 3. Small, but it isn't using its atoms well.
+?n A paper says "our compound has an IC50 of 2 nM, against 40 nM for the leading drug". What should you ask before being impressed? Pick all that apply.
++ Were both compounds measured in the same test? | Different conditions can create a twentyfold gap from nothing.
++ How much substrate was used, compared with Km? | Low substrate flatters competitive blockers.
++ If either is covalent, how long was it left to act? | A longer wait makes a covalent drug look stronger.
+- Is 2 nM strong enough for the compound to be a drug? | Sounds sensible, but no single number settles that, and it doesn't test the claim.
+win: Kd belongs to the molecule. IC50 belongs to the experiment. Neither tells you how large the effect can be.
+
+@ adme | Getting there and lasting: ADME | 6
+why: Explain why a brilliant binder can still make a useless medicine.
+# The journey
+{ADME} is the trip a drug has to survive:
+- **Absorption:** dissolve, then cross the gut wall
+- **Distribution:** leave the blood and reach the target
+- **Metabolism:** get past the liver
+- **Excretion:** leave through the kidneys or bile
+The features that help a drug bind (big, greasy, many contacts) often hurt it here.
+# Reading the curve
+[[F_PK]]
+- {Cmax}: the peak, often linked to side effects
+- {AUC}: total exposure, often linked to benefit
+- {Half-life}: time to fall by half
+- {Bioavailability}: the share of a swallowed dose that reaches the bloodstream intact
+The {therapeutic window} is the band between "works" and "harms".
+?1 A drug works whenever its level stays above 10, and causes nausea above 100. One 200 mg tablet peaks at 160 and falls below 10 after 9 hours. Which change is the best first try?
+- 100 mg once a day, to bring the peak down below 100 | The peak is fixed at 80, but the level drops below 10 even sooner.
+- 400 mg once a day, to stay above 10 for a longer time | It lasts a bit longer, but the peak doubles and makes nausea worse.
++ 100 mg twice a day, to lower the peak and refill the gap | Right. Same daily total, with a lower peak and shorter gaps.
+- 200 mg twice a day, to stay above 10 for the whole day | It covers the gap, but every peak still causes nausea.
+#! Half-life is a result, not a cause
+Half-life comes from two deeper things:
+= half-life ≈ 0.7 × Vd / CL
+- {Clearance|Clearance (CL)}: how much blood is cleaned of drug per hour
+- {Volume of distribution|Volume of distribution (Vd)}: how widely the drug spreads out of the blood
+So a long half-life can mean "removed slowly" or simply "hiding in tissue".
+?1 A chemist makes a drug greasier. Clearance is unchanged, but half-life doubles from 4 to 8 hours. What happens to the total exposure (AUC) from the same injected dose?
+- It doubles, because the drug is around for twice as long | AUC depends on dose and clearance. Clearance didn't change.
++ It stays the same, because dose and clearance are unchanged | Right. The drug spread wider, so it's lower at first and lingers longer.
+- It halves, because more of the drug is hidden in tissue | Hiding changes the curve's shape, not the area under it.
+- It rises slightly, because the liver sees less of the drug | That would show up as lower clearance, which didn't happen.
+# Only the free part counts
+In blood, many drugs are mostly stuck to proteins such as {albumin}. In general, only the **unbound** part can reach the target.
+So a high total level can mislead. A drug that's 99.9% bound has only a thousandth of its measured level free to act.
+> A textbook warning that's mostly wrong
+> You may read that one drug can dangerously "knock another off" albumin. The free level does jump briefly, but the body then clears the extra. For most drugs the free level settles back to about where it was. Serious interactions usually come from blocked metabolism instead.
+?1 Drug A has a total blood level of 1,000 nM and is 99.9% bound. Drug B's total is 50 nM and it's 80% bound. Both need 5 nM free to work. Which works?
+- Only A, because its total level is twenty times higher | Its free level is just 1 nM.
+- Both, because each has a total far above the 5 nM needed | The target sees the free level, not the total.
+- Neither, because protein binding removes most of each drug | It does, but B has enough left over.
++ Only B, because its free level is about 10 nM | Right. 20% of 50 is 10 nM. A has 0.1% of 1,000, which is 1 nM.
+# The liver
+{CYP|CYP enzymes} in the liver and gut wall break down most drugs. One of them, {CYP3A4}, handles a large share. Block it with another drug (or grapefruit juice) and levels can climb.
+Blood from the gut goes to the liver first. A drug can be fully absorbed and still be mostly destroyed on that first pass. That's {first-pass metabolism}.
+?1 98% of a swallowed drug crosses the gut wall, but its {bioavailability} is only 12%. What should the chemists work on?
+- How well it dissolves, since most of the dose is being wasted | 98% crossed the gut wall, so dissolving isn't the problem.
+- How well it crosses membranes, so that more can be absorbed | Absorption is almost complete already.
+- How well it avoids albumin, so that more of it is left free | Binding in blood doesn't lower bioavailability.
++ How well it resists the liver, which sees it before the body | Right. The loss happens between the gut and the general circulation.
+# Rules of thumb and red flags
+Lipinski's {rule of five} (1997) describes most oral drugs: weight under 500, logP under 5, few hydrogen-bonding groups. It's a guide, not a law. Enlicitide, the first daily PCSK9 pill (2026), is a much larger ring-shaped peptide.
+Two barriers to check early: {hERG}, the heart channel you don't want to hit, and the {blood-brain barrier}, whose pumps throw many drugs back out.
+?1 A non-sedating allergy pill crosses the blood-brain barrier easily in the lab, yet almost none is found in the brain. What's the likeliest reason?
+- It is too large to pass between the tightly joined cells | It crosses the cells easily in the lab, so size isn't stopping it.
++ It is pumped back into the blood as quickly as it enters | Right. Efflux pumps such as P-glycoprotein do this, and it can be useful.
+- It is destroyed by the liver before it can reach the head | Then little would be in the blood, and the allergy effect would suffer too.
+- It is bound to receptors elsewhere, so none is left over | Receptors elsewhere hold far too little to do this.
+win: Binding gets you a molecule. Exposure of free drug, at the target, for long enough, gets you a medicine.
+src: FDA: first oral PCSK9 inhibitor, July 2026 | https://www.fda.gov/news-events/press-announcements/fda-approves-first-oral-pcsk9-inhibitor-lower-ldl-cholesterol-adults-high-cholesterol
+
+@ modality | Beyond small molecules | 6
+why: Choose the right type of drug for a target, based on where it is and what shape it has.
+#! Address and shape
+A {modality} is a type of drug. Two questions narrow the choice: **where is the target, and does it have a pocket?**
+- **Small molecules** can go almost anywhere, but need a pocket.
+- **{Antibody|Antibodies}** can grip flat surfaces, but can't normally enter cells.
+[[F_MODALITY]]
+# The toolbox
+| Type | Reaches | Watch out for |
+| Small molecule | Almost anywhere | Needs a pocket |
+| Antibody | Outside of cells | Injected, costly |
+| {ADC} | Cells that carry the marker | Poison leaking elsewhere |
+| {PROTAC|Degrader} | Inside cells | Large, tricky as a pill |
+| {siRNA|siRNA and antisense} | Easiest in liver | Delivery |
+| {CAR-T|Cell therapy} | Mostly blood cancers so far | Complex, serious side effects |
+?1 A target sits inside brain cells. It has no pocket, but its messenger RNA is well understood. Which route is most realistic?
+- An antibody given into a vein, designed to grip its flat surface | It can bind flat surfaces, but it won't get into the brain cells.
+- A small molecule pill, designed to enter the brain and block it | It could reach the target, but there's no pocket to block.
++ An antisense drug given into spinal fluid, to lower its message | Right. It skips the shape problem, and the route solves delivery. Nusinersen is given this way.
+- An siRNA with a liver sugar tag, given under the skin twice a year | The tag sends it to the liver, not the brain.
+# Destroying instead of blocking
+A blocker works only while it sits there. A {PROTAC} has two ends: one holds the target, the other holds the cell's tagging machinery (an {E3 ligase}). The target gets tagged and shredded, and the PROTAC moves on to the next one.
+- It can work with **any handhold**, not just the active site.
+- One molecule can destroy many copies.
+- The effect lasts until the cell makes more target.
+Vepdegestrant became the first approved PROTAC in May 2026.
+?1 A protein drives cancer by acting as a scaffold that holds others together. A small molecule binds it tightly in a spot that does nothing. How could that molecule still become useful?
+- Raise the dose, so the spot is filled in every copy of the protein | Filling a spot that does nothing still does nothing.
+- Tighten the binding, so the protein is held still while it works | Holding the spot doesn't stop the scaffold from doing its job.
++ Link it to an E3 ligase binder, so the whole protein is destroyed | Right. A degrader needs a handhold, not a functional site.
+- Link it to a second copy, so the two proteins are blocked at once | You'd have two harmless binders instead of one.
+# More drug, less effect
+To work, one PROTAC must hold **both** proteins at the same time. Add too much, and each protein ends up with its own separate PROTAC. The trio stops forming. This is the {hook effect}.
+[[F_PROTAC]]
+?1 A degrader removes 90% of its target at 100 nM but only 40% at 10,000 nM. What's the best next step?
++ Study doses around 100 nM, since the higher one breaks up the trio | Right. This is the hook effect, and the useful range is in the middle.
+- Study doses above 10,000 nM, since the effect hasn't yet peaked | It has peaked and is falling. More would make it worse.
+- Stop the project, since a good drug gets stronger as dose rises | That's true of simple blockers. Degraders can follow a bell-shaped curve.
+- Improve its uptake, since too little gets into cells at high dose | Uptake generally rises with dose. That isn't what's going wrong.
+# Molecular glues
+A {molecular glue} is smaller. It sits between two proteins that normally ignore each other and makes them stick.
+Thalidomide is the famous one. It makes a tagging protein called cereblon grab the wrong targets. That caused terrible birth defects, and the same mechanism now treats multiple myeloma.
+?= Match each drug to how it works.
+Vepdegestrant = Two binders joined by a linker, so a target gets tagged
+Lenalidomide = A small molecule that makes two proteins stick together
+Inclisiran = Base-pairs with a message, so the protein is never made
+Trastuzumab deruxtecan = An antibody that carries poison to marked cells
+! Lenalidomide is a glue, a relative of thalidomide. Inclisiran is the twice-yearly siRNA against PCSK9.
+# One target, several routes
+PCSK9 shows how much the _route_ matters:
+1. **Antibody** (2015): an injection every 2 to 4 weeks
+2. **siRNA** (inclisiran): about twice a year, helped by a sugar tag that liver cells swallow
+3. **Oral pill** (enlicitide, 2026): once a day
+The target never changed. What changed was the ability to reach and hold it.
+?1 siRNA drugs have succeeded mostly against liver targets. What's the main reason?
+- Liver messenger RNA is simpler, so matching its sequence is easier | Matching a sequence is equally easy in any tissue.
+- Liver diseases are caused by single genes more often than others | Some are, but that doesn't explain where the drug ends up.
+- Liver cells lack the enzymes that would otherwise destroy siRNA | Liver cells are full of enzymes. Chemistry protects the drug.
++ Liver cells have a receptor that pulls in siRNA with a sugar tag | Right. The tag, GalNAc, solved delivery for one organ.
+win: Ask where the target is and whether it has a pocket. That rules out most of the toolbox before you begin.
+src: First PROTAC approval, May 2026 | https://www.biopharminternational.com/view/fda-approves-first-protac-therapy-for-breast-cancer
+src: FDA: first oral PCSK9 inhibitor, July 2026 | https://www.fda.gov/news-events/press-announcements/fda-approves-first-oral-pcsk9-inhibitor-lower-ldl-cholesterol-adults-high-cholesterol
+
+@ structure | Seeing the target | 5
+why: Know what a protein structure can tell you, and the questions it leaves open.
+# Three ways to look
+| Method | Needs | Good for |
+| {X-ray crystallography} | A crystal | Fine detail, drugs in pockets |
+| {Cryo-EM} | Protein frozen in thin ice | Large machines, membrane proteins |
+| {NMR} | Protein in liquid, usually small | Movement and flexibility |
+Cryo-EM's sharp improvement around 2013 is a big reason so many receptor and channel structures exist today.
+#! Was anything in the pocket?
+A structure with no drug bound is called {apo}. With a drug bound it's {holo}. They often differ: side chains turn, loops close, hidden pockets open.
+So the first question isn't "how sharp is it?" but **"was there a molecule in it, and was it like mine?"**
+?1 You must choose one structure for designing drugs against a pocket. Which is most useful?
+- A very sharp empty structure of your exact human protein | Sharp, but the pocket may be shut or shaped differently.
++ A moderately sharp structure with a similar molecule bound | Right. It shows the shape your type of molecule actually binds.
+- A very sharp structure with only its natural partner bound | Useful, but the partner may hold a different shape from your drug.
+- A confident predicted structure of your exact human protein | A prediction made without a molecule may miss the bound shape.
+# What AlphaFold changed
+In 2020, {AlphaFold} 2 predicted many protein shapes from sequence at close to experimental accuracy. A free database followed, with over 200 million predicted structures. AlphaFold 3 (2024) added DNA, drugs and other partners.
+"We have no structure" is now rarely the main obstacle.
+#! What it didn't change
+A predicted shape doesn't tell you:
+- how the protein **moves**
+- how **tightly** a molecule binds
+- whether the target **matters** in disease
+- whether a molecule is **safe** or reaches the target
+?n A predicted structure of your target has very high confidence. Which questions does it still leave open? Pick all that apply.
++ Does another pocket open when the protein moves? | One confident shape says little about brief alternatives.
++ Which of my two similar molecules binds more tightly? | Shape alone doesn't give strength.
++ Will blocking this protein help patients? | That's validation, and no structure answers it.
+- Roughly how is the chain folded in its usual form? | This is exactly what high confidence supports.
+# Using a structure
+- {Docking} tests how molecules might fit. It's fast and good at throwing out the absurd, but poor at ranking similar good molecules.
+- {FEP|Free energy perturbation} uses physics to compare two close relatives. At its best it's within about 1 kcal/mol, but it's slow.
+- {Molecular dynamics} simulates movement, which can reveal hidden pockets.
+A tenfold change in affinity is about 1.4 kcal/mol, so an error of 1 matters.
+?1 You have 2 million purchasable molecules and, later, 12 close relatives of your best compound to rank. How should you use the tools?
+- FEP on the millions to find the best, then docking on the 12 | FEP is far too slow for millions, and docking too coarse for 12 relatives.
+- Docking for both, since a single method keeps the scores fair | Consistent, but docking can't reliably separate close relatives.
+- FEP for both, since the more accurate method is always better | Accurate enough, but not feasible at that scale.
++ Docking on the millions to thin them out, then FEP on the 12 | Right. Use the fast, rough filter first and the slow, precise one last.
+?1 A physics method predicts that compound A binds 0.5 kcal/mol better than B, with a typical error of 1 kcal/mol. How should the chemists treat this?
+- As proof that A binds about ten times more tightly than B does | Tenfold would be about 1.4 kcal/mol, and nothing here is proof.
+- As proof that A and B bind equally well, so either will do | A small predicted gap isn't evidence that they're equal.
++ As a weak hint for A that is well within the method's error | Right. The gap is smaller than the usual error, so make both if you can.
+- As a sign that the method failed, so its results can be ignored | It's working normally. The question was just too fine for it.
+# So what's scarce now?
+If shapes are nearly free, the bottleneck moves on:
+- which target matters
+- what the pocket looks like **with a molecule in it**
+- how the protein moves
+- whether any of it helps a patient
+?1 After 2020, predicted structures became available for almost every human protein, but drug approvals per year didn't leap. What's the most reasonable conclusion?
++ Structure was one obstacle among several, and rarely the slowest step | Right. Biology, safety and trials still take most of the time and the failures.
+- Predicted structures were too inaccurate to be of any use to chemists | Many are very accurate and widely used.
+- Drug companies were slow to adopt them, so the benefit was mostly lost | Uptake was quick. The remaining steps are the slow ones.
+- Approvals lag discovery by a year or two, so the leap is about to appear | The lag is more like 10 years or more, so timing alone can't settle it either.
+win: A structure shows one shape of one protein. Whether it matters, moves or can be bound tightly are separate questions.
